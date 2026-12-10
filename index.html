@@ -295,9 +295,10 @@
   @keyframes rxbar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
   .rx-price{background:var(--deep);color:#fff;border-radius:var(--radius);padding:2rem 2rem 1.8rem;box-shadow:var(--shadow)}
   .rx-price>small{display:block;font:700 .66rem/1 'Space Mono','Courier New',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-  .rx-row{display:flex;align-items:baseline;gap:.8rem;padding:1.15rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .rx-row{display:flex;align-items:center;gap:.9rem;padding:1.15rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
   .rx-amt{font-size:2.6rem;font-weight:760;letter-spacing:-.05em;line-height:1}
-  .rx-lbl{font-size:1rem;color:rgba(255,255,255,.78)}
+  .rx-lbl{font-size:1rem;line-height:1.25;color:rgba(255,255,255,.86)}
+  .rx-lbl small{display:block;margin-top:.3rem;font:700 .68rem/1 'Space Mono','Courier New',monospace;letter-spacing:.1em;color:rgba(255,255,255,.62)}
   .rx-price p{margin-top:1.15rem;color:rgba(255,255,255,.82);font-size:.98rem}
   .rx-call{display:inline-block;margin-top:.9rem;font-weight:700;color:var(--amber);border-bottom:1.5px solid rgba(242,166,90,.45)}
   .rx-call:hover{border-color:var(--amber)}
@@ -729,16 +730,16 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
       <span class="eyebrow">AI voice receptionist</span>
       <h2 class="title">Your AI receptionist with a local island personality.</h2>
       <p class="sub">It answers your business phone and it sounds incredibly natural. Reading about it will not convince you, so have a conversation with it.</p>
-      <a class="rx-try" href="#receptionist" data-rx-link>
+      <a class="rx-try" href="tel:+12508884305" data-rx-link>
         <span class="rx-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="rx-try-text"><small>Try it yourself</small><strong>Talk to the receptionist</strong></span>
+        <span class="rx-try-text"><small>Call 250-888-4305</small><strong>Talk to the receptionist</strong></span>
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
     </div>
     <aside class="rx-price" aria-label="AI voice receptionist pricing">
       <small>Implementation pricing</small>
-      <div class="rx-row"><span class="rx-amt">$499</span><span class="rx-lbl">one-time setup</span></div>
-      <div class="rx-row"><span class="rx-amt">$400</span><span class="rx-lbl">per month</span></div>
+      <div class="rx-row"><span class="rx-amt">$499</span><span class="rx-lbl">one-time setup<small>CAD + GST</small></span></div>
+      <div class="rx-row"><span class="rx-amt">$400</span><span class="rx-lbl">per month<small>CAD + GST</small></span></div>
       <p>AiVic sets it up for your business.</p>
       <a class="rx-call" href="tel:+12508884305">Call 250-888-4305 to get started</a>
     </aside>
@@ -1030,7 +1031,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
      ============================================================ */
   const BOOKING_URL   = "https://calendar.app.google/hTg8qPQyWzDt9QZH7";                              // Optional: paste real Cal.com / Calendly link when ready
   const CONTACT_EMAIL = "sean@aivic.ca";                  // Confirm before publishing
-  const RECEPTIONIST_URL = "";                             // Link to the live AI receptionist demo ("Talk to the receptionist" button)
+  const RECEPTIONIST_URL = "tel:+12508884305";             // Where "Talk to the receptionist" goes. Phone for now; swap for the agent URL later (also update the number shown on the button)
 
   /* wires the values into every button/link, no need to edit below */
   document.querySelectorAll('.book-link').forEach(function(a){
