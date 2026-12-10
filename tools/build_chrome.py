@@ -33,13 +33,15 @@ ARROW = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
 
 # ---------------------------------------------------------------- navigation data
 TOP_NAV = [
-    ("/#offer", "The Assessment"),
+    ("/#receptionist", "AI Receptionist"),
+    ("/#offer", "Assessment"),
     ("/ai-tools/", "AI Tools"),
     ("/local-ai-guides/", "Local Guides"),
     ("/contact/", "Contact"),
 ]
 
 EXPLORE = [
+    ("/#receptionist", "AI Receptionist"),
     ("/#how", "How it works"),
     ("/#offer", "The Assessment"),
     ("/ai-tools/", "AI Tools"),
@@ -175,12 +177,12 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 
 /* ---- header ---- */
 .site-header{position:sticky;top:0;z-index:60;background:rgba(248,244,236,.95);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(18,33,29,.14);color:var(--ink,#12211d);font-family:var(--c-sans)}
-.sh-inner{position:relative;max-width:1120px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;gap:1.5rem}
+.sh-inner{position:relative;max-width:1120px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;gap:1.1rem}
 .sh-brand{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.22rem;letter-spacing:-.03em;color:var(--ink,#12211d)}
 .sh-tile{display:flex;align-items:center;justify-content:center;height:46px;padding:0 10px;border-radius:8px;background:var(--deep,#0b2f2c)}
 .sh-tile img{height:25px;width:auto;display:block}
-.sh-nav{display:flex;align-items:stretch;gap:1.5rem;margin-left:auto;height:100%}
-.sh-nav>a,.sh-explore>button{position:relative;display:flex;align-items:center;gap:.35rem;height:100%;font:650 .9rem/1 var(--c-sans);color:var(--ink,#12211d);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.sh-nav{display:flex;align-items:stretch;gap:1.1rem;margin-left:auto;height:100%}
+.sh-nav>a,.sh-explore>button{position:relative;display:flex;align-items:center;gap:.35rem;height:100%;font:650 .875rem/1 var(--c-sans);color:var(--ink,#12211d);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
 .sh-nav>a::after,.sh-explore>button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--coral,#ec6a4b);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
 .sh-nav>a:hover::after,.sh-nav>a.is-active::after,.sh-explore>button:hover::after,.sh-explore>button[aria-expanded="true"]::after{transform:scaleX(1)}
 .sh-nav>a.is-active,.sh-explore>button[aria-expanded="true"]{color:var(--c-coral-ink)}
@@ -188,7 +190,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 .sh-chev{width:10px;height:6px;color:var(--c-coral-ink);transition:transform .2s ease}
 .sh-explore>button[aria-expanded="true"] .sh-chev{transform:rotate(180deg)}
 .sh-actions{display:flex;align-items:center;gap:.6rem}
-.sh-call,.sh-book{display:inline-flex;align-items:center;gap:.55rem;height:46px;padding:0 1rem;border-radius:8px;border:1.5px solid var(--deep,#0b2f2c);font:800 .88rem/1 var(--c-sans);white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.sh-call,.sh-book{display:inline-flex;align-items:center;gap:.55rem;height:46px;padding:0 .8rem;border-radius:8px;border:1.5px solid var(--deep,#0b2f2c);font:800 .86rem/1 var(--c-sans);white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
 .sh-call{color:var(--deep,#0b2f2c)}
 .sh-call:hover{background:var(--deep,#0b2f2c);color:#fff}
 .sh-book{background:var(--deep,#0b2f2c);color:#fff}
@@ -253,7 +255,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 .hub-promise{flex:1 0 auto}
 .hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
 
-@media(max-width:1040px){
+@media(max-width:1180px){
   .sh-nav,.sh-actions{display:none}
   .sh-burger{display:flex}
   .hub-label{flex-basis:168px}
@@ -287,7 +289,7 @@ JS = r"""
   if(mBtn)mBtn.addEventListener('click',function(){var open=mBtn.getAttribute('aria-expanded')!=='true';closeAll();set(mBtn,mob,open);mBtn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');d.documentElement.classList.toggle('sh-lock',open);});
   d.addEventListener('click',function(e){var t=e.target;if(!hdr.contains(t)){closeAll();return;}if(t.closest&&t.closest('.sh-mega a,.sh-mobile a'))closeAll();});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
-  window.addEventListener('resize',function(){if(window.innerWidth>1040&&mBtn&&mBtn.getAttribute('aria-expanded')==='true')closeAll();});
+  window.addEventListener('resize',function(){if(window.innerWidth>1180&&mBtn&&mBtn.getAttribute('aria-expanded')==='true')closeAll();});
 })();
 """
 
