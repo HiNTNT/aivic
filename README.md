@@ -19,3 +19,14 @@ Static deploy source for https://aivic.ca/.
 ## Local source
 
 This repo contains only deployable static files, not the full SeanOS folder.
+
+## AI receptionist demo selection
+
+- Route: `/ai-receptionist-demos/`, prominently linked from the homepage receptionist section and shared Explore navigation.
+- Real agents: Donna (HVAC, Westshore HVAC demo), `agent_4901m9k74qeffe3bhb62ftvp7ckf`; Becky (general business, AiVic), `agent_6601m9faeda0f3pvz6qsg13z9xwa`.
+- `ai-receptionist-demos/demos.js` maps the agents. Add a matching accessible card in the page when adding a genuinely provisioned agent; do not advertise nonexistent demos.
+- The pinned widget SDK loads only after a visitor opens a demo. Its public configuration is fetched on demand; all existing terms are retained and the supported embed-local `disable_banner: true` setting removes provider attribution. No API keys or remote agent settings are changed.
+- A card opens the voice controls; the visitor starts the conversation separately. End one call before starting another. This is a simulation, not real appointment scheduling or emergency dispatch.
+- Offline checks: `python3 -m unittest discover -s tools -p 'test_*.py' -v` and `node --test tools/test_demos.cjs`. Node tests simulate the DOM and remote load failures; they do not prove voice conversation quality.
+- Regenerate chrome with `python3 tools/build_chrome.py`, run it again to verify idempotence, then `git diff --check`. Browser-check desktop and mobile, including rendered shadow-root attribution and blocked-CDN retry. Opening controls does not start a billed conversation; obtain approval for an actual call test.
+- Local preview: `python3 -m http.server 8766 --bind 127.0.0.1`. The demos folder is included in `.cpanel.yml` and sitemap, but local changes are not a deployment. GitHub push requires approval, followed by cPanel Update from Remote and Deploy HEAD Commit.

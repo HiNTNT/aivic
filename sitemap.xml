@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aivic.ca/</loc><priority>1.0</priority></url>
+  <url><loc>https://aivic.ca/ai-receptionist-demos/</loc><priority>0.95</priority></url>
   <url><loc>https://aivic.ca/ai-tools/</loc><priority>0.95</priority></url>
   <url><loc>https://aivic.ca/local-ai-guides/</loc><priority>0.92</priority></url>
   <url><loc>https://aivic.ca/ai-automation-victoria-small-business/</loc><priority>0.86</priority></url>

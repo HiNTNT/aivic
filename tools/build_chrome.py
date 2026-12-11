@@ -42,6 +42,7 @@ TOP_NAV = [
 
 EXPLORE = [
     ("/#receptionist", "AI Receptionist"),
+    ("/ai-receptionist-demos/", "Receptionist demos"),
     ("/#how", "How it works"),
     ("/#offer", "The Assessment"),
     ("/ai-tools/", "AI Tools"),
@@ -78,6 +79,7 @@ SUBS = {
         ("/ai-tools-sidney-saanich-peninsula-businesses/", "Sidney & Peninsula"),
     ],
     "services": [
+        ("/ai-receptionist-demos/", "Receptionist demos"),
         ("/#offer", "The Assessment"),
         ("/ai-consultant-victoria-bc/", "AI consulting"),
         ("/ai-implementation-vancouver-island/", "Implementation"),
@@ -98,6 +100,7 @@ PROMISES = [
 # page -> (hub key, active sub href, active top-nav href)
 PAGES = {
     "index.html": ("home", None, None),
+    "ai-receptionist-demos/index.html": ("services", "/ai-receptionist-demos/", None),
     "ai-tools/index.html": ("guides", "/ai-tools/", "/ai-tools/"),
     "the-lead-leak/index.html": ("guides", "/the-lead-leak/", None),
     "the-busy-tax/index.html": ("guides", "/the-busy-tax/", None),
