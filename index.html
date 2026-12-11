@@ -309,7 +309,7 @@
   .becky-demo h3{margin-bottom:.6rem;font-size:1.35rem}
   .becky-demo p{font-size:.93rem;color:var(--ink-soft);line-height:1.55}
   .becky-status{margin:.85rem 0;font-weight:650}
-  .becky-demo .becky-privacy{margin-top:1.1rem;font-size:.8rem}
+
   .becky-demo a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
   #becky-widget{display:block;position:relative;inset:auto;z-index:1;width:100%;max-width:100%;height:480px;margin-top:1rem;pointer-events:auto}
   @media(max-width:480px){.becky-demo{padding:1.1rem}}
@@ -752,7 +752,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
         <p>Try a conversation right here. Tap the phone icon below to start the voice demo, then allow microphone access when your browser asks. Use the widget&rsquo;s end-call button when you&rsquo;re finished.</p>
         <p class="becky-status" id="becky-status" role="status" aria-live="polite">Loading the voice demo&hellip;</p>
         <div id="becky-widget-mount"></div>
-        <p class="becky-privacy">This demo uses ElevenLabs to process your voice conversation. Please don&rsquo;t share sensitive information. <a href="https://elevenlabs.io/privacy-policy" target="_blank" rel="noopener noreferrer">ElevenLabs privacy policy</a>.</p>
+
         <p>Demo not working? <a href="tel:+17784035597">Call 778-403-5597</a> instead.</p>
       </div>
     </div>
@@ -1079,48 +1079,72 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
   if (!trigger || !panel || !mount || !status) return;
   let loading = false;
   let ready = false;
+  let loadAttempt = 0;
   let script;
   function fail(){
     loading = false;
     status.textContent = 'The browser demo could not load. Please use the phone option below, or click Talk to Becky to retry.';
     if (script) { script.remove(); script = null; }
   }
-  function loadDemo(){
+  async function loadDemo(){
     if (loading || ready) return;
     if (!window.customElements) { fail(); return; }
     loading = true;
+    const attempt = ++loadAttempt;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(function(){
+      controller.abort();
+      if (attempt === loadAttempt) fail();
+    }, 15000);
     status.textContent = 'Loading the voice demo…';
-    const widget = document.createElement('elevenlabs-convai');
-    widget.id = 'becky-widget';
-    widget.setAttribute('agent-id', AGENT_ID);
-    widget.setAttribute('variant', 'full');
-    widget.setAttribute('layout', 'page');
-    widget.setAttribute('mobile-fullscreen', 'false');
-    widget.setAttribute('dismissible', 'false');
-    widget.setAttribute('text-contents', JSON.stringify({
-      main_label: 'Becky · AiVic AI receptionist',
-      start_call: 'Start voice demo',
-      end_call: 'End voice demo',
-      start_chat: 'Type instead'
-    }));
-    widget.setAttribute('avatar-orb-color-1', '#0e7c6f');
-    widget.setAttribute('avatar-orb-color-2', '#f2a65a');
-    mount.replaceChildren(widget);
-    const timeout = window.setTimeout(fail, 15000);
-    script = document.createElement('script');
-    script.src = WIDGET_SRC;
-    script.async = true;
-    script.onerror = function(){ window.clearTimeout(timeout); fail(); };
-    script.onload = function(){
-      if (!window.customElements.get('elevenlabs-convai')) {
-        window.clearTimeout(timeout); fail(); return;
-      }
+    try {
+      // Preserve Becky's current public widget settings, including any terms,
+      // and use the widget's supported banner setting for this embed only.
+      const response = await fetch('https://api.us.elevenlabs.io/v1/convai/agents/' + encodeURIComponent(AGENT_ID) + '/widget', {signal: controller.signal});
+      if (!response.ok) throw new Error('Widget configuration unavailable');
+      const data = await response.json();
+      if (data.agent_id !== AGENT_ID || !data.widget_config) throw new Error('Invalid widget configuration');
+      if (controller.signal.aborted || attempt !== loadAttempt) return;
+      const config = Object.assign({}, data.widget_config, {disable_banner: true});
+      const widget = document.createElement('elevenlabs-convai');
+      widget.id = 'becky-widget';
+      widget.setAttribute('agent-id', AGENT_ID);
+      widget.setAttribute('override-config', JSON.stringify(config));
+      widget.setAttribute('variant', 'full');
+      widget.setAttribute('layout', 'page');
+      widget.setAttribute('mobile-fullscreen', 'false');
+      widget.setAttribute('dismissible', 'false');
+      widget.setAttribute('text-contents', JSON.stringify({
+        main_label: 'Becky · AiVic AI receptionist',
+        start_call: 'Start voice demo',
+        end_call: 'End voice demo',
+        start_chat: 'Type instead'
+      }));
+      widget.setAttribute('avatar-orb-color-1', '#0e7c6f');
+      widget.setAttribute('avatar-orb-color-2', '#f2a65a');
+      mount.replaceChildren(widget);
+      script = document.createElement('script');
+      script.src = WIDGET_SRC;
+      script.async = true;
+      script.onerror = function(){
+        window.clearTimeout(timeout);
+        if (attempt === loadAttempt) fail();
+      };
+      script.onload = function(){
+        if (attempt !== loadAttempt) return;
+        if (!window.customElements.get('elevenlabs-convai')) {
+          window.clearTimeout(timeout); fail(); return;
+        }
+        window.clearTimeout(timeout);
+        ready = true;
+        loading = false;
+        status.textContent = 'Ready. Tap the phone icon below to speak with Becky.';
+      };
+      document.head.appendChild(script);
+    } catch (error) {
       window.clearTimeout(timeout);
-      ready = true;
-      loading = false;
-      status.textContent = 'Ready. Tap the phone icon below to speak with Becky.';
-    };
-    document.head.appendChild(script);
+      if (attempt === loadAttempt) fail();
+    }
   }
   trigger.addEventListener('click', function(event){
     event.preventDefault();
