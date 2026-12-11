@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PHONE_DISPLAY = "250-888-4305"
-PHONE_TEL = "+12508884305"
-PHONE_SCHEMA = "+1-250-888-4305"
+PHONE_DISPLAY = "778-403-5597"
+PHONE_TEL = "+17784035597"
+PHONE_SCHEMA = "+1-778-403-5597"
 EMAIL = "sean@aivic.ca"
 
 FONT_LINK = ('<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800'
@@ -402,7 +402,7 @@ LOGO_RE = re.compile(r'<img src="(data:image/png;base64,[A-Za-z0-9+/=]+)"')
 FOOTER_RE = re.compile(r"<footer>.*?</footer>", re.S)
 FOOT_CONTACT_RE = re.compile(
     r'(<a href="mailto:sean@aivic\.ca" class="email-link">sean@aivic\.ca</a>)'
-    r'(?: · <a href="tel:\+12508884305">250-888-4305</a>)?'
+    r'(?: · <a href="tel:\+\d+">[\d -]+</a>)?'
     r'(?: · <a href="/contact/">Contact</a>)?'
     r' · aivic\.ca')
 LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
