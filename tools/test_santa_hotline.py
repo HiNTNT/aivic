@@ -130,5 +130,48 @@ class SantaHotlinePage(unittest.TestCase):
         self.assertLess(prompt, page.index('<a class="business-gift-link"'))
 
 
+    def test_goldstream_donation_link_is_optional_and_above_hotline_frame(self):
+        import re
+        page = self.page()
+        links = [a for tag, a in Elements(page).nodes if tag == 'a' and 'holiday-giving' in a.get('class', '').split()]
+        self.assertEqual(len(links), 1, 'Add one festive donation link above the call frame')
+        self.assertEqual(links[0].get('href'), 'https://goldstreamfoodbank.org/donations-canada-helps/')
+        self.assertEqual(links[0].get('target'), '_blank')
+        self.assertTrue({'noopener', 'noreferrer'}.issubset(set(links[0].get('rel', '').split())))
+        self.assertTrue('Goldstream Food Bank' in page)
+        self.assertTrue('optional Christmas donation' in page)
+        giving = re.search(r'<a class="holiday-giving"[^>]*>.*?</a>', page, re.S)
+        if giving is None:
+            self.fail('Donation invitation must be one semantic link')
+            return
+        self.assertTrue(bool(re.match(r'\s*<section class="call-cabin" id="hotline"', page[giving.end():])),
+                        'The donation invitation belongs above the entire hotline frame, not inside it')
+
+
+    def test_hotline_frame_asks_about_the_nice_list(self):
+        import re
+        heading = re.search(r'<h2 id="hotline-title">(.*?)</h2>', self.page())
+        self.assertIsNotNone(heading)
+        if heading is not None:
+            self.assertEqual(heading.group(1), 'Did you make the nice list?')
+
+    def test_share_magic_control_is_at_bottom_of_call_frame(self):
+        import re
+        page = self.page()
+        frame = re.search(r'<section class="call-cabin".*?</section>', page, re.S)
+        if frame is None:
+            self.fail('Call frame must exist')
+            return
+        self.assertTrue('id="share-magic"' in frame.group(0))
+        self.assertTrue('share the magic' in frame.group(0))
+        self.assertLess(frame.group(0).index('id="santa-mount"'), frame.group(0).index('id="share-magic"'))
+        nodes = Elements(page).nodes
+        ids = [a['id'] for tag, a in nodes if 'id' in a]
+        for expected in ['share-magic-button', 'share-options', 'share-copy', 'share-url', 'share-status']:
+            self.assertIn(expected, ids)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue('id="north-pole-share"' in page)
+
+
 if __name__ == '__main__':
     unittest.main()
