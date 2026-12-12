@@ -81,5 +81,33 @@ class SantaHotlinePage(unittest.TestCase):
                          'The feature links to the dedicated page rather than starting a conversation')
 
 
+    def test_santa_phone_link_is_distinct_from_aivic_support_and_browser_demo(self):
+        page = self.page()
+        nodes = Elements(page).nodes
+        phone_links = [a for tag, a in nodes if tag == 'a' and 'hotline-phone' in a.get('class', '').split()]
+        self.assertEqual(len(phone_links), 1, 'Add a dedicated Santa telephone link next to the browser option')
+        self.assertEqual(phone_links[0].get('href'), 'tel:+17784024045')
+        self.assertFalse('data-demo-open' in phone_links[0] or 'book-link' in phone_links[0].get('class', '').split())
+        self.assertTrue('Call Santa' in page and '778-402-4045' in page, 'Show the supplied Santa number visibly')
+        self.assertTrue('AiVic support — not the Santa hotline:' in page)
+        self.assertTrue('tel:+17784035597' in page, 'Keep the separate support number unchanged')
+        self.assertTrue(any(tag == 'button' and a.get('data-demo-open') == 'santa' for tag, a in nodes))
+
+
+    def test_both_santa_surfaces_prioritize_the_bold_phone_number(self):
+        for rel, cls in [('index.html', 'np-promo-phone'), ('santa-hotline/index.html', 'hotline-phone')]:
+            with self.subTest(page=rel):
+                text = (ROOT / rel).read_text()
+                links = [a for tag, a in Elements(text).nodes if tag == 'a' and cls in a.get('class', '').split()]
+                self.assertEqual(len(links), 1, 'Both pages need their own primary Santa call link')
+                self.assertEqual(links[0].get('href'), 'tel:+17784024045')
+                self.assertTrue('<strong class="santa-number">778-402-4045</strong>' in text,
+                                'The phone number must be visible and semantically bold')
+                if rel == 'santa-hotline/index.html':
+                    self.assertLess(text.index('<a class="hotline-phone"'), text.index('<button class="hotline-open"'))
+                else:
+                    self.assertLess(text.index('<a class="np-promo-phone"'), text.index('<a class="np-promo-cta"'))
+
+
 if __name__ == '__main__':
     unittest.main()
