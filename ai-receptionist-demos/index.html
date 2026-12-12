@@ -35,6 +35,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .card-top{padding:26px 28px 22px;background:#f8eee4;border-bottom:1px solid var(--line)}.demo-card.becky .card-top{background:#e8f2ec}
 .demo-card.sean .card-top{background:#e8f0f7}.sean .card-eyebrow .kicker,.sean .sound-mark{color:#1d6a94}
 .demo-card.santa .card-top{background:#f8e9e6}.santa .card-eyebrow .kicker,.santa .sound-mark{color:#a13232}
+.santa-page-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:#a13232;font-size:.85rem;font-weight:750;text-decoration:underline;text-underline-offset:4px}
 .card-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.card-eyebrow .kicker{color:#8b401f}.becky .card-eyebrow .kicker{color:#125c47}
 .sound-mark{display:flex;gap:4px;align-items:center;height:30px;color:#a34e29}.becky .sound-mark{color:var(--teal)}.sound-mark i{display:block;width:4px;background:currentColor;border-radius:4px;height:13px}.sound-mark i:nth-child(2),.sound-mark i:nth-child(4){height:22px}.sound-mark i:nth-child(3){height:30px}
 .card-top h2{font-size:2.5rem;margin:.8rem 0 .35rem}.role{font-size:.9rem;font-weight:650;color:var(--ink-soft)}
@@ -339,6 +340,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <p class="description">A festive AI hotline from the North Pole. Buddy the elf answers first and asks to speak with a parent or guardian.</p>
 <div class="scenario"><span class="kicker">Give the North Pole a call…</span><p>“Hello Buddy! What's happening at the North Pole today?”</p><small>A parent or guardian should supervise. Use made-up details, not a child's full name, address or school.</small></div>
 <button class="demo-open" type="button" data-demo-open="santa" aria-expanded="false" aria-controls="santa-panel"><span>Try Santa · North Pole Hotline</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<a class="santa-page-link" href="/santa-hotline/">Visit the North Pole experience →</a>
 <div class="widget-panel" id="santa-panel" role="region" aria-labelledby="santa-panel-title" hidden><h3 id="santa-panel-title">Santa’s North Pole Hotline</h3><p class="demo-status" id="santa-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="santa-mount"></div><button class="retry" type="button" data-demo-retry="santa" hidden>Retry Santa's demo</button></div>
 </div></article>
 </div>

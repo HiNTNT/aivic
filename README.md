@@ -32,3 +32,11 @@ This repo contains only deployable static files, not the full SeanOS folder.
 - Offline checks: `python3 -m unittest discover -s tools -p 'test_*.py' -v` and `node --test tools/test_demos.cjs`. Node tests simulate the DOM and remote load failures; they do not prove voice conversation quality.
 - Regenerate chrome with `python3 tools/build_chrome.py`, run it again to verify idempotence, then `git diff --check`. Browser-check desktop and mobile, including rendered shadow-root attribution and blocked-CDN retry. Opening controls does not start a billed conversation; obtain approval for an actual call test.
 - Local preview: `python3 -m http.server 8766 --bind 127.0.0.1`. The demos folder is included in `.cpanel.yml` and sitemap, but local changes are not a deployment. GitHub push requires approval, followed by cPanel Update from Remote and Deploy HEAD Commit.
+
+## Dedicated Santa hotline page
+
+- Route: `/santa-hotline/`, linked from Santa's gallery card. A Christmas/North Pole campaign layout with original snowy workshop artwork, candy-cane details, controllable CSS snowfall, and reduced-motion support.
+- Reuses the same Santa agent and the existing content-versioned gallery loader; it does not copy the integration or add a new SDK/package. Whenever `demos.js` changes, update the matching SHA-256 version in both pages; the site tests enforce this.
+- The `seasonal` variant in `tools/build_chrome.py` supplies a compact AiVic identity/back-navigation header without changing regular site chrome. Page registration, cPanel copy list and sitemap include the route. The normal site footer contact migration remains active.
+- Parent/guardian guidance, truthful Buddy-first description, seasonal AI label and original live agent consent are retained. Sean requested removing the separate processing/explanation paragraph from the page; the agent's original recording/third-party processing consent terms remain unchanged. No auto-start, autoplay audio or pre-click widget load. Opening the hotline controls does not authorize a billable call test.
+- Verify desktop/mobile, snow pause and reduced motion, keyboard access, cached reloads, consent preservation and failure/retry. Publish via the established assistant Git push / Sean cPanel deployment handoff.
