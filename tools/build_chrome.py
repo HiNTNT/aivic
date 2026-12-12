@@ -87,14 +87,13 @@ SUBS = {
     ],
 }
 
-# Homepage second row: the four promises. Every line restates a claim that is
-# already on the homepage (48 hrs target delivery, four simple phases, Island
-# owned & operated, founding/regular price). Keep them in sync with the page.
+# Homepage second row: Sean-supplied promise copy. Pricing/delivery changes here
+# do not automatically change the service cards or commercial terms elsewhere.
 PROMISES = [
-    ("/#how", "Fast", "48-hr target delivery after discovery"),
-    ("/#how", "Easy", "Four simple phases. No jargon."),
+    ("/#how", "Fast", "ready to deploy in 24hrs or less"),
+    ("/#how", "Easy", "We do the work, you see the results."),
     ("/#island", "Local", "Island owned &amp; operated"),
-    ("/#offer", "Affordable", "$499 founding · $999 regular, CAD + GST"),
+    ("/#receptionist", "Affordable", "Ai Receptionist &amp; email for just $499 per month"),
 ]
 
 # page -> (hub key, active sub href, active top-nav href)
@@ -255,8 +254,9 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 .hub-subtab span{font:700 .84rem/1.3 var(--c-sans)}
 .hub-subtab:hover{background:rgba(255,255,255,.06);color:#fff}
 .hub-subtab.is-active{background:rgba(255,255,255,.11);color:#fff}
-.hub-promise{flex:1 0 auto}
-.hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
+.hub-promise{flex:1 1 0;min-width:0}
+.hub-promise small{text-transform:none}
+.hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:normal}
 
 @media(max-width:1180px){
   .sh-nav,.sh-actions{display:none}
@@ -272,6 +272,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
   .hub-label strong{font-size:.92rem}
   .hub-tab{min-width:128px;padding:1rem .9rem .9rem}
   .hub-subtab{min-width:150px}
+  .hub-promise{flex:0 0 220px;min-width:220px}
   .hero-content,.article-hero .hero-content{padding-top:56px;padding-bottom:64px}
   .contact-hero{padding:60px 0 56px}
 }
@@ -319,7 +320,7 @@ def build_chrome(logo_src, hub, sub, top):
 
     if hub == "home":
         cells = "\n      ".join(
-            f'<a class="hub-subtab hub-promise" href="{h}"><small>{i + 1:02d} · {k}</small><span>{t}</span></a>'
+            f'<a class="hub-subtab hub-promise" href="{h}"><small>{i + 1:02d} - {k}:</small><span>{t}</span></a>'
             for i, (h, k, t) in enumerate(PROMISES))
     else:
         cells = []

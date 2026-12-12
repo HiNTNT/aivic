@@ -39,5 +39,37 @@ class ReceptionistDemos(unittest.TestCase):
         self.assertIn('https://aivic.ca/ai-receptionist-demos/', locations)
 
 
+    def test_homepage_second_row_promise_links_match_requested_copy(self):
+        import html
+        import re
+        import runpy
+        chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
+        markup = chrome['build_chrome']('data:image/png;base64,AA==', 'home', None, None)
+        cells = re.findall(r'<a class="hub-subtab hub-promise" href="([^"]+)">(.*?)</a>', markup, re.S)
+        actual = [(href, ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', cell)).split()))
+                  for href, cell in cells]
+        self.assertEqual(actual, [
+            ('/#how', '01 - Fast: ready to deploy in 24hrs or less'),
+            ('/#how', '02 - Easy: We do the work, you see the results.'),
+            ('/#island', '03 - Local: Island owned & operated'),
+            ('/#receptionist', '04 - Affordable: Ai Receptionist & email for just $499 per month'),
+        ])
+        homepage = (ROOT / 'index.html').read_text()
+        ids = {attrs.get('id') for tag, attrs in Elements(homepage).nodes}
+        for href, _ in actual:
+            self.assertIn(href.split('#')[1], ids)
+
+    def test_generated_chrome_is_current_and_idempotent(self):
+        import runpy
+        chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
+        for rel in chrome['PAGES']:
+            with self.subTest(page=rel):
+                current = (ROOT / rel).read_text()
+                regenerated, _ = chrome['transform'](rel, current)
+                self.assertEqual(current, regenerated)
+                second, _ = chrome['transform'](rel, regenerated)
+                self.assertEqual(regenerated, second)
+
+
 if __name__ == '__main__':
     unittest.main()

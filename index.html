@@ -559,8 +559,9 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 .hub-subtab span{font:700 .84rem/1.3 var(--c-sans)}
 .hub-subtab:hover{background:rgba(255,255,255,.06);color:#fff}
 .hub-subtab.is-active{background:rgba(255,255,255,.11);color:#fff}
-.hub-promise{flex:1 0 auto}
-.hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
+.hub-promise{flex:1 1 0;min-width:0}
+.hub-promise small{text-transform:none}
+.hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:normal}
 
 @media(max-width:1180px){
   .sh-nav,.sh-actions{display:none}
@@ -576,6 +577,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
   .hub-label strong{font-size:.92rem}
   .hub-tab{min-width:128px;padding:1rem .9rem .9rem}
   .hub-subtab{min-width:150px}
+  .hub-promise{flex:0 0 220px;min-width:220px}
   .hero-content,.article-hero .hero-content{padding-top:56px;padding-bottom:64px}
   .contact-hero{padding:60px 0 56px}
 }
@@ -663,10 +665,10 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
   </div>
   <div class="hub-sub">
     <div class="hub-inner">
-      <a class="hub-subtab hub-promise" href="/#how"><small>01 · Fast</small><span>48-hr target delivery after discovery</span></a>
-      <a class="hub-subtab hub-promise" href="/#how"><small>02 · Easy</small><span>Four simple phases. No jargon.</span></a>
-      <a class="hub-subtab hub-promise" href="/#island"><small>03 · Local</small><span>Island owned &amp; operated</span></a>
-      <a class="hub-subtab hub-promise" href="/#offer"><small>04 · Affordable</small><span>$499 founding · $999 regular, CAD + GST</span></a>
+      <a class="hub-subtab hub-promise" href="/#how"><small>01 - Fast:</small><span>ready to deploy in 24hrs or less</span></a>
+      <a class="hub-subtab hub-promise" href="/#how"><small>02 - Easy:</small><span>We do the work, you see the results.</span></a>
+      <a class="hub-subtab hub-promise" href="/#island"><small>03 - Local:</small><span>Island owned &amp; operated</span></a>
+      <a class="hub-subtab hub-promise" href="/#receptionist"><small>04 - Affordable:</small><span>Ai Receptionist &amp; email for just $499 per month</span></a>
     </div>
   </div>
 </nav>
