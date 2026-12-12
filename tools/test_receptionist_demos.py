@@ -71,5 +71,19 @@ class ReceptionistDemos(unittest.TestCase):
                 self.assertEqual(regenerated, second)
 
 
+    def test_homepage_primary_call_buttons_use_phone_not_booking_wiring(self):
+        import runpy
+        chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
+        home = (ROOT / 'index.html').read_text()
+        call_links = [attrs for tag, attrs in Elements(home).nodes
+                      if tag == 'a' and 'call-link' in attrs.get('class', '').split()]
+        self.assertEqual(len(call_links), 2)
+        self.assertEqual(home.count('Give us a call <span'), 2)
+        self.assertNotIn('Request a Founding Client Assessment <span', home)
+        for attrs in call_links:
+            self.assertEqual(attrs.get('href'), 'tel:' + chrome['PHONE_TEL'])
+            self.assertNotIn('book-link', attrs.get('class', '').split())
+
+
 if __name__ == '__main__':
     unittest.main()
