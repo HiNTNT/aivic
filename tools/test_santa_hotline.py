@@ -209,5 +209,27 @@ class SantaHotlinePage(unittest.TestCase):
         self.assertTrue('.sponsor-art *{animation:none' in page)
 
 
+    def test_sponsor_snow_reuses_the_page_snow_style_and_motion_controls(self):
+        import re
+        page = self.page()
+        snow = re.search(r'<span class="sponsor-snow"[^>]*>.*?</span>', page, re.S)
+        if snow is None:
+            self.fail('Add a full-banner snowfall layer using the existing background snow style')
+            return
+        background = re.search(r'<div class="snowfield"[^>]*>.*?</div>', page, re.S)
+        self.assertIsNotNone(background)
+        if background is None:
+            return
+        flakes = lambda markup: [a.get('style') for tag, a in Elements(markup).nodes
+                                 if tag == 'i' and 'snowflake' in a.get('class', '').split()]
+        self.assertGreater(len(flakes(snow.group(0))), 0)
+        self.assertEqual(flakes(snow.group(0)), flakes(background.group(0)),
+                         'Reuse the exact flake sizes, spacing, speeds and phases from the page background')
+        self.assertIn('aria-hidden="true"', snow.group(0))
+        self.assertTrue('@keyframes sponsor-fall' in page)
+        self.assertTrue('.sponsor-motion-toggle:checked~.sponsor-link .sponsor-snow .snowflake' in page)
+        self.assertTrue('.sponsor-snow .snowflake{animation:none}' in page)
+
+
 if __name__ == '__main__':
     unittest.main()
