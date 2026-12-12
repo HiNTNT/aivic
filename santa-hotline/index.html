@@ -27,8 +27,10 @@ button,input{font:inherit}a{color:inherit}button,a{-webkit-tap-highlight-color:t
 .north-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:58px;max-width:1240px;padding:30px 40px 0;margin:auto;align-items:start}
 .story{min-width:0;padding-top:8px}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--gold);font-size:.68rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase;margin:0 0 24px}.eyebrow:before{content:"✦";font-size:1.1rem}
 h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.6rem,6.4vw,6.2rem);font-weight:400;line-height:.99;letter-spacing:-.045em;margin-bottom:24px}h1 em{color:var(--gold);font-weight:400}h1 .title-line{display:block}
+h1 .title-journey{font-size:.58em;line-height:1.35;letter-spacing:-.025em;white-space:nowrap}
 .story-copy{max-width:40ch;color:#d0ded0;font-size:1rem;line-height:1.8;margin-bottom:18px}.season-label{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.72rem;letter-spacing:.03em;margin-bottom:8px}.season-label:before{content:"";height:1px;width:24px;background:var(--gold);opacity:.7}
 .scene{display:block;width:calc(100% + 28px);height:auto;margin:30px -14px -8px;overflow:visible}.snow-control{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:.75rem;color:#d0ded0;cursor:pointer;margin-top:8px}.snow-control input{width:17px;height:17px;accent-color:var(--red)}
+.business-gift{margin-top:18px}.business-gift p{margin:0 0 8px;color:#b9cfc1;font-size:.78rem;line-height:1.7}.business-gift-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid rgba(226,189,114,.4);border-radius:5px;color:#ead8b0;font-size:.78rem;font-weight:650;line-height:1.6;text-decoration:none}.business-gift-link:hover{border-color:var(--gold);background:rgba(255,247,229,.04)}.business-gift-link span{flex:none}
 .call-cabin{position:relative;background:var(--cream);color:var(--ink);padding:38px 30px 28px;border-radius:12px 12px 5px 5px;box-shadow:0 20px 70px #051b1b70;margin:6px 0 0;min-width:0;border:1px solid #ddcda6}
 .call-cabin:before{content:"";position:absolute;top:0;left:0;right:0;height:9px;border-radius:11px 11px 0 0;background:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--cream) 12px 24px)}
 .cabin-label{font:700 .63rem/1.5 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--red);display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid #e2d5b7;margin-bottom:22px}.cabin-label span:last-child{font-size:1rem;letter-spacing:0}
@@ -71,10 +73,11 @@ footer{position:relative;z-index:2;padding:26px 40px 34px;background:#e8ecdf;col
 <div class="north-grid">
 <div class="story"><div class="intro-copy">
 <p class="eyebrow">Santa’s North Pole Hotline</p>
-<h1><span class="title-line">A little magic.</span><span class="title-line">A call to the</span><em>North Pole.</em></h1>
-<p class="story-copy">The snow is falling. The workshop is glowing. And a friendly elf is waiting to welcome you to a little Christmas make-believe.</p>
+<h1><span class="title-line">A little magic.</span><span class="title-line title-journey">From Victoria to the</span><em>North Pole</em></h1>
+<p class="story-copy">The snow is falling. The workshop is glowing. Buddy the friendly elf is waiting to welcome you to a little Christmas experience with Santa himself.</p>
 <p class="season-label">A seasonal AI voice experience</p><br>
 <label class="snow-control" for="pause-snow"><input type="checkbox" id="pause-snow"> Pause the snowfall</label>
+<aside class="business-gift" aria-label="For local business owners"><p>Are you a local business owner?</p><a class="business-gift-link" href="/ai-receptionist-demos/">Get the gift of time for Christmas <span aria-hidden="true">→</span></a></aside>
 </div>
 <svg class="scene" viewBox="0 0 640 330" role="img" aria-label="A snowy North Pole workshop with glowing windows, fir trees and a candy-cane signpost">
 <defs><pattern id="pole-stripes" patternUnits="userSpaceOnUse" width="18" height="18" patternTransform="rotate(-35)"><rect width="18" height="18" fill="#fff5df"/><rect width="8" height="18" fill="#b93a42"/></pattern></defs>

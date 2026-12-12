@@ -109,5 +109,25 @@ class SantaHotlinePage(unittest.TestCase):
                     self.assertLess(text.index('<a class="np-promo-phone"'), text.index('<a class="np-promo-cta"'))
 
 
+    def test_victoria_title_intro_and_subtle_business_demo_link(self):
+        import re
+        page = self.page()
+        heading = re.search(r'<h1>(.*?)</h1>', page, re.S)
+        if heading is None:
+            self.fail('Santa page needs its hero heading')
+            return
+        lines = re.findall(r'<(?:span|em)\b[^>]*>([^<]+)</(?:span|em)>', heading.group(1))
+        self.assertEqual(lines, ['A little magic.', 'From Victoria to the', 'North Pole'])
+        self.assertTrue('The snow is falling. The workshop is glowing. Buddy the friendly elf is waiting to welcome you to a little Christmas experience with Santa himself.' in page)
+        nodes = Elements(page).nodes
+        gifts = [a for tag, a in nodes if tag == 'a' and 'business-gift-link' in a.get('class', '').split()]
+        self.assertEqual(len(gifts), 1)
+        self.assertEqual(gifts[0].get('href'), '/ai-receptionist-demos/')
+        self.assertTrue('Get the gift of time for Christmas' in page)
+        prompt = page.index('Are you a local business owner?')
+        self.assertLess(page.index('for="pause-snow"'), prompt)
+        self.assertLess(prompt, page.index('<a class="business-gift-link"'))
+
+
 if __name__ == '__main__':
     unittest.main()
