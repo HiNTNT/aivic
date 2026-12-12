@@ -99,5 +99,16 @@ class ReceptionistDemos(unittest.TestCase):
         self.assertIn("agent_8701m9mak8fxfr6rw82b03gzzghb", (ROOT / 'ai-receptionist-demos/demos.js').read_text())
 
 
+    def test_demo_script_url_tracks_its_content_hash(self):
+        import hashlib
+        script = ROOT / 'ai-receptionist-demos/demos.js'
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        expected = './demos.js?v=' + hashlib.sha256(script.read_bytes()).hexdigest()[:12]
+        sources = [attrs['src'] for tag, attrs in Elements(page).nodes
+                   if tag == 'script' and attrs.get('src', '').startswith('./demos.js')]
+        self.assertEqual(sources, [expected],
+                         'Use a content-versioned URL so returning visitors do not load a stale agent registry')
+
+
 if __name__ == '__main__':
     unittest.main()
