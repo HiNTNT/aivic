@@ -89,7 +89,7 @@ class ReceptionistDemos(unittest.TestCase):
         page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
         nodes = Elements(page).nodes
         triggers = [attrs for tag, attrs in nodes if tag == 'button' and 'data-demo-open' in attrs]
-        self.assertEqual([attrs['data-demo-open'] for attrs in triggers], ['donna', 'becky', 'sean'])
+        self.assertEqual([attrs['data-demo-open'] for attrs in triggers][:3], ['donna', 'becky', 'sean'])
         ids = [attrs['id'] for tag, attrs in nodes if 'id' in attrs]
         self.assertEqual(len(ids), len(set(ids)), 'Every card must have unique accessible IDs')
         for attrs in triggers:
@@ -98,6 +98,20 @@ class ReceptionistDemos(unittest.TestCase):
         self.assertIn('A.i. Vic Receptionist', page)
         self.assertIn("agent_8701m9mak8fxfr6rw82b03gzzghb", (ROOT / 'ai-receptionist-demos/demos.js').read_text())
 
+
+    def test_gallery_includes_santa_and_preserves_existing_cards(self):
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        nodes = Elements(page).nodes
+        triggers = [attrs for tag, attrs in nodes if tag == 'button' and 'data-demo-open' in attrs]
+        self.assertEqual([attrs['data-demo-open'] for attrs in triggers], ['donna', 'becky', 'sean', 'santa'])
+        ids = [attrs['id'] for tag, attrs in nodes if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for attrs in triggers:
+            self.assertIn(attrs['aria-controls'], ids)
+        self.assertIn('Santa’s North Pole Hotline', page)
+        self.assertIn('Buddy the elf', page)
+        self.assertIn('parent or guardian', page)
+        self.assertIn('agent_5601m9mbwx92fb4v4f8c3z8p8wv0', (ROOT / 'ai-receptionist-demos/demos.js').read_text())
 
     def test_demo_script_url_tracks_its_content_hash(self):
         import hashlib

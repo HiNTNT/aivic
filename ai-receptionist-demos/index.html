@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Try AI Receptionist Demos by Industry | AiVic, Victoria BC</title>
-<meta name="description" content="Meet Sean, the AiVic receptionist, Donna for HVAC, and Becky for general business. Try an AI receptionist conversation in your browser with AiVic, Victoria BC.">
+<meta name="description" content="Try Donna for HVAC, Becky and Sean for business, or Santa’s North Pole Hotline for a seasonal demo. Browser voice demos from AiVic, Victoria BC.">
 <link rel="canonical" href="https://aivic.ca/ai-receptionist-demos/">
 <meta property="og:title" content="Try AI Receptionist Demos by Industry | AiVic">
 <meta property="og:description" content="Pick a receptionist. Play the customer. Hear how the conversation feels.">
@@ -34,6 +34,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .demo-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
 .card-top{padding:26px 28px 22px;background:#f8eee4;border-bottom:1px solid var(--line)}.demo-card.becky .card-top{background:#e8f2ec}
 .demo-card.sean .card-top{background:#e8f0f7}.sean .card-eyebrow .kicker,.sean .sound-mark{color:#1d6a94}
+.demo-card.santa .card-top{background:#f8e9e6}.santa .card-eyebrow .kicker,.santa .sound-mark{color:#a13232}
 .card-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.card-eyebrow .kicker{color:#8b401f}.becky .card-eyebrow .kicker{color:#125c47}
 .sound-mark{display:flex;gap:4px;align-items:center;height:30px;color:#a34e29}.becky .sound-mark{color:var(--teal)}.sound-mark i{display:block;width:4px;background:currentColor;border-radius:4px;height:13px}.sound-mark i:nth-child(2),.sound-mark i:nth-child(4){height:22px}.sound-mark i:nth-child(3){height:30px}
 .card-top h2{font-size:2.5rem;margin:.8rem 0 .35rem}.role{font-size:.9rem;font-weight:650;color:var(--ink-soft)}
@@ -301,7 +302,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <div class="wrap">
 <p class="kicker">AI receptionist demos · Victoria, BC</p>
 <h1>Hear how your next call <span>could sound.</span></h1>
-<p class="intro">A different business needs a different conversation. Meet Donna for HVAC, try Becky for a general business enquiry, or talk to Sean, the AiVic receptionist. You play the customer.</p>
+<p class="intro">A different business needs a different conversation. Meet Donna for HVAC, try Becky for a general business enquiry, or talk to Sean, the AiVic receptionist. For something festive, try Santa’s North Pole Hotline. You play the caller.</p>
 <div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span></div>
 </div>
 </section>
@@ -332,6 +333,14 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <button class="demo-open" type="button" data-demo-open="sean" aria-expanded="false" aria-controls="sean-panel"><span>Try Sean · AiVic receptionist</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 <div class="widget-panel" id="sean-panel" role="region" aria-labelledby="sean-panel-title" hidden><h3 id="sean-panel-title">Talk to Sean</h3><p class="demo-status" id="sean-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="sean-mount"></div><button class="retry" type="button" data-demo-retry="sean" hidden>Retry Sean's demo</button></div>
 </div></article>
+<article class="demo-card santa" id="santa">
+<div class="card-top"><div class="card-eyebrow"><p class="kicker">Seasonal &amp; entertainment</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Santa</h2><p class="role">Santa’s North Pole Hotline · Seasonal demo</p></div>
+<div class="card-body">
+<p class="description">A festive AI hotline from the North Pole. Buddy the elf answers first and asks to speak with a parent or guardian.</p>
+<div class="scenario"><span class="kicker">Give the North Pole a call…</span><p>“Hello Buddy! What's happening at the North Pole today?”</p><small>A parent or guardian should supervise. Use made-up details, not a child's full name, address or school.</small></div>
+<button class="demo-open" type="button" data-demo-open="santa" aria-expanded="false" aria-controls="santa-panel"><span>Try Santa · North Pole Hotline</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<div class="widget-panel" id="santa-panel" role="region" aria-labelledby="santa-panel-title" hidden><h3 id="santa-panel-title">Santa’s North Pole Hotline</h3><p class="demo-status" id="santa-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="santa-mount"></div><button class="retry" type="button" data-demo-retry="santa" hidden>Retry Santa's demo</button></div>
+</div></article>
 </div>
 <aside class="demo-note" aria-label="Before you try a demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v2"/></svg><div><p><strong>These are demos, not a real service desk.</strong> They do not book real appointments or dispatch technicians. For an actual emergency, contact the appropriate emergency service.</p><p>Use fictional details, not personal or customer information. Your audio and messages are processed by a third-party voice AI service. Your browser will ask for microphone access when you start a call. End your current call before trying another demo.</p></div></aside>
 <noscript><p style="margin-top:20px">Voice demos need JavaScript. Please <a href="/contact/" style="text-decoration:underline">contact AiVic</a> if you need help trying one.</p></noscript>
@@ -349,7 +358,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
     </div>
   </div>
 </footer>
-<script src="./demos.js?v=513babc0be25" defer></script>
+<script src="./demos.js?v=1caa063ed4f6" defer></script>
 <script id="aivic-chrome-js">
 (function(){
   var d=document,hdr=d.querySelector('[data-site-header]');if(!hdr)return;

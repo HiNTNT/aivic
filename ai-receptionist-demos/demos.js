@@ -5,7 +5,8 @@
   const DEMOS = {
     donna: {name: 'Donna', label: 'HVAC receptionist', agentId: 'agent_4901m9k74qeffe3bhb62ftvp7ckf'},
     becky: {name: 'Becky', label: 'AiVic receptionist', agentId: 'agent_6601m9faeda0f3pvz6qsg13z9xwa'},
-    sean: {name: 'Sean', label: 'A.i. Vic Receptionist', agentId: 'agent_8701m9mak8fxfr6rw82b03gzzghb'}
+    sean: {name: 'Sean', label: 'A.i. Vic Receptionist', agentId: 'agent_8701m9mak8fxfr6rw82b03gzzghb'},
+    santa: {name: 'Santa', label: 'North Pole Hotline', agentId: 'agent_5601m9mbwx92fb4v4f8c3z8p8wv0'}
   };
   const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.32.0/dist/index.js';
   const TIMEOUT_MS = 15000;

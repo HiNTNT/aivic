@@ -21,13 +21,13 @@ function fixture(options = {}) {
     scrollIntoView() {}
   }
   const ids = {}, opens = [], retries = [], scripts = [], fetches = [];
-  for (const key of ['donna', 'becky', 'sean']) {
+  for (const key of ['donna', 'becky', 'sean', 'santa']) {
     for (const suffix of ['panel', 'mount', 'status']) ids[key + '-' + suffix] = new Element();
     const open = new Element('button'); open.setAttribute('data-demo-open', key); opens.push(open);
     const retry = new Element('button'); retry.setAttribute('data-demo-retry', key); retries.push(retry);
   }
   const registered = new Map();
-  const config = {terms_text: 'Keep the original consent', terms_key: 'consent-v1', disable_banner: false, language: 'en'};
+  const config = {terms_text: 'Keep the original consent', terms_html: '<p>Keep the original consent</p>', terms_key: 'consent-v1', disable_banner: false, language: 'en'};
   const timers = new Map(); let nextTimer = 0;
   const context = {
     AbortController, Promise, Object, Error, encodeURIComponent,
@@ -178,6 +178,26 @@ test('Sean mounts lazily with his exact ID and shares the SDK with both existing
   assert.equal(f.fetches.length, 3);
   assert.equal(f.scripts.length, 1);
   assert.equal(f.ids['sean-mount'].children[0], widget);
+  assert.equal(f.timers.size, 0);
+});
+
+test('Santa mounts lazily, preserves consent, and shares the SDK with all existing demos', async () => {
+  const f = fixture();
+  assert.equal(f.fetches.length, 0);
+  assert.equal(f.scripts.length, 0);
+  f.opens[3].click(); f.opens[3].click(); await settle();
+  assert.equal(f.ids['santa-mount'].children.length, 1, 'Santa must have a working independent loader');
+  const widget = f.ids['santa-mount'].children[0];
+  assert.equal(widget.getAttribute('agent-id'), 'agent_5601m9mbwx92fb4v4f8c3z8p8wv0');
+  const cfg = JSON.parse(widget.getAttribute('override-config'));
+  assert.equal(cfg.disable_banner, true);
+  for (const key of ['terms_text', 'terms_html', 'terms_key', 'language']) assert.equal(cfg[key], f.config[key]);
+  assert.match(JSON.parse(widget.getAttribute('text-contents')).main_label, /^Santa/);
+  for (const open of f.opens.slice(0, 3)) open.click();
+  await settle();
+  assert.equal(f.fetches.length, 4);
+  assert.equal(f.scripts.length, 1);
+  assert.equal(f.ids['santa-mount'].children[0], widget);
   assert.equal(f.timers.size, 0);
 });
 
