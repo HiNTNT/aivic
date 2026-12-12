@@ -275,6 +275,19 @@
   @media(max-width:620px){.tool-card{grid-template-columns:1fr}.tool-logo-wrap{position:static}.quick-winners{grid-template-columns:1fr}}
 
 
+  /* North Pole seasonal feature */
+  .np-promo{position:relative;overflow:hidden;padding:52px 0;background:#143632;color:#fff7e5;border-top:8px solid #ae303b}
+  .np-promo:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,247,229,.18) 1px,transparent 1.4px);background-size:63px 59px}
+  .np-promo-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+  .np-promo-kicker{display:block;margin-bottom:15px;color:#e2bd72;font:700 .68rem/1.6 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+  .np-promo h2{font:400 clamp(2.1rem,4vw,3.2rem)/1.08 Georgia,serif;letter-spacing:-.035em;color:#fff7e5;margin:0 0 18px}
+  .np-promo-copy p{max-width:47ch;font-size:.98rem;line-height:1.8;color:#d0ded0;margin:0 0 24px}
+  .np-promo-cta{display:inline-flex;justify-content:center;align-items:center;gap:20px;min-height:58px;padding:15px 22px;background:#ae303b;color:white;border:1px solid #8c2430;border-radius:6px;font-weight:750;box-shadow:0 4px 0 #8c2430;transition:background .15s}
+  .np-promo-cta:hover{background:#8c2430}.np-promo-cta:focus-visible{outline:3px solid #e2bd72;outline-offset:5px}
+  .np-promo-art{display:block;width:100%;height:auto;max-height:290px}
+  @media(max-width:760px){.np-promo{padding:40px 0 26px}.np-promo-inner{grid-template-columns:1fr;gap:18px}.np-promo-art{max-height:210px}.np-promo-cta{width:100%}}
+  @media(prefers-reduced-motion:reduce){.np-promo-cta{transition:none}}
+
   /* ai voice receptionist (homepage feature) */
   .rx{background:var(--sand);padding:84px 0 72px}
   .rx-inner{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
@@ -741,6 +754,34 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
       <span><span class="tick">✦</span> Discovery call + written assessment + follow-up review</span>
       <span><span class="tick">✦</span> Practical recommendation guarantee — see details below</span>
     </div>
+  </div>
+</section>
+
+<!-- ===================== NORTH POLE HOTLINE ===================== -->
+<section class="np-promo" id="north-pole-hotline" aria-labelledby="np-promo-title">
+  <div class="wrap np-promo-inner">
+    <div class="np-promo-copy">
+      <span class="np-promo-kicker">A little holiday magic · AI voice experience</span>
+      <h2 id="np-promo-title">Santa’s North Pole Hotline</h2>
+      <p>A little Christmas make-believe, with Buddy the elf answering first. Bring a parent or guardian and step into the North Pole experience.</p>
+      <a class="np-promo-cta" href="/santa-hotline/">Visit the North Pole <span aria-hidden="true">→</span></a>
+    </div>
+    <svg class="np-promo-art" viewBox="0 0 640 330" aria-hidden="true">
+<defs><pattern id="promo-pole-stripes" patternUnits="userSpaceOnUse" width="18" height="18" patternTransform="rotate(-35)"><rect width="18" height="18" fill="#fff5df"/><rect width="8" height="18" fill="#b93a42"/></pattern></defs>
+<path d="M0 268Q150 224 299 267T640 247V330H0Z" fill="#b6c9b7"/>
+<path d="M0 286Q150 246 350 281T640 268V330H0Z" fill="#edf2e9"/>
+<g fill="#315b4b" stroke="#bdd0bd" stroke-width="3" stroke-linejoin="round"><path d="M72 125 39 192h20l-29 48h84L85 192h19Z"/><path d="M541 111 509 177h17l-25 45h84l-25-45h15Z"/><path d="M594 169 571 214h13l-20 34h61l-21-34h13Z"/></g>
+<g fill="#f0f4e9"><path d="m72 125-11 22 11-7 11 7Z"/><path d="m541 111-13 27 13-7 13 7Z"/><path d="m594 169-10 20 10-6 10 6Z"/></g>
+<path d="M182 161h256v114H182Z" fill="#a13b3b"/><path d="M181 164h257v11H181Z" fill="#733034"/><path d="M167 164 311 77l143 87Z" fill="#f4f5ee"/><path d="m193 163 118-70 116 70Z" fill="#3a4c3d"/>
+<path d="M366 88V52h25v54" fill="#8c4241"/><path d="M361 52h36v9h-36Z" fill="#f7f4e9"/><path d="M380 37c-16-13 19-15 5-29" fill="none" stroke="#8ea998" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+<g fill="#efcc7c" stroke="#6c3432" stroke-width="7"><rect x="205" y="192" width="43" height="45" rx="2"/><rect x="371" y="192" width="43" height="45" rx="2"/><path d="M287 275v-64a24 24 0 0 1 48 0v64Z"/></g>
+<g stroke="#8c4241" stroke-width="4"><path d="M226 192v45m-21-22h43m144-23v45m-21-22h43"/></g><circle cx="325" cy="242" r="3" fill="#563a2b"/>
+<rect x="266" y="151" width="91" height="22" rx="3" fill="#e5c782"/><text x="311" y="166" text-anchor="middle" fill="#733034" font-family="Georgia,serif" font-size="11">THE WORKSHOP</text>
+<path d="M178 275h265" stroke="#fff8e9" stroke-width="9" stroke-linecap="round"/><path d="M298 279q30 4 38 27" fill="none" stroke="#d6dfcf" stroke-width="19"/>
+<rect x="119" y="150" width="14" height="132" rx="6" fill="url(#promo-pole-stripes)"/><path d="M97 161h83l14 16-14 16H97Z" fill="#e5c782" stroke="#8f682e" stroke-width="2"/><text x="143" y="182" text-anchor="middle" fill="#553a2a" font-family="Georgia,serif" font-size="10">NORTH POLE</text>
+<g fill="#e2bd72"><path d="m463 44 3 8 9 1-7 6 2 9-7-5-8 5 2-9-7-6 10-1Z"/><circle cx="196" cy="62" r="2"/><circle cx="493" cy="114" r="2"/></g>
+<path d="M0 310q155-22 299 1t341-1v20H0Z" fill="#f4f5ee"/>
+</svg>
   </div>
 </section>
 

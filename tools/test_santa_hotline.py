@@ -65,5 +65,21 @@ class SantaHotlinePage(unittest.TestCase):
         self.assertIn('for="pause-snow"', page)
 
 
+    def test_homepage_features_hotline_immediately_above_receptionist(self):
+        import re
+        home = (ROOT / 'index.html').read_text()
+        promo = re.search(r'<section\b[^>]*id="north-pole-hotline"[^>]*>.*?</section>', home, re.S)
+        if promo is None:
+            self.fail('Homepage needs the dedicated North Pole feature section')
+            return
+        self.assertTrue(bool(re.match(r'\s*(?:<!--.*?-->\s*)*<section\b[^>]*id="receptionist"',
+                                      home[promo.end():], re.S)),
+                        'Place the new section immediately before the existing receptionist section')
+        self.assertTrue('href="/santa-hotline/"' in promo.group(0))
+        self.assertTrue('Buddy the elf' in promo.group(0))
+        self.assertFalse('<script' in promo.group(0) or 'data-demo-open' in promo.group(0),
+                         'The feature links to the dedicated page rather than starting a conversation')
+
+
 if __name__ == '__main__':
     unittest.main()
