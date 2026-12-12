@@ -85,5 +85,19 @@ class ReceptionistDemos(unittest.TestCase):
             self.assertNotIn('book-link', attrs.get('class', '').split())
 
 
+    def test_gallery_includes_sean_without_replacing_existing_demos(self):
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        nodes = Elements(page).nodes
+        triggers = [attrs for tag, attrs in nodes if tag == 'button' and 'data-demo-open' in attrs]
+        self.assertEqual([attrs['data-demo-open'] for attrs in triggers], ['donna', 'becky', 'sean'])
+        ids = [attrs['id'] for tag, attrs in nodes if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)), 'Every card must have unique accessible IDs')
+        for attrs in triggers:
+            self.assertIn(attrs['aria-controls'], ids)
+        self.assertIn('Talk to Sean', page)
+        self.assertIn('A.i. Vic Receptionist', page)
+        self.assertIn("agent_8701m9mak8fxfr6rw82b03gzzghb", (ROOT / 'ai-receptionist-demos/demos.js').read_text())
+
+
 if __name__ == '__main__':
     unittest.main()

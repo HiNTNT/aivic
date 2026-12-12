@@ -23,7 +23,7 @@ This repo contains only deployable static files, not the full SeanOS folder.
 ## AI receptionist demo selection
 
 - Route: `/ai-receptionist-demos/`, prominently linked from the homepage receptionist section and shared Explore navigation.
-- Real agents: Donna (HVAC, Westshore HVAC demo), `agent_4901m9k74qeffe3bhb62ftvp7ckf`; Becky (general business, AiVic), `agent_6601m9faeda0f3pvz6qsg13z9xwa`.
+- Real agents: Donna (HVAC, Westshore HVAC demo), `agent_4901m9k74qeffe3bhb62ftvp7ckf`; Becky (general business, AiVic), `agent_6601m9faeda0f3pvz6qsg13z9xwa`; Sean (A.i. Vic Receptionist), `agent_8701m9mak8fxfr6rw82b03gzzghb`. Each has an independent card and retry controls; all three share one lazy-loaded SDK.
 - `ai-receptionist-demos/demos.js` maps the agents. Add a matching accessible card in the page when adding a genuinely provisioned agent; do not advertise nonexistent demos.
 - The pinned widget SDK loads only after a visitor opens a demo. Its public configuration is fetched on demand; all existing terms are retained and the supported embed-local `disable_banner: true` setting removes provider attribution. No API keys or remote agent settings are changed.
 - A card opens the voice controls; the visitor starts the conversation separately. End one call before starting another. This is a simulation, not real appointment scheduling or emergency dispatch.

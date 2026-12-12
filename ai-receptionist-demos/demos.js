@@ -4,7 +4,8 @@
   // Add real, provisioned agents here and matching accessible cards in index.html.
   const DEMOS = {
     donna: {name: 'Donna', label: 'HVAC receptionist', agentId: 'agent_4901m9k74qeffe3bhb62ftvp7ckf'},
-    becky: {name: 'Becky', label: 'AiVic receptionist', agentId: 'agent_6601m9faeda0f3pvz6qsg13z9xwa'}
+    becky: {name: 'Becky', label: 'AiVic receptionist', agentId: 'agent_6601m9faeda0f3pvz6qsg13z9xwa'},
+    sean: {name: 'Sean', label: 'A.i. Vic Receptionist', agentId: 'agent_8701m9mak8fxfr6rw82b03gzzghb'}
   };
   const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.32.0/dist/index.js';
   const TIMEOUT_MS = 15000;

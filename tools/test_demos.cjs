@@ -21,7 +21,7 @@ function fixture(options = {}) {
     scrollIntoView() {}
   }
   const ids = {}, opens = [], retries = [], scripts = [], fetches = [];
-  for (const key of ['donna', 'becky']) {
+  for (const key of ['donna', 'becky', 'sean']) {
     for (const suffix of ['panel', 'mount', 'status']) ids[key + '-' + suffix] = new Element();
     const open = new Element('button'); open.setAttribute('data-demo-open', key); opens.push(open);
     const retry = new Element('button'); retry.setAttribute('data-demo-retry', key); retries.push(retry);
@@ -36,7 +36,7 @@ function fixture(options = {}) {
       querySelectorAll: selector => selector === '[data-demo-open]' ? opens : retries,
       querySelector: selector => {
         const m = selector.match(/\[data-demo-(open|retry)="(\w+)"\]/);
-        return m ? (m[1] === 'open' ? opens : retries)[m[2] === 'donna' ? 0 : 1] : null;
+        return m ? (m[1] === 'open' ? opens : retries).find(el => el.getAttribute('data-demo-' + m[1]) === m[2]) : null;
       },
       createElement: tag => new Element(tag),
       head: {appendChild(script) {
@@ -157,6 +157,27 @@ test('SDK timeout cleans up failed script and permits a clean retry', async () =
   f.retries[0].click(); await settle();
   assert.equal(f.ids['donna-mount'].children.length, 1);
   assert.equal(f.scripts.length, 2);
+  assert.equal(f.timers.size, 0);
+});
+
+test('Sean mounts lazily with his exact ID and shares the SDK with both existing agents', async () => {
+  const f = fixture();
+  assert.equal(f.fetches.length, 0);
+  assert.equal(f.scripts.length, 0);
+  f.opens[2].click(); f.opens[2].click();
+  await settle();
+  assert.equal(f.ids['sean-mount'].children.length, 1, 'Sean must mount without replacing the existing agents');
+  const widget = f.ids['sean-mount'].children[0];
+  assert.equal(widget.getAttribute('agent-id'), 'agent_8701m9mak8fxfr6rw82b03gzzghb');
+  const cfg = JSON.parse(widget.getAttribute('override-config'));
+  assert.equal(cfg.disable_banner, true);
+  assert.equal(cfg.terms_text, f.config.terms_text);
+  assert.equal(cfg.terms_key, f.config.terms_key);
+  assert.match(JSON.parse(widget.getAttribute('text-contents')).main_label, /^Sean/);
+  f.opens[0].click(); f.opens[1].click(); await settle();
+  assert.equal(f.fetches.length, 3);
+  assert.equal(f.scripts.length, 1);
+  assert.equal(f.ids['sean-mount'].children[0], widget);
   assert.equal(f.timers.size, 0);
 });
 

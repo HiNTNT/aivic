@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Try AI Receptionist Demos by Industry | AiVic, Victoria BC</title>
-<meta name="description" content="Meet Donna for HVAC and Becky for general business. Try an AI receptionist conversation in your browser with AiVic, Victoria BC.">
+<meta name="description" content="Meet Sean, the AiVic receptionist, Donna for HVAC, and Becky for general business. Try an AI receptionist conversation in your browser with AiVic, Victoria BC.">
 <link rel="canonical" href="https://aivic.ca/ai-receptionist-demos/">
 <meta property="og:title" content="Try AI Receptionist Demos by Industry | AiVic">
 <meta property="og:description" content="Pick a receptionist. Play the customer. Hear how the conversation feels.">
@@ -33,6 +33,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .demos-section{padding:0 0 64px}.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .demo-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
 .card-top{padding:26px 28px 22px;background:#f8eee4;border-bottom:1px solid var(--line)}.demo-card.becky .card-top{background:#e8f2ec}
+.demo-card.sean .card-top{background:#e8f0f7}.sean .card-eyebrow .kicker,.sean .sound-mark{color:#1d6a94}
 .card-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.card-eyebrow .kicker{color:#8b401f}.becky .card-eyebrow .kicker{color:#125c47}
 .sound-mark{display:flex;gap:4px;align-items:center;height:30px;color:#a34e29}.becky .sound-mark{color:var(--teal)}.sound-mark i{display:block;width:4px;background:currentColor;border-radius:4px;height:13px}.sound-mark i:nth-child(2),.sound-mark i:nth-child(4){height:22px}.sound-mark i:nth-child(3){height:30px}
 .card-top h2{font-size:2.5rem;margin:.8rem 0 .35rem}.role{font-size:.9rem;font-weight:650;color:var(--ink-soft)}
@@ -300,7 +301,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <div class="wrap">
 <p class="kicker">AI receptionist demos · Victoria, BC</p>
 <h1>Hear how your next call <span>could sound.</span></h1>
-<p class="intro">A different business needs a different conversation. Meet Donna for HVAC, or try Becky for a general business enquiry. You play the customer.</p>
+<p class="intro">A different business needs a different conversation. Meet Donna for HVAC, try Becky for a general business enquiry, or talk to Sean, the AiVic receptionist. You play the customer.</p>
 <div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span></div>
 </div>
 </section>
@@ -322,6 +323,14 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <div class="scenario"><span class="kicker">Give her a call about…</span><p>“I run a small business in Victoria. How would an AI receptionist work for us?”</p><small>Ask a follow-up in your own words. It doesn't have to be a script.</small></div>
 <button class="demo-open" type="button" data-demo-open="becky" aria-expanded="false" aria-controls="becky-panel"><span>Try Becky · General business</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 <div class="widget-panel" id="becky-panel" role="region" aria-labelledby="becky-panel-title" hidden><h3 id="becky-panel-title">Talk to Becky</h3><p class="demo-status" id="becky-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="becky-mount"></div><button class="retry" type="button" data-demo-retry="becky" hidden>Retry Becky's demo</button></div>
+</div></article>
+<article class="demo-card sean" id="sean">
+<div class="card-top"><div class="card-eyebrow"><p class="kicker">Local business &amp; AI services</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Sean</h2><p class="role">A.i. Vic Receptionist · AiVic demo</p></div>
+<div class="card-body">
+<p class="description">Talk to Sean, the A.i. Vic receptionist. Ask about AI for your business and try a real-time front desk conversation.</p>
+<div class="scenario"><span class="kicker">Give him a call about…</span><p>“I'm interested in an AI receptionist for my business. Where should I start?”</p><small>Use made-up details and ask a follow-up in your own words.</small></div>
+<button class="demo-open" type="button" data-demo-open="sean" aria-expanded="false" aria-controls="sean-panel"><span>Try Sean · AiVic receptionist</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<div class="widget-panel" id="sean-panel" role="region" aria-labelledby="sean-panel-title" hidden><h3 id="sean-panel-title">Talk to Sean</h3><p class="demo-status" id="sean-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="sean-mount"></div><button class="retry" type="button" data-demo-retry="sean" hidden>Retry Sean's demo</button></div>
 </div></article>
 </div>
 <aside class="demo-note" aria-label="Before you try a demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v2"/></svg><div><p><strong>These are demos, not a real service desk.</strong> They do not book real appointments or dispatch technicians. For an actual emergency, contact the appropriate emergency service.</p><p>Use fictional details, not personal or customer information. Your audio and messages are processed by a third-party voice AI service. Your browser will ask for microphone access when you start a call. End your current call before trying another demo.</p></div></aside>
