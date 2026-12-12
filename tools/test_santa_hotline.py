@@ -99,8 +99,9 @@ class SantaHotlinePage(unittest.TestCase):
             with self.subTest(page=rel):
                 text = (ROOT / rel).read_text()
                 links = [a for tag, a in Elements(text).nodes if tag == 'a' and cls in a.get('class', '').split()]
-                self.assertEqual(len(links), 1, 'Both pages need their own primary Santa call link')
-                self.assertEqual(links[0].get('href'), 'tel:+17784024045')
+                self.assertEqual(len(links), 1, 'Both pages need their own primary Santa action')
+                expected_href = '/santa-hotline/' if rel == 'index.html' else 'tel:+17784024045'
+                self.assertEqual(links[0].get('href'), expected_href)
                 self.assertTrue('<strong class="santa-number">778-402-4045</strong>' in text,
                                 'The phone number must be visible and semantically bold')
                 if rel == 'santa-hotline/index.html':
