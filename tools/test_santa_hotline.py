@@ -173,5 +173,41 @@ class SantaHotlinePage(unittest.TestCase):
         self.assertTrue('id="north-pole-share"' in page)
 
 
+    def test_festive_sponsor_graphic_links_home_at_bottom_of_page(self):
+        import re
+        from html import unescape
+        page = self.page()
+        sponsor = re.search(r'<section class="sponsor-section".*?</section>', page, re.S)
+        if sponsor is None:
+            self.fail('Add the festive sponsor graphic at the bottom of the page')
+            return
+        self.assertTrue(bool(re.match(r'\s*</main>\s*<footer', page[sponsor.end():])),
+                        'Keep the sponsor endcap immediately above the existing footer')
+        link = re.search(r'<a class="sponsor-link".*?</a>', sponsor.group(0), re.S)
+        self.assertIsNotNone(link)
+        if link is None:
+            return
+        text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', link.group(0))).split())
+        self.assertIn('Sponsored by AiVic.ca.', text)
+        self.assertIn('Easy Ai solutions designed to give small local business super-powers.', text)
+        nodes = Elements(sponsor.group(0)).nodes
+        links = [a for tag, a in nodes if tag == 'a']
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0].get('href'), '/')
+        self.assertTrue(any(tag == 'svg' and a.get('aria-hidden') == 'true' for tag, a in nodes))
+        self.assertNotIn('<script', sponsor.group(0))
+
+    def test_sponsor_motion_has_pause_and_reduced_motion_support(self):
+        page = self.page()
+        nodes = Elements(page).nodes
+        controls = [a for tag, a in nodes if tag == 'input' and a.get('id') == 'pause-sponsor-motion']
+        self.assertEqual(len(controls), 1)
+        self.assertEqual(controls[0].get('type'), 'checkbox')
+        self.assertTrue(any(tag == 'label' and a.get('for') == 'pause-sponsor-motion' for tag, a in nodes))
+        self.assertTrue('@keyframes sponsor-bob' in page)
+        self.assertTrue('.sponsor-motion-toggle:checked~.sponsor-link' in page)
+        self.assertTrue('.sponsor-art *{animation:none' in page)
+
+
 if __name__ == '__main__':
     unittest.main()
