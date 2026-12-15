@@ -14,13 +14,25 @@ Both are self-reported research, not AiVic customer outcomes, controlled causal 
 | Workflow | Assumed weekly volume | Assumed net minutes saved each | Calculated minutes/week | Provisional setup window |
 |---|---:|---:|---:|---|
 | Receptionist | 60 calls | 3 | 180 | Within 24 hours, basic configuration |
-| Email | 75 messages | 2 | 150 | 1–2 business days |
-| Follow-up / appointment requests | 30 requests | 4 | 120 | 2–5 business days |
-| Website FAQ | 40 questions | 3 | 120 | 2–5 business days |
+| Email | 75 messages | 2 | 150 | next day |
+| Follow-up / appointment requests | 30 requests | 4 | 120 | next day |
+| Website FAQ | 40 questions | 3 | 120 | next day |
 | Documents / data entry | 40 records | 4 | 160 | 3–7 business days |
-| Marketing drafts | 4 drafts | 30 | 120 | 1–3 business days |
+| Marketing drafts | 4 drafts | 30 | 120 | next day |
+| HiNTNT | Scope-dependent | Not estimated | Not estimated | 7 days |
+| Automated Content Gen & Posting | Scope-dependent | Not estimated | Not estimated | 2 days |
+| Automated Video Content Creation | Scope-dependent | Not estimated | Not estimated | 24 hours |
+
+The next-day revisions and new 2-day/24-hour setup targets were supplied directly by Sean. They are not independently measured delivery histories. No per-service time-saving numbers were invented for the two added automation services. HiNTNT is requested at 7 days. Its high-intent demand research, opportunity prioritisation and human-reviewed response-draft description were checked against the local project’s product documentation and source UI; no client-specific pilot terms, sensitive data or results are reproduced. The three added services have no invented numeric savings.
 
 These inputs are illustrative assumptions, not observed measurements or service-specific averages. Net time assumes routine human review; actual savings may be lower or zero. Do not add across overlapping workflows. Setup windows are preliminary planning estimates, not historical delivery data or universal guarantees; confirm scope, access, approved content and integrations before scheduling. The receptionist target reflects the existing basic-setup offer, not a promise of custom integrations in 24 hours. Implementation is scoped separately from the AI Business Assessment. Existing assessment pricing and recommendation guarantee remain unchanged.
+
+## Research hero artwork
+
+- Created original desktop (1600×900) and phone (800×1200) layouts in the supplied references’ cream/evergreen Christmas style, using cropped clock and evergreen photographic details from Sean’s second poster. This is a new composition using supplied imagery, not a claim of newly generated photography.
+- Editable self-contained sources: `tools/consultant-hero-desktop.svg` and `tools/consultant-hero-mobile.svg`. Browser-rendered JPEG exports live inside the already-deployed consultant-page directory; its existing recursive cPanel copy task covers both images.
+- The graphic uses the verified Intuit 5.7-hour Canadian micro-firm average, not the reference’s unverified CFIB 5.4-hour claim. Both versions say the figure is a survey average, not AiVic results or a guarantee. The graphic and normal-size HTML caption distinguish selected next-day services from universal setup promises and retain scope/content/access conditions.
+- No poster pricing, plan inclusions, client outcomes, fabricated savings, new trackers, external libraries or motion were imported. The responsive picture selects separate mobile artwork rather than squeezing fine print into a desktop banner; accessible alternate text, readable caption and the original linked research paragraphs remain present. JPEG URLs use content-derived versions to avoid stale artwork.
 
 ## Verification trail
 
