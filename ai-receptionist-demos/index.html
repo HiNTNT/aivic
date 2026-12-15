@@ -103,6 +103,17 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .sound-mark{display:flex;gap:4px;align-items:center;height:30px;color:#a34e29}.becky .sound-mark{color:var(--teal)}.sound-mark i{display:block;width:4px;background:currentColor;border-radius:4px;height:13px}.sound-mark i:nth-child(2),.sound-mark i:nth-child(4){height:22px}.sound-mark i:nth-child(3){height:30px}
 .card-top h2{font-size:2.5rem;margin:.8rem 0 .35rem}.role{font-size:.9rem;font-weight:650;color:var(--ink-soft)}
 .demo-card.industry .card-top h2{font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.15;overflow-wrap:anywhere}
+.demo-card{container-type:inline-size}
+.demo-card .card-top{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:20px;padding:22px}
+.demo-portrait{display:block;width:100%;height:auto;aspect-ratio:7/6;object-fit:cover;border-radius:13px;box-shadow:0 3px 12px #17382919}
+.demo-card .card-top h2{margin:.35rem 0;line-height:1.1}
+.demo-card .card-eyebrow{gap:6px}
+.demo-card .card-eyebrow .kicker{letter-spacing:.06em}
+@container (max-width:445px){
+  .demo-card .card-top{grid-template-columns:1fr;gap:14px;padding:18px}
+  .demo-portrait{max-width:285px;margin:auto}
+  .demo-card .card-top h2{font-size:1.75rem}
+}
 .card-body{padding:24px 28px 28px}.description{min-height:5.2em;color:var(--ink-soft)}
 .scenario{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:20px 0}.scenario p{margin-top:8px;font-size:.96rem;line-height:1.6}.scenario small{color:var(--ink-soft);display:block;margin-top:8px;font-size:.8rem}
 .demo-open{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:15px 20px;border:0;border-radius:10px;color:#fff;background:var(--deep);font-weight:750;cursor:pointer;transition:background .15s}.demo-open:hover{background:#145b50}.demo-open svg{width:20px;height:20px;flex:none}
@@ -450,7 +461,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="wrap">
 <div class="demo-grid">
 <article class="demo-card donna" id="donna">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">HVAC &amp; home services</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Donna</h2><p class="role">Dispatch &amp; scheduling · Westshore HVAC demo</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/donna.webp" width="560" height="480" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">HVAC &amp; home services</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Donna</h2><p class="role">Dispatch &amp; scheduling · Westshore HVAC demo</p></div>
+</div>
 <div class="card-body">
 <p class="description">Warm, practical, and straight to the point. Try Donna with a heating or cooling enquiry and see how she handles the details.</p>
 <div class="scenario"><span class="kicker">Give her a call about…</span><p>“My heat pump is running, but the house isn't warming up. Can I arrange a service visit?”</p><small>Use made-up details if she asks for your name or address.</small></div>
@@ -458,7 +472,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="donna-panel" role="region" aria-labelledby="donna-panel-title" hidden><h3 id="donna-panel-title">Talk to Donna</h3><p class="demo-status" id="donna-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="donna-mount"></div><button class="retry" type="button" data-demo-retry="donna" hidden>Retry Donna's demo</button></div>
 </div></article>
 <article class="demo-card becky" id="becky">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">General business</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Becky</h2><p class="role">Front desk · AiVic demo</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/becky.webp" width="560" height="480" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">General business</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Becky</h2><p class="role">Front desk · AiVic demo</p></div>
+</div>
 <div class="card-body">
 <p class="description">Meet the receptionist from our homepage. Ask Becky about AiVic or try a general enquiry to get a feel for an AI front desk.</p>
 <div class="scenario"><span class="kicker">Give her a call about…</span><p>“I run a small business in Victoria. How would an AI receptionist work for us?”</p><small>Ask a follow-up in your own words. It doesn't have to be a script.</small></div>
@@ -466,7 +483,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="becky-panel" role="region" aria-labelledby="becky-panel-title" hidden><h3 id="becky-panel-title">Talk to Becky</h3><p class="demo-status" id="becky-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="becky-mount"></div><button class="retry" type="button" data-demo-retry="becky" hidden>Retry Becky's demo</button></div>
 </div></article>
 <article class="demo-card sean" id="sean">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Local business &amp; AI services</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Sean</h2><p class="role">A.i. Vic Receptionist · AiVic demo</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/sean.webp" width="560" height="480" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Local business &amp; AI services</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Sean</h2><p class="role">A.i. Vic Receptionist · AiVic demo</p></div>
+</div>
 <div class="card-body">
 <p class="description">Talk to Sean, the A.i. Vic receptionist. Ask about AI for your business and try a real-time front desk conversation.</p>
 <div class="scenario"><span class="kicker">Give him a call about…</span><p>“I'm interested in an AI receptionist for my business. Where should I start?”</p><small>Use made-up details and ask a follow-up in your own words.</small></div>
@@ -474,7 +494,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="sean-panel" role="region" aria-labelledby="sean-panel-title" hidden><h3 id="sean-panel-title">Talk to Sean</h3><p class="demo-status" id="sean-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="sean-mount"></div><button class="retry" type="button" data-demo-retry="sean" hidden>Retry Sean's demo</button></div>
 </div></article>
 <article class="demo-card santa" id="santa">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Seasonal &amp; entertainment</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Santa</h2><p class="role">Santa’s North Pole Hotline · Seasonal demo</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/santa.webp" width="393" height="337" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Seasonal &amp; entertainment</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Santa</h2><p class="role">Santa’s North Pole Hotline · Seasonal demo</p></div>
+</div>
 <div class="card-body">
 <p class="description">A festive AI hotline from the North Pole. Buddy the elf answers first and asks to speak with a parent or guardian.</p>
 <div class="scenario"><span class="kicker">Give the North Pole a call…</span><p>“Hello Buddy! What's happening at the North Pole today?”</p><small>A parent or guardian should supervise. Use made-up details, not a child's full name, address or school.</small></div>
@@ -483,7 +506,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="santa-panel" role="region" aria-labelledby="santa-panel-title" hidden><h3 id="santa-panel-title">Santa’s North Pole Hotline</h3><p class="demo-status" id="santa-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="santa-mount"></div><button class="retry" type="button" data-demo-retry="santa" hidden>Retry Santa's demo</button></div>
 </div></article>
 <article class="demo-card industry harbour" id="harbour">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Electrical</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Harbour Current Electrical</h2><p class="role">Interactive demo · Electrical</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/harbour.webp" width="367" height="315" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Electrical</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Harbour Current Electrical</h2><p class="role">Interactive demo · Electrical</p></div>
+</div>
 <div class="card-body">
 <p class="description">An electrical receptionist that handles service requests, estimates, and urgent safety triage.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“My kitchen breaker keeps tripping, and there’s smoke coming from the panel.”</p><small>Use fictional details. This demo cannot book or dispatch a real crew.</small></div>
@@ -491,7 +517,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="harbour-panel" role="region" aria-labelledby="harbour-panel-title" hidden><h3 id="harbour-panel-title">Talk to Harbour Current Electrical</h3><p class="demo-status" id="harbour-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="harbour-mount"></div><button class="retry" type="button" data-demo-retry="harbour" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry canopy" id="canopy">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Tree service</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Canopy &amp; Coast Tree Service</h2><p class="role">Interactive demo · Tree service</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/canopy.webp" width="378" height="324" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Tree service</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Canopy &amp; Coast Tree Service</h2><p class="role">Interactive demo · Tree service</p></div>
+</div>
 <div class="card-body">
 <p class="description">A tree-service receptionist for pruning quotes, storm damage, and urgent tree hazards.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“A branch came down in the storm and is resting on a power line.”</p><small>Use fictional details. This demo cannot book or dispatch a real crew.</small></div>
@@ -499,7 +528,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="canopy-panel" role="region" aria-labelledby="canopy-panel-title" hidden><h3 id="canopy-panel-title">Talk to Canopy &amp; Coast Tree Service</h3><p class="demo-status" id="canopy-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="canopy-mount"></div><button class="retry" type="button" data-demo-retry="canopy" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry bedrock" id="bedrock">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Excavation &amp; emergency snow</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Bedrock Excavation &amp; Emergency Snow</h2><p class="role">Interactive demo · Excavation &amp; emergency snow</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/bedrock.webp" width="379" height="325" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Excavation &amp; emergency snow</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Bedrock Excavation &amp; Emergency Snow</h2><p class="role">Interactive demo · Excavation &amp; emergency snow</p></div>
+</div>
 <div class="card-body">
 <p class="description">A dispatcher demo for excavation estimates and urgent snow clearing at homes and businesses.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“Our clinic parking lot is buried in snow, and we open at seven. No one is in danger.”</p><small>Use fictional details. This demo cannot book or dispatch a real crew.</small></div>
@@ -507,7 +539,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="bedrock-panel" role="region" aria-labelledby="bedrock-panel-title" hidden><h3 id="bedrock-panel-title">Talk to Bedrock Excavation &amp; Emergency Snow</h3><p class="demo-status" id="bedrock-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="bedrock-mount"></div><button class="retry" type="button" data-demo-retry="bedrock" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry beaconline" id="beaconline">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Property management</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Beaconline Property Management</h2><p class="role">Interactive demo · Property management</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/beaconline.webp" width="393" height="337" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Property management</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Beaconline Property Management</h2><p class="role">Interactive demo · Property management</p></div>
+</div>
 <div class="card-body">
 <p class="description">An after-hours maintenance receptionist for Victoria, Langford, Sidney, and Duncan. It distinguishes urgent building issues from repairs that can wait.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“I’m in unit 304 in Langford, and water is pouring through the ceiling.”</p><small>Use fictional details. This demo cannot book or dispatch a real crew.</small></div>
@@ -515,7 +550,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="beaconline-panel" role="region" aria-labelledby="beaconline-panel-title" hidden><h3 id="beaconline-panel-title">Talk to Beaconline Property Management</h3><p class="demo-status" id="beaconline-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="beaconline-mount"></div><button class="retry" type="button" data-demo-retry="beaconline" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry tidelane" id="tidelane">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Water restoration</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Tidelane Water Restoration</h2><p class="role">Interactive demo · Water restoration</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/tidelane.webp" width="367" height="315" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Water restoration</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Tidelane Water Restoration</h2><p class="role">Interactive demo · Water restoration</p></div>
+</div>
 <div class="card-body">
 <p class="description">A South Island restoration receptionist that takes flood and sewage calls and gathers details for cleanup.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“A pipe burst in our Duncan bakery. The plumber stopped the water, but two rooms are soaked.”</p><small>Use fictional details. This demo cannot book or dispatch a real crew.</small></div>
@@ -523,7 +561,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="tidelane-panel" role="region" aria-labelledby="tidelane-panel-title" hidden><h3 id="tidelane-panel-title">Talk to Tidelane Water Restoration</h3><p class="demo-status" id="tidelane-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="tidelane-mount"></div><button class="retry" type="button" data-demo-retry="tidelane" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry southinlet" id="southinlet">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Commercial refrigeration</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>South Inlet Commercial Refrigeration</h2><p class="role">Interactive demo · Commercial refrigeration</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/southinlet.webp" width="394" height="338" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Commercial refrigeration</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>South Inlet Commercial Refrigeration</h2><p class="role">Interactive demo · Commercial refrigeration</p></div>
+</div>
 <div class="card-body">
 <p class="description">An after-hours receptionist for restaurants and grocers with failing coolers or freezers.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“Our Sidney restaurant’s walk-in cooler is at nine degrees and warming. Tonight’s stock is still inside.”</p><small>Use fictional details. This demo cannot book or dispatch a real crew.</small></div>
@@ -531,7 +572,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="southinlet-panel" role="region" aria-labelledby="southinlet-panel-title" hidden><h3 id="southinlet-panel-title">Talk to South Inlet Commercial Refrigeration</h3><p class="demo-status" id="southinlet-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="southinlet-mount"></div><button class="retry" type="button" data-demo-retry="southinlet" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry riley" id="riley">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Independent resort receptionist</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Mount Washington Alpine Resort — Riley</h2><p class="role">Interactive demo · Independent resort receptionist</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/riley.webp" width="394" height="338" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Independent resort receptionist</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Mount Washington Alpine Resort — Riley</h2><p class="role">Interactive demo · Independent resort receptionist</p></div>
+</div>
 <div class="card-body">
 <p class="description">An independent resort receptionist demo with a friendly Canadian ski-bum voice. Riley checks posted snow and lift reports, DriveBC road updates, and listed après events.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“Is Eagle Chair running, what’s the road like, and where’s the après tonight?”</p><small>Independent demo; not affiliated with Mount Washington Alpine Resort. Check official sources for current conditions.</small></div>
@@ -539,7 +583,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <div class="widget-panel" id="riley-panel" role="region" aria-labelledby="riley-panel-title" hidden><h3 id="riley-panel-title">Talk to Mount Washington Alpine Resort — Riley</h3><p class="demo-status" id="riley-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="riley-mount"></div><button class="retry" type="button" data-demo-retry="riley" hidden>Retry this demo</button></div>
 </div></article>
 <article class="demo-card industry alex" id="alex">
-<div class="card-top"><div class="card-eyebrow"><p class="kicker">Restaurants &amp; Hospitality</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Cactus Club Cafe — Victoria Receptionist</h2><p class="role">Independent aivic.ca demo · Interactive demo</p></div>
+<div class="card-top">
+  <img class="demo-portrait" src="/ai-receptionist-demos/portraits/alex.webp" width="394" height="338" loading="lazy" decoding="async" alt="">
+  <div class="demo-identity"><div class="card-eyebrow"><p class="kicker">Restaurants &amp; Hospitality</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Cactus Club Cafe — Victoria Receptionist</h2><p class="role">Independent aivic.ca demo · Interactive demo</p></div>
+</div>
 <div class="card-body">
 <p class="description">Meet Alex, a virtual host for the Douglas Street location in Victoria. Ask about signature dishes and happy hour, make a reservation request, share feedback, or get ideas for what to do downtown before and after dinner.</p>
 <div class="scenario"><span class="kicker">Try saying</span><p>“Can I get a table for four this Friday at seven?”</p><p>“What’s in the butternut squash ravioli?”</p><p>“What should we do downtown after dinner if it’s raining?”</p><small>Independent aivic.ca demo. Reservation requests are unconfirmed until the restaurant or its official booking system confirms them.</small></div>

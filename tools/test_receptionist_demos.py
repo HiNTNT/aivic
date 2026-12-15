@@ -17,6 +17,20 @@ class Elements(HTMLParser):
 
 
 class ReceptionistDemos(unittest.TestCase):
+    def test_each_demo_shares_its_portrait_with_the_homepage(self):
+        import re
+        home = (ROOT / 'index.html').read_text()
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        cards = re.findall(r'<article class="demo-card[^>]*id="([^"]+)"[^>]*>(.*?)</article>', page, re.S)
+        self.assertEqual(len(cards), 12)
+        for key, card in cards:
+            with self.subTest(demo=key):
+                path = f'/ai-receptionist-demos/portraits/{key}.webp'
+                self.assertTrue((ROOT / path[1:]).is_file())
+                self.assertEqual(card.count(f'src="{path}"'), 1)
+                link = home.split(f'href="/ai-receptionist-demos/#{key}"', 1)[1].split('</a>', 1)[0]
+                self.assertEqual(link.count(f'src="{path}"'), 1)
+
     def test_holiday_offer_and_gallery_links(self):
         home = (ROOT / 'index.html').read_text()
         offer = home.split('id="receptionist"', 1)[1].split('</section>', 1)[0]
