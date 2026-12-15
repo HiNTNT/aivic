@@ -103,7 +103,7 @@ class ReceptionistDemos(unittest.TestCase):
         page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
         nodes = Elements(page).nodes
         triggers = [attrs for tag, attrs in nodes if tag == 'button' and 'data-demo-open' in attrs]
-        self.assertEqual([attrs['data-demo-open'] for attrs in triggers], ['donna', 'becky', 'sean', 'santa'])
+        self.assertEqual([attrs['data-demo-open'] for attrs in triggers][:4], ['donna', 'becky', 'sean', 'santa'])
         ids = [attrs['id'] for tag, attrs in nodes if 'id' in attrs]
         self.assertEqual(len(ids), len(set(ids)))
         for attrs in triggers:
@@ -112,6 +112,36 @@ class ReceptionistDemos(unittest.TestCase):
         self.assertIn('Buddy the elf', page)
         self.assertIn('parent or guardian', page)
         self.assertIn('agent_5601m9mbwx92fb4v4f8c3z8p8wv0', (ROOT / 'ai-receptionist-demos/demos.js').read_text())
+
+    def test_seven_industry_demos_are_ordered_unique_and_have_visible_samples(self):
+        import json
+        import re
+        from html import unescape
+        cases = json.loads((ROOT / 'tools/industry_demo_fixtures.json').read_text())
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        script = (ROOT / 'ai-receptionist-demos/demos.js').read_text()
+        triggers = [a['data-demo-open'] for tag, a in Elements(page).nodes
+                    if tag == 'button' and 'data-demo-open' in a]
+        self.assertEqual(triggers, ['donna', 'becky', 'sean', 'santa'] + [x['key'] for x in cases])
+        agent_ids = re.findall(r"agentId:\s*'([^']+)'", script)
+        self.assertEqual(len(agent_ids), len(set(agent_ids)), 'Agent IDs must not be duplicated')
+        cards = re.findall(r'<article\b[^>]*>.*?</article>', page, re.S)
+        for case in cases:
+            with self.subTest(agent=case['name']):
+                card = next((c for c in cards if 'data-demo-open="' + case['key'] + '"' in c), '')
+                self.assertTrue(bool(card), 'Missing industry demo card')
+                text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', card)).split())
+                self.assertIn(case['name'], text)
+                self.assertIn(case['description'], text)
+                self.assertIn(case['scenario'], text)
+                self.assertLess(card.index('class="scenario"'), card.index('data-demo-open='))
+                self.assertIn(case['agent_id'], agent_ids)
+                self.assertIn('Interactive demo', text)
+                if case['key'] == 'riley':
+                    self.assertIn('not affiliated with Mount Washington Alpine Resort', text)
+                else:
+                    self.assertIn('cannot book or dispatch a real crew', text)
+        self.assertNotIn('elevenlabs.io/app/', page)
 
     def test_demo_script_url_tracks_its_content_hash(self):
         import hashlib

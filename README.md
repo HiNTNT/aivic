@@ -23,12 +23,21 @@ This repo contains only deployable static files, not the full SeanOS folder.
 ## AI receptionist demo selection
 
 - Route: `/ai-receptionist-demos/`, prominently linked from the homepage receptionist section and shared Explore navigation.
-- Real agents: Donna (HVAC, Westshore HVAC demo), `agent_4901m9k74qeffe3bhb62ftvp7ckf`; Becky (general business, AiVic), `agent_6601m9faeda0f3pvz6qsg13z9xwa`; Sean (A.i. Vic Receptionist), `agent_8701m9mak8fxfr6rw82b03gzzghb`; Santa’s North Pole Hotline (seasonal), `agent_5601m9mbwx92fb4v4f8c3z8p8wv0`. Each has an independent card and retry controls; all demos share one lazy-loaded SDK.
+- Real agents: Donna (HVAC, Westshore HVAC demo), `agent_4901m9k74qeffe3bhb62ftvp7ckf`; Becky (general business, AiVic), `agent_6601m9faeda0f3pvz6qsg13z9xwa`; Sean (A.i. Vic Receptionist), `agent_8701m9mak8fxfr6rw82b03gzzghb`; Santa’s North Pole Hotline (seasonal), `agent_5601m9mbwx92fb4v4f8c3z8p8wv0`. Each has an independent card and retry controls. The selected public widget runs inside a disposable iframe; switching demos destroys the previous browsing context, including an in-progress connection. The same pinned SDK is loaded lazily inside each selected frame and can be reused by the browser cache.
+- Additional interactive demos, in order:
+  1. Harbour Current Electrical — `agent_6401m9vyqayxfssvaef3czxavdya`.
+  2. Canopy & Coast Tree Service — `agent_2301m9vyrw3rfbfsm372cdj4152k`.
+  3. Bedrock Excavation & Emergency Snow — `agent_0901m9vysbrbey4symgn14txf9dk`.
+  4. Beaconline Property Management — `agent_0301m9vzc5dqekbs8s24fpgb905f`.
+  5. Tidelane Water Restoration — `agent_2401m9vzcxdxfqwa8hadcrd5r1hj`.
+  6. South Inlet Commercial Refrigeration — `agent_9301m9vzdm24f29tbkatz9s7x0g8`.
+  7. Mount Washington Alpine Resort — Riley — `agent_2501m9vznhrzeedvm64v55z9e760`.
+- Trade cards explicitly state that they cannot book or dispatch a real crew. Riley is an independent demo, not affiliated with Mount Washington Alpine Resort; the sample line is visible before opening each player.
 - Santa's current public greeting is Buddy the elf asking for a parent or guardian. The card states that accurately, asks for adult supervision and fictional details, and preserves the agent's recording/third-party processing consent. Do not remove consent terms while disabling promotional attribution.
 - `ai-receptionist-demos/demos.js` maps the agents. Add a matching accessible card in the page when adding a genuinely provisioned agent; do not advertise nonexistent demos.
 - The page must reference `./demos.js?v=<first 12 hex characters of the script's SHA-256>`. Update that query value whenever the script changes: hosting caches JavaScript for seven days, and an unversioned URL can leave a new agent card without a click handler for returning visitors. `test_demo_script_url_tracks_its_content_hash` enforces a matching version. Do not verify deployments only with the browser cache disabled; also test a normal cached visit.
 - The pinned widget SDK loads only after a visitor opens a demo. Its public configuration is fetched on demand; all existing terms are retained and the supported embed-local `disable_banner: true` setting removes provider attribution. No API keys or remote agent settings are changed.
-- A card opens the voice controls; the visitor starts the conversation separately. End one call before starting another. This is a simulation, not real appointment scheduling or emergency dispatch.
+- A card opens the voice controls; the visitor starts the conversation separately. Only one player can be open at once; opening a different card closes the previous player. This is a simulation, not real appointment scheduling or emergency dispatch.
 - Offline checks: `python3 -m unittest discover -s tools -p 'test_*.py' -v` and `node --test tools/test_demos.cjs`. Node tests simulate the DOM and remote load failures; they do not prove voice conversation quality.
 - Regenerate chrome with `python3 tools/build_chrome.py`, run it again to verify idempotence, then `git diff --check`. Browser-check desktop and mobile, including rendered shadow-root attribution and blocked-CDN retry. Opening controls does not start a billed conversation; obtain approval for an actual call test.
 - Local preview: `python3 -m http.server 8766 --bind 127.0.0.1`. The demos folder is included in `.cpanel.yml` and sitemap, but local changes are not a deployment. GitHub push requires approval, followed by cPanel Update from Remote and Deploy HEAD Commit.

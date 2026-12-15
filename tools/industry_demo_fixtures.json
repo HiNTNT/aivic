@@ -1,0 +1,51 @@
+[
+  {
+    "key": "harbour",
+    "name": "Harbour Current Electrical",
+    "agent_id": "agent_6401m9vyqayxfssvaef3czxavdya",
+    "description": "An electrical receptionist that handles service requests, estimates, and urgent safety triage.",
+    "scenario": "“My kitchen breaker keeps tripping, and there’s smoke coming from the panel.”"
+  },
+  {
+    "key": "canopy",
+    "name": "Canopy & Coast Tree Service",
+    "agent_id": "agent_2301m9vyrw3rfbfsm372cdj4152k",
+    "description": "A tree-service receptionist for pruning quotes, storm damage, and urgent tree hazards.",
+    "scenario": "“A branch came down in the storm and is resting on a power line.”"
+  },
+  {
+    "key": "bedrock",
+    "name": "Bedrock Excavation & Emergency Snow",
+    "agent_id": "agent_0901m9vysbrbey4symgn14txf9dk",
+    "description": "A dispatcher demo for excavation estimates and urgent snow clearing at homes and businesses.",
+    "scenario": "“Our clinic parking lot is buried in snow, and we open at seven. No one is in danger.”"
+  },
+  {
+    "key": "beaconline",
+    "name": "Beaconline Property Management",
+    "agent_id": "agent_0301m9vzc5dqekbs8s24fpgb905f",
+    "description": "An after-hours maintenance receptionist for Victoria, Langford, Sidney, and Duncan. It distinguishes urgent building issues from repairs that can wait.",
+    "scenario": "“I’m in unit 304 in Langford, and water is pouring through the ceiling.”"
+  },
+  {
+    "key": "tidelane",
+    "name": "Tidelane Water Restoration",
+    "agent_id": "agent_2401m9vzcxdxfqwa8hadcrd5r1hj",
+    "description": "A South Island restoration receptionist that takes flood and sewage calls and gathers details for cleanup.",
+    "scenario": "“A pipe burst in our Duncan bakery. The plumber stopped the water, but two rooms are soaked.”"
+  },
+  {
+    "key": "southinlet",
+    "name": "South Inlet Commercial Refrigeration",
+    "agent_id": "agent_9301m9vzdm24f29tbkatz9s7x0g8",
+    "description": "An after-hours receptionist for restaurants and grocers with failing coolers or freezers.",
+    "scenario": "“Our Sidney restaurant’s walk-in cooler is at nine degrees and warming. Tonight’s stock is still inside.”"
+  },
+  {
+    "key": "riley",
+    "name": "Mount Washington Alpine Resort — Riley",
+    "agent_id": "agent_2501m9vznhrzeedvm64v55z9e760",
+    "description": "An independent resort receptionist demo with a friendly Canadian ski-bum voice. Riley checks posted snow and lift reports, DriveBC road updates, and listed après events.",
+    "scenario": "“Is Eagle Chair running, what’s the road like, and where’s the après tonight?”"
+  }
+]
