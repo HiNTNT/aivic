@@ -76,7 +76,7 @@ class SantaHotlinePage(unittest.TestCase):
                                       home[promo.end():], re.S)),
                         'Place the new section immediately before the existing receptionist section')
         self.assertTrue('href="/santa-hotline/"' in promo.group(0))
-        self.assertTrue('Buddy the elf' in promo.group(0))
+        self.assertTrue('What if your children could call Santa himself?' in promo.group(0))
         self.assertFalse('<script' in promo.group(0) or 'data-demo-open' in promo.group(0),
                          'The feature links to the dedicated page rather than starting a conversation')
 
@@ -107,19 +107,23 @@ class SantaHotlinePage(unittest.TestCase):
                 if rel == 'santa-hotline/index.html':
                     self.assertLess(text.index('<a class="hotline-phone"'), text.index('<button class="hotline-open"'))
                 else:
-                    self.assertLess(text.index('<a class="np-promo-phone"'), text.index('<a class="np-promo-cta"'))
+                    promo = text.split('id="north-pole-hotline"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual(promo.count('<a '), 1)
+                    self.assertTrue('Experience the Christmas Magic' in promo)
 
 
-    def test_homepage_christmas_letter(self):
+    def test_christmas_letter_only_on_hotline(self):
+        page = self.page()
         home = (ROOT / 'index.html').read_text()
-        section = home.split('<section class="np-promo"', 1)[1].split('</section>', 1)[0]
-        self.assertTrue('Dear Santa,' in section and 'np-seal' in section)
-        self.assertTrue('parent or guardian' in section and 'Buddy' in section)
-        self.assertFalse('A little Christmas make-believe' in section)
-        links = [a.get('href') for tag, a in Elements(section).nodes if tag == 'a']
-        self.assertIn('https://goldstreamfoodbank.org/donations-canada-helps/', links)
-        self.assertIn('/santa-hotline/#share-magic', links)
-        self.assertTrue('id="share-magic"' in self.page())
+        self.assertFalse('np-letter' in home or 'Goldstream Food Bank' in home)
+        for html in (home, page):
+            self.assertTrue('src="/santa-hotline/santa-calling.webp"' in html)
+        self.assertTrue('Dear Santa,' in page and 'np-seal' in page)
+        self.assertTrue('Sean &amp; the AiVic team' in page and 'parent or guardian' in page)
+        order = ['class="north-panorama"', '<h1>', 'id="hotline"', 'class="np-letter"',
+                 'class="holiday-giving"', 'id="share-magic"', 'class="business-gift"', 'class="sponsor-section"']
+        positions = [page.index(marker) for marker in order]
+        self.assertEqual(positions, sorted(positions))
 
     def test_victoria_title_intro_and_subtle_business_demo_link(self):
         import re
@@ -141,11 +145,11 @@ class SantaHotlinePage(unittest.TestCase):
         self.assertLess(prompt, page.index('<a class="business-gift-link"'))
 
 
-    def test_goldstream_donation_link_is_optional_and_above_hotline_frame(self):
+    def test_goldstream_donation_link_is_optional_and_after_the_letter(self):
         import re
         page = self.page()
         links = [a for tag, a in Elements(page).nodes if tag == 'a' and 'holiday-giving' in a.get('class', '').split()]
-        self.assertEqual(len(links), 1, 'Add one festive donation link above the call frame')
+        self.assertEqual(len(links), 1, 'Add one dedicated giving action after the letter')
         self.assertEqual(links[0].get('href'), 'https://goldstreamfoodbank.org/donations-canada-helps/')
         self.assertEqual(links[0].get('target'), '_blank')
         self.assertTrue({'noopener', 'noreferrer'}.issubset(set(links[0].get('rel', '').split())))
@@ -155,8 +159,7 @@ class SantaHotlinePage(unittest.TestCase):
         if giving is None:
             self.fail('Donation invitation must be one semantic link')
             return
-        self.assertTrue(bool(re.match(r'\s*<section class="call-cabin" id="hotline"', page[giving.end():])),
-                        'The donation invitation belongs above the entire hotline frame, not inside it')
+        self.assertLess(page.index('</article>', page.index('class="np-letter"')), giving.start())
 
 
     def test_hotline_frame_asks_about_the_nice_list(self):
@@ -166,16 +169,16 @@ class SantaHotlinePage(unittest.TestCase):
         if heading is not None:
             self.assertEqual(heading.group(1), 'Did you make the nice list?')
 
-    def test_share_magic_control_is_at_bottom_of_call_frame(self):
+    def test_share_magic_control_follows_giving(self):
         import re
         page = self.page()
         frame = re.search(r'<section class="call-cabin".*?</section>', page, re.S)
         if frame is None:
             self.fail('Call frame must exist')
             return
-        self.assertTrue('id="share-magic"' in frame.group(0))
-        self.assertTrue('share the magic' in frame.group(0))
-        self.assertLess(frame.group(0).index('id="santa-mount"'), frame.group(0).index('id="share-magic"'))
+        self.assertFalse('id="share-magic"' in frame.group(0))
+        self.assertTrue('share the magic' in page[page.index('id="share-magic"'):])
+        self.assertLess(page.index('class="holiday-giving"'), page.index('id="share-magic"'))
         nodes = Elements(page).nodes
         ids = [a['id'] for tag, a in nodes if 'id' in a]
         for expected in ['share-magic-button', 'share-options', 'share-copy', 'share-url', 'share-status']:

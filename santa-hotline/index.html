@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  @import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
 :root{--night:#102d2c;--pine:#20433b;--cream:#fff7e5;--paper:#f8efd9;--red:#ae303b;--red-dark:#8c2430;--gold:#e2bd72;--muted:#b9cfc1;--ink:#24382f;--snow:#f4f5ee}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--cream);font-family:'Manrope',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
 body:before{content:"";position:absolute;inset:0 0 auto;height:1100px;pointer-events:none;background-image:radial-gradient(circle at 16px 33px,rgba(255,247,229,.28) 1px,transparent 1.4px),radial-gradient(circle at 86px 104px,rgba(255,247,229,.12) 1px,transparent 1.6px);background-size:182px 163px,233px 211px}
@@ -29,7 +30,7 @@ button,input{font:inherit}a{color:inherit}button,a{-webkit-tap-highlight-color:t
 h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.6rem,6.4vw,6.2rem);font-weight:400;line-height:.99;letter-spacing:-.045em;margin-bottom:24px}h1 em{color:var(--gold);font-weight:400}h1 .title-line{display:block}
 h1 .title-journey{font-size:.58em;line-height:1.35;letter-spacing:-.025em;white-space:nowrap}
 .story-copy{max-width:40ch;color:#d0ded0;font-size:1rem;line-height:1.8;margin-bottom:18px}.season-label{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:.72rem;letter-spacing:.03em;margin-bottom:8px}.season-label:before{content:"";height:1px;width:24px;background:var(--gold);opacity:.7}
-.scene{display:block;width:calc(100% + 28px);height:auto;margin:30px -14px -8px;overflow:visible}.snow-control{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:.75rem;color:#d0ded0;cursor:pointer;margin-top:8px}.snow-control input{width:17px;height:17px;accent-color:var(--red)}
+.snow-control{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:.75rem;color:#d0ded0;cursor:pointer;margin-top:8px}.snow-control input{width:17px;height:17px;accent-color:var(--red)}
 .business-gift{margin-top:18px}.business-gift p{margin:0 0 8px;color:#b9cfc1;font-size:.78rem;line-height:1.7}.business-gift-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:44px;padding:10px 14px;border:1px solid rgba(226,189,114,.4);border-radius:5px;color:#ead8b0;font-size:.78rem;font-weight:650;line-height:1.6;text-decoration:none}.business-gift-link:hover{border-color:var(--gold);background:rgba(255,247,229,.04)}.business-gift-link span{flex:none}
 .hotline-column{min-width:0;margin-top:6px}.holiday-giving{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:112px;margin-bottom:18px;padding:22px 24px;border:1px solid #c39a54;border-radius:8px;background:#6c2a35;color:var(--cream);text-decoration:none;box-shadow:0 8px 24px #051b1b35;transition:background .15s,border-color .15s}.holiday-giving:after{content:"";position:absolute;inset:5px;border:1px solid rgba(226,189,114,.2);border-radius:4px;pointer-events:none}.holiday-giving:hover{background:#7a3040;border-color:var(--gold)}.holiday-giving:focus-visible{outline:3px solid var(--gold);outline-offset:5px}.giving-copy{display:flex;flex-direction:column;gap:7px;min-width:0}.giving-kicker{font:700 .58rem/1.5 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.giving-title{font:400 clamp(1.3rem,2.2vw,1.55rem)/1.15 Georgia,serif;letter-spacing:-.02em}.giving-detail{font-size:.72rem;line-height:1.7;color:#ead6ba}.giving-arrow{flex:none;width:19px;height:19px;color:var(--gold)}
 .call-cabin{position:relative;background:var(--cream);color:var(--ink);padding:38px 30px 28px;border-radius:12px 12px 5px 5px;box-shadow:0 20px 70px #051b1b70;margin:0;min-width:0;border:1px solid #ddcda6}
@@ -73,9 +74,50 @@ h1 .title-journey{font-size:.58em;line-height:1.35;letter-spacing:-.025em;white-
 @media(prefers-reduced-motion:reduce){.sponsor-art *{animation:none}.sponsor-snow{display:none}.sponsor-snow .snowflake{animation:none}.sponsor-motion-toggle,.sponsor-motion-control{display:none}}
 footer{position:relative;z-index:2;padding:26px 40px 34px;background:#e8ecdf;color:#52604f;border-top:1px solid #d9dfd1;font-size:.72rem}.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:30px}.footer-inner p{max-width:66ch;margin:0}.footer-inner p+p{margin-top:8px}footer a{text-underline-offset:3px}footer a:hover{color:var(--red-dark)}
 @media(max-width:1000px){.north-grid{gap:32px;padding-left:30px;padding-right:30px}.call-cabin{padding:34px 24px 24px}h1{font-size:4.7rem}.hotline-open{font-size:.85rem}}
-@media(max-width:780px){.north-grid{grid-template-columns:1fr;gap:26px;padding:22px 24px 0;max-width:620px}.story{display:contents}.intro-copy{grid-row:1}.hotline-column{grid-row:2;margin:0}.scene{grid-row:3;width:100%;margin:0;max-height:280px}.snow-control{margin:0}.story-copy{max-width:44ch}h1{font-size:clamp(3.4rem,9.5vw,5rem);line-height:1.02}.eyebrow{margin-bottom:18px}.holiday-lights{height:36px;width:calc(100% - 28px)}.guide-inner{grid-template-columns:1fr;gap:20px}.guide{padding:0 24px 36px}.guide h2{max-width:none}.footer-inner{flex-direction:column;gap:14px}footer{padding:24px}.snowbank{height:64px;margin-top:16px}}
+@media(max-width:780px){.north-grid{grid-template-columns:1fr;gap:26px;padding:22px 24px 0;max-width:620px}.story{display:contents}.intro-copy{grid-row:1}.hotline-column{grid-row:2;margin:0}.snow-control{margin:0}.story-copy{max-width:44ch}h1{font-size:clamp(3.4rem,9.5vw,5rem);line-height:1.02}.eyebrow{margin-bottom:18px}.holiday-lights{height:36px;width:calc(100% - 28px)}.guide-inner{grid-template-columns:1fr;gap:20px}.guide{padding:0 24px 36px}.guide h2{max-width:none}.footer-inner{flex-direction:column;gap:14px}footer{padding:24px}.snowbank{height:64px;margin-top:16px}}
 @media(max-width:380px){.north-grid{padding-left:18px;padding-right:18px}h1{font-size:3.25rem}.call-cabin{padding-left:18px;padding-right:18px}.hotline-open{font-size:.81rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snowflake{animation:none;display:none}.hotline-open,.holiday-giving{transition:none}.snow-control{display:none}}
+  /* Keep both illustrated ends at native aspect. Only rows 272–571 grow with the letter. */
+  .np-letter{--paper:url('/santa-hotline/dear-santa.webp');text-align:left;overflow:hidden;border-radius:0 0 20px 20px;background:#ffe2b4;color:#56300d}
+  .np-salute,.np-seal{display:block;background:var(--paper) top/100% auto no-repeat;aspect-ratio:1536/272}
+  .np-seal{background-position:bottom;aspect-ratio:1536/452}
+  .np-ink{position:relative;isolation:isolate;padding:1% 17% 0 18%;font:italic clamp(1.12rem,1.72vw,1.36rem)/1.42 Georgia,serif;text-shadow:0 1px #ffe8a8}
+  .np-ink:before{content:'';position:absolute;inset:-1px 0;z-index:-1;background:var(--paper) center 37.57% /100% 341.333% no-repeat}
+  @media(max-width:900px){
+    .np-ink:before{background:linear-gradient(#391c09,#120e07 50%,#361a0a)}
+    .np-letter .np-ink:after{mask-image:linear-gradient(90deg,transparent 8%,black 10% 94%,transparent 96%)}
+  }
+  .np-ink:after{content:'';position:absolute;inset:0;z-index:-1;background:url('/santa-hotline/letter-paper.webp') top/100% auto repeat-y;mask-image:linear-gradient(90deg,transparent 9%,black 12% 89%,transparent 93%)}
+  .np-ink h2{font:700 clamp(1.5rem,3.1vw,2.4rem)/1.1 Georgia,serif;color:#74400e;letter-spacing:-.025em;text-wrap:balance;margin:0 0 .6em}
+  .np-ink .np-sign em{font-style:normal}
+  .np-ink .np-sign+p{margin-top:.2em;font-size:.92em}
+  .np-ink p{margin:0;color:inherit;font:inherit}
+  .np-ink p+p{margin-top:.66em}
+  .np-ink a{color:#84221a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .np-ink .np-sign{font:400 clamp(1.95rem,3.8vw,3.1rem)/1.2 'Great Vibes','Snell Roundhand',cursive;color:#805009;margin-top:.42em}
+
+.north-panorama{position:relative;border-bottom:2px solid var(--gold);background:#0c241d}
+.north-panorama img{width:100%;height:auto;display:block;max-width:1774px;margin:auto}
+.north-panorama a{position:absolute;bottom:6%;left:max(4%,calc(50% - 800px));padding:13px 21px;border-radius:30px;background:#fff5da;color:#741c21;text-decoration:none;font-weight:800;box-shadow:0 3px 14px #2006}
+.north-panorama a:hover{background:#ffe09a}
+#hotline,#share-magic{scroll-margin-top:20px}
+.north-main .north-grid{padding-top:20px}
+.north-main h1{font-size:clamp(2.6rem,5.5vw,5rem)}
+.north-main .story-copy{line-height:1.55}
+.north-main .np-letter{max-width:1160px;margin:42px auto 0;border-radius:14px}
+.north-main .np-ink a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.north-kindness{max-width:630px;margin:32px auto 0;padding:0 18px}
+.north-kindness .share-magic{background:#fff6de;color:#153628;border:0;border-radius:10px;padding:10px 18px;margin:0}
+.north-kindness .share-status:empty{margin:0;min-height:0}
+.north-kindness .business-gift{text-align:center;margin-top:32px}
+@media(max-width:760px){
+  .north-main .np-letter{border-radius:0;margin-top:24px}
+  .np-ink{padding:2% 12% 1% 14%;line-height:1.4}
+  .np-ink .np-sign{font-size:1.8rem}
+  .north-panorama a{position:static;display:block;border-radius:0;text-align:center}
+  .north-main .story-copy{margin-bottom:8px}
+  .north-main .north-grid{gap:12px}
+}
 </style>
 <style id="aivic-chrome">
 .np-header{position:relative;z-index:4;max-width:1240px;margin:0 auto;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(238,218,169,.18)}
@@ -99,6 +141,10 @@ footer{position:relative;z-index:2;padding:26px 40px 34px;background:#e8ecdf;col
 </header>
 <!-- AIVIC-CHROME:END -->
 <main class="north-main" id="main">
+<div class="north-panorama">
+  <img class="np-promo-art" src="/santa-hotline/santa-calling.webp" width="1774" height="887" fetchpriority="high" alt="Santa laughs into a brass telephone, list in hand by the fire. Through the window, elves tend the reindeer beside his sleigh.">
+  <a href="#hotline">Call Santa ↓</a>
+</div>
 <svg class="holiday-lights" viewBox="0 0 1160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q290 94 580 18 Q870 94 1160 4" stroke="#52654a" stroke-width="2" fill="none"/><g fill="#e2bd72"><ellipse cx="70" cy="28" rx="5" ry="9"/><ellipse cx="340" cy="54" rx="5" ry="9"/><ellipse cx="620" cy="38" rx="5" ry="9"/><ellipse cx="915" cy="52" rx="5" ry="9"/></g><g fill="#c34f4e"><ellipse cx="205" cy="49" rx="5" ry="9"/><ellipse cx="480" cy="42" rx="5" ry="9"/><ellipse cx="765" cy="55" rx="5" ry="9"/><ellipse cx="1070" cy="32" rx="5" ry="9"/></g></svg>
 <div class="north-grid">
 <div class="story"><div class="intro-copy">
@@ -107,26 +153,8 @@ footer{position:relative;z-index:2;padding:26px 40px 34px;background:#e8ecdf;col
 <p class="story-copy">The snow is falling. The workshop is glowing. Buddy the friendly elf is waiting to welcome you to a little Christmas experience with Santa himself.</p>
 <p class="season-label">A seasonal AI voice experience</p><br>
 <label class="snow-control" for="pause-snow"><input type="checkbox" id="pause-snow"> Pause the snowfall</label>
-<aside class="business-gift" aria-label="For local business owners"><p>Are you a local business owner?</p><a class="business-gift-link" href="/ai-receptionist-demos/">Get the gift of time for Christmas <span aria-hidden="true">→</span></a></aside>
-</div>
-<svg class="scene" viewBox="0 0 640 330" role="img" aria-label="A snowy North Pole workshop with glowing windows, fir trees and a candy-cane signpost">
-<defs><pattern id="pole-stripes" patternUnits="userSpaceOnUse" width="18" height="18" patternTransform="rotate(-35)"><rect width="18" height="18" fill="#fff5df"/><rect width="8" height="18" fill="#b93a42"/></pattern></defs>
-<path d="M0 268Q150 224 299 267T640 247V330H0Z" fill="#b6c9b7"/>
-<path d="M0 286Q150 246 350 281T640 268V330H0Z" fill="#edf2e9"/>
-<g fill="#315b4b" stroke="#bdd0bd" stroke-width="3" stroke-linejoin="round"><path d="M72 125 39 192h20l-29 48h84L85 192h19Z"/><path d="M541 111 509 177h17l-25 45h84l-25-45h15Z"/><path d="M594 169 571 214h13l-20 34h61l-21-34h13Z"/></g>
-<g fill="#f0f4e9"><path d="m72 125-11 22 11-7 11 7Z"/><path d="m541 111-13 27 13-7 13 7Z"/><path d="m594 169-10 20 10-6 10 6Z"/></g>
-<path d="M182 161h256v114H182Z" fill="#a13b3b"/><path d="M181 164h257v11H181Z" fill="#733034"/><path d="M167 164 311 77l143 87Z" fill="#f4f5ee"/><path d="m193 163 118-70 116 70Z" fill="#3a4c3d"/>
-<path d="M366 88V52h25v54" fill="#8c4241"/><path d="M361 52h36v9h-36Z" fill="#f7f4e9"/><path d="M380 37c-16-13 19-15 5-29" fill="none" stroke="#8ea998" stroke-width="7" stroke-linecap="round" opacity=".5"/>
-<g fill="#efcc7c" stroke="#6c3432" stroke-width="7"><rect x="205" y="192" width="43" height="45" rx="2"/><rect x="371" y="192" width="43" height="45" rx="2"/><path d="M287 275v-64a24 24 0 0 1 48 0v64Z"/></g>
-<g stroke="#8c4241" stroke-width="4"><path d="M226 192v45m-21-22h43m144-23v45m-21-22h43"/></g><circle cx="325" cy="242" r="3" fill="#563a2b"/>
-<rect x="266" y="151" width="91" height="22" rx="3" fill="#e5c782"/><text x="311" y="166" text-anchor="middle" fill="#733034" font-family="Georgia,serif" font-size="11">THE WORKSHOP</text>
-<path d="M178 275h265" stroke="#fff8e9" stroke-width="9" stroke-linecap="round"/><path d="M298 279q30 4 38 27" fill="none" stroke="#d6dfcf" stroke-width="19"/>
-<rect x="119" y="150" width="14" height="132" rx="6" fill="url(#pole-stripes)"/><path d="M97 161h83l14 16-14 16H97Z" fill="#e5c782" stroke="#8f682e" stroke-width="2"/><text x="143" y="182" text-anchor="middle" fill="#553a2a" font-family="Georgia,serif" font-size="10">NORTH POLE</text>
-<g fill="#e2bd72"><path d="m463 44 3 8 9 1-7 6 2 9-7-5-8 5 2-9-7-6 10-1Z"/><circle cx="196" cy="62" r="2"/><circle cx="493" cy="114" r="2"/></g>
-<path d="M0 310q155-22 299 1t341-1v20H0Z" fill="#f4f5ee"/>
-</svg></div>
+</div></div>
 <div class="hotline-column">
-<a class="holiday-giving" href="https://goldstreamfoodbank.org/donations-canada-helps/" target="_blank" rel="noopener noreferrer" aria-label="Donate to Goldstream Food Bank (opens in a new tab)"><span class="giving-copy"><span class="giving-kicker">In the spirit of Christmas</span><span class="giving-title">Support Goldstream Food Bank</span><span class="giving-detail">Make an optional Christmas donation</span></span><svg class="giving-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
 <section class="call-cabin" id="hotline" aria-labelledby="hotline-title">
 <div class="cabin-label"><span>A special line to the North Pole</span><span aria-hidden="true">✦</span></div>
 <h2 id="hotline-title">Did you make the nice list?</h2>
@@ -137,14 +165,37 @@ footer{position:relative;z-index:2;padding:26px 40px 34px;background:#e8ecdf;col
 <div class="widget-panel" id="santa-panel" role="region" aria-labelledby="santa-panel-title" hidden><h3 id="santa-panel-title">Santa’s North Pole Hotline</h3><p class="demo-status" id="santa-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="santa-mount"></div><button class="retry" type="button" data-demo-retry="santa" hidden>Retry the hotline</button></div>
 
 <noscript><p class="no-js">The hotline needs JavaScript. <a href="/contact/">Ask AiVic for help</a> if you need a hand.</p></noscript>
+</section>
+</div>
+</div>
+    <article class="np-letter" aria-label="A Christmas letter from AiVic">
+      <span class="np-salute" role="img" aria-label="Dear Santa,"></span>
+      <div class="np-ink">
+        <h2>A Little Magic from the North Pole</h2>
+        <p>Somewhere far beyond the snowy mountains, beneath the dancing lights of the northern sky, Santa's workshop is bustling with Christmas magic.</p>
+        <p>The elves are putting the finishing touches on toys, Rudolph is polishing his famously red nose, and Santa is checking his list not once, but twice.</p>
+        <p>But this year, a little team in Victoria, British Columbia, had a rather magical idea.</p>
+        <p>What if children could do more than write a letter to Santa? What if they could pick up the telephone, reach the North Pole and hear the jolly voice of Saint Nick himself?</p>
+        <p>And so, with a little ingenuity, a sprinkle of Christmas magic and perhaps some help from a few particularly clever elves, Santa's North Pole Hotline was born.</p>
+        <p>Our Christmas wish is a simple one. To bring smiles to little faces, fill homes with laughter and keep the wonderful magic of believing alive for just a little longer.</p>
+        <p>It's our Christmas gift to the community.</p>
+        <p>If this little bit of North Pole magic brings joy to your family, we hope you'll consider passing that joy along with a donation to our local <a href="https://goldstreamfoodbank.org/donations-canada-helps/" target="_blank" rel="noopener noreferrer">Goldstream Food Bank</a>, or simply by <a href="#share-magic">sharing the magic</a> with someone you love.</p>
+        <p>After all, the greatest Christmas magic has always been found in the joy we give to others.</p>
+        <p><strong>Merry Christmas, from our family to yours.</strong></p>
+        <p class="np-sign"><em>Sean &amp; the AiVic team</em></p>
+        <p><em>With a little help from the North Pole.</em></p>
+      </div>
+      <span class="np-seal" role="img" aria-label="Santa’s red North Pole wax seal"></span>
+    </article>
+<div class="north-kindness">
+<a class="holiday-giving" href="https://goldstreamfoodbank.org/donations-canada-helps/" target="_blank" rel="noopener noreferrer" aria-label="Donate to Goldstream Food Bank (opens in a new tab)"><span class="giving-copy"><span class="giving-kicker">In the spirit of Christmas</span><span class="giving-title">Support Goldstream Food Bank</span><span class="giving-detail">Make an optional Christmas donation</span></span><svg class="giving-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
 <div class="share-magic" id="share-magic">
 <button class="share-magic-button" id="share-magic-button" type="button" aria-controls="share-options" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v10h14V11h-2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>share the magic</span></button>
 <div class="share-options" id="share-options" role="region" aria-label="Ways to share the magic" hidden><button id="share-copy" type="button">Copy link</button><a id="share-sms" href="sms:">Text message</a><a id="share-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a><a id="share-facebook" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer">Facebook</a><input class="manual-share-link" id="share-url" type="text" readonly aria-label="Link to Santa’s North Pole Hotline" hidden></div>
 <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
 <noscript><p class="share-no-script">Share this page: <a href="https://aivic.ca/santa-hotline/">aivic.ca/santa-hotline/</a></p></noscript>
 </div>
-</section>
-</div>
+<aside class="business-gift" aria-label="For local business owners"><p>Are you a local business owner?</p><a class="business-gift-link" href="/ai-receptionist-demos/">Get the gift of time for Christmas <span aria-hidden="true">→</span></a></aside>
 </div>
 <svg class="snowbank" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 53Q220-12 460 43T940 38T1440 28V90H0Z" fill="#f4f5ee"/></svg>
 <section class="guide" aria-labelledby="guide-title"><div class="guide-inner"><div><p class="eyebrow">Before you say hello</p><h2 id="guide-title">A little magic, with a grown-up nearby.</h2></div><ol><li><strong>Call Santa together.</strong><p>Dial 778-402-4045 with a parent or guardian nearby. Prefer the browser? Use the separate browser button and allow microphone access when prompted.</p></li><li><strong>Let Buddy welcome you.</strong><p>The elf asks for a parent or guardian first. Keep the conversation playful and use fictional details.</p></li><li><strong>Say goodbye when you’re ready.</strong><p>Hang up when you’re finished. In the browser demo, use End voice demo. This is make-believe for the holidays, not real-world advice or an emergency service.</p></li></ol></div></section>
