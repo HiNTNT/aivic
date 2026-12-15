@@ -293,8 +293,16 @@
   .np-letter{--paper:url('/santa-hotline/dear-santa.webp');text-align:left;overflow:hidden;border-radius:0 0 20px 20px;background:#ffe2b4;color:#56300d}
   .np-salute,.np-seal{display:block;background:var(--paper) top/100% auto no-repeat;aspect-ratio:1536/272}
   .np-seal{background-position:bottom;aspect-ratio:1536/452}
-  .np-ink{position:relative;isolation:isolate;padding:1% 17% 0 18%;font:italic clamp(1.12rem,1.86vw,1.5rem)/1.43 Georgia,serif;text-shadow:0 1px #ffe8a8}
+  .np-ink{position:relative;isolation:isolate;padding:1% 17% 0 18%;font:italic clamp(1.12rem,1.72vw,1.36rem)/1.42 Georgia,serif;text-shadow:0 1px #ffe8a8}
   .np-ink:before{content:'';position:absolute;inset:-1px 0;z-index:-1;background:var(--paper) center 37.57% /100% 341.333% no-repeat}
+  @media(max-width:900px){
+    .np-ink:before{background:linear-gradient(#391c09,#120e07 50%,#361a0a)}
+    .np-letter .np-ink:after{mask-image:linear-gradient(90deg,transparent 8%,black 10% 94%,transparent 96%)}
+  }
+  .np-ink:after{content:'';position:absolute;inset:0;z-index:-1;background:url('/santa-hotline/letter-paper.webp') top/100% auto repeat-y;mask-image:linear-gradient(90deg,transparent 9%,black 12% 89%,transparent 93%)}
+  .np-ink h3{font:700 clamp(1.5rem,3.1vw,2.4rem)/1.1 Georgia,serif;color:#74400e;letter-spacing:-.025em;text-wrap:balance;margin:0 0 .6em}
+  .np-ink .np-sign em{font-style:normal}
+  .np-ink .np-sign+p{margin-top:.2em;font-size:.92em}
   .np-ink p{margin:0;color:inherit;font:inherit}
   .np-ink p+p{margin-top:.66em}
   .np-ink a{color:#84221a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -305,9 +313,8 @@
     .np-guide{text-align:center;font-size:1.04rem}
     .np-promo-inner{width:100%}.np-promo h2{padding-inline:14px}
     .np-promo-art,.np-letter{border-radius:0}
-    .np-letter{width:112%;margin-left:-7%}.np-promo{overflow:hidden}
-    .np-ink{padding:2% 13% 1% 16%;line-height:1.4}
-    .np-ink:before{background:url('/santa-hotline/letter-paper.webp') top/100% auto repeat-y}
+    .np-letter{width:100%}.np-promo{overflow:hidden}
+    .np-ink{padding:2% 12% 1% 14%;line-height:1.4}
     .np-ink .np-sign{font-size:1.8rem}
   }
 
@@ -809,11 +816,19 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
     <article class="np-letter" aria-label="A Christmas letter from AiVic">
       <span class="np-salute" role="img" aria-label="Dear Santa,"></span>
       <div class="np-ink">
-        <p>Last night in Victoria, just as the rain began to tap on the windows, our phone rang. Three little jingles and a rather loud sneeze.</p>
-        <p>“Rudolph’s got his nose in the tinsel again,” whispered Buddy. “Santa’s wondering if you could help. Some children are too little to write a letter. Could they ring him instead?”</p>
-        <p>So we made them a hotline, our Christmas gift to the community. We wanted to see that little smile when a child hears your voice and mouths, <strong>“It’s really him!”</strong></p>
-        <p>And Santa, if a little of that joy finds its way into someone’s home, perhaps they’ll consider a gift to the <a href="https://goldstreamfoodbank.org/donations-canada-helps/" target="_blank" rel="noopener noreferrer">Goldstream Food Bank</a> or simply <a href="/santa-hotline/#share-magic">share the hotline</a> with someone they love.</p>
-        <p class="np-sign">With love from Victoria,<br>Your friends at AiVic</p>
+        <h3>A Little Magic from the North Pole</h3>
+        <p>Somewhere far beyond the snowy mountains, beneath the dancing lights of the northern sky, Santa's workshop is bustling with Christmas magic.</p>
+        <p>The elves are putting the finishing touches on toys, Rudolph is polishing his famously red nose, and Santa is checking his list not once, but twice.</p>
+        <p>But this year, a little team in Victoria, British Columbia, had a rather magical idea.</p>
+        <p>What if children could do more than write a letter to Santa? What if they could pick up the telephone, reach the North Pole and hear the jolly voice of Saint Nick himself?</p>
+        <p>And so, with a little ingenuity, a sprinkle of Christmas magic and perhaps some help from a few particularly clever elves, Santa's North Pole Hotline was born.</p>
+        <p>Our Christmas wish is a simple one. To bring smiles to little faces, fill homes with laughter and keep the wonderful magic of believing alive for just a little longer.</p>
+        <p>It's our Christmas gift to the community.</p>
+        <p>If this little bit of North Pole magic brings joy to your family, we hope you'll consider passing that joy along with a donation to our local <a href="https://goldstreamfoodbank.org/donations-canada-helps/" target="_blank" rel="noopener noreferrer">Goldstream Food Bank</a>, or simply by <a href="/santa-hotline/#share-magic">sharing the magic</a> with someone you love.</p>
+        <p>After all, the greatest Christmas magic has always been found in the joy we give to others.</p>
+        <p><strong>Merry Christmas, from our family to yours.</strong></p>
+        <p class="np-sign"><em>Sean &amp; the AiVic team</em></p>
+        <p><em>With a little help from the North Pole.</em></p>
       </div>
       <span class="np-seal" role="img" aria-label="Santa’s red North Pole wax seal"></span>
     </article>
