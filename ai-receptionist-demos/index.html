@@ -22,11 +22,38 @@ body{background:var(--sand);color:var(--ink);font-family:'Manrope',system-ui,san
 a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:20px;top:-100px;z-index:100;background:white;padding:12px}.skip:focus{top:12px}
-.demo-hero{padding:72px 0 42px;position:relative;overflow:hidden}
+.christmas-demo-hero{--h-night:#102d2c;--h-cream:#fff7e5;--h-gold:#e2bd72;--h-red:#ae303b;--h-red-dark:#8c2430;position:relative;isolation:isolate;overflow:hidden;background:var(--h-night);color:var(--h-cream);padding:50px 0 70px}
+.holiday-demo-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px 62px;align-items:center}
+.holiday-demo-story{min-width:0}.holiday-demo-kicker{font:700 .66rem/1.6 'Space Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--h-gold);margin-bottom:20px}
+.christmas-demo-hero h1{font:400 clamp(2.6rem,4.8vw,4.6rem)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.04em;max-width:17ch;margin:0 0 24px;text-wrap:balance}
+.christmas-demo-hero h1 em{display:block;color:var(--h-gold);font-weight:400}
+.holiday-demo-pitch{font-size:1rem;line-height:1.8;max-width:46ch;color:#d0ded0}
+.holiday-demo-pitch strong{font-weight:750;color:var(--h-cream)}
+.holiday-demo-browse{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:14px;color:var(--h-cream);font-size:.8rem;text-decoration:underline;text-underline-offset:4px}
+.holiday-demo-callout{position:relative;min-width:0;padding:30px 26px 20px;background:var(--h-cream);color:#263c31;border:1px solid #ddcda6;border-radius:12px 12px 5px 5px;box-shadow:0 20px 70px #051b1b70}
+.holiday-demo-callout:before{content:"";position:absolute;top:0;left:0;right:0;height:9px;border-radius:11px 11px 0 0;background:repeating-linear-gradient(135deg,var(--h-red) 0 12px,var(--h-cream) 12px 24px)}
+.holiday-demo-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.holiday-demo-card-head h2{font:400 2rem/1.12 Georgia,serif;letter-spacing:-.03em;max-width:8ch}.holiday-demo-art{display:block;width:110px;height:auto;flex:none}
+.holiday-demo-call{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-height:90px;padding:14px 12px;border:1px solid var(--h-red-dark);border-radius:5px;background:var(--h-red);color:white;box-shadow:0 4px 0 var(--h-red-dark)}.holiday-demo-call span{font-size:.85rem;font-weight:750}.holiday-demo-call strong{font:800 clamp(1.5rem,2.6vw,2rem)/1.1 'Manrope',sans-serif;white-space:nowrap;letter-spacing:-.02em}.holiday-demo-call:hover{background:var(--h-red-dark)}
+.holiday-demo-message{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:13px;color:#294638;font-size:.8rem;text-decoration:underline;text-underline-offset:4px}
+.christmas-demo-hero a:focus-visible{outline:3px solid var(--h-gold);outline-offset:5px}.holiday-demo-callout a:focus-visible{outline-color:var(--h-red-dark)}
+.holiday-demo-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;container-type:size}
+.holiday-demo-flake{position:absolute;top:-15px;left:var(--left);width:var(--size);height:var(--size);background:#fff;border-radius:50%;opacity:.36;animation:holiday-demo-fall var(--duration) var(--delay) linear infinite}
+@keyframes holiday-demo-fall{to{transform:translate(35px,720px);transform:translate(35px,calc(100cqh + 30px))}}
+.holiday-demo-toggle{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.holiday-demo-motion{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-height:44px;width:max-content;max-width:100%;font-size:.75rem;color:#d0ded0;cursor:pointer}
+.holiday-demo-motion:before{content:"";width:15px;height:15px;border:1px solid #d0ded0;border-radius:2px}
+.holiday-demo-toggle:checked~.holiday-demo-snow .holiday-demo-flake{animation-play-state:paused}
+.holiday-demo-toggle:checked~.holiday-demo-grid .holiday-demo-motion:before{background:var(--h-gold);box-shadow:inset 0 0 0 3px var(--h-night)}
+.holiday-demo-toggle:focus-visible~.holiday-demo-grid .holiday-demo-motion{outline:3px solid var(--h-gold);outline-offset:4px}
+.holiday-demo-snowbank{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:36px;pointer-events:none}
+@media(max-width:800px){.christmas-demo-hero{padding:36px 0 60px}.holiday-demo-grid{grid-template-columns:1fr;gap:24px}.christmas-demo-hero h1{font-size:clamp(2.6rem,7vw,4.2rem)}.holiday-demo-callout{max-width:420px;width:100%}.holiday-demo-motion{grid-column:1}.holiday-demo-kicker{max-width:36ch}}
+@media(max-width:380px){.holiday-demo-callout{padding:27px 20px 18px}.holiday-demo-card-head h2{font-size:1.8rem}.holiday-demo-art{width:90px}}
+@media(prefers-reduced-motion:reduce){.holiday-demo-snow{display:none}.holiday-demo-flake{animation:none}.holiday-demo-toggle,.holiday-demo-motion{display:none}}
+.demo-hero{padding:42px 0 34px;position:relative;overflow:hidden}
 .demo-hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:55px solid rgba(14,124,111,.055);right:-70px;top:36px;pointer-events:none}
 .kicker{font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-.demo-hero h1{font-size:clamp(2.25rem,5vw,4rem);max-width:19ch;margin:1rem 0 1.2rem;line-height:1.05;letter-spacing:-.045em}
-.demo-hero h1 span{color:var(--teal)}
+.demo-hero h2{font-size:clamp(1.9rem,4vw,2.9rem);max-width:19ch;margin:1rem 0 1.2rem;line-height:1.05;letter-spacing:-.045em}
+.demo-hero h2 span{color:var(--teal)}
 .intro{max-width:62ch;color:var(--ink-soft);font-size:1.08rem}
 .how-to{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.6rem;font-size:.88rem;font-weight:650}
 .how-to span{display:flex;gap:.55rem;align-items:center}.how-to b{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #c8d7cc;border-radius:50%;font-family:'Space Mono',monospace;font-size:.7rem;color:var(--teal)}
@@ -50,7 +77,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .next-step{background:var(--deep);color:white;padding:54px 0}.next-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}.next-step .kicker{color:var(--amber)}.next-step h2{font-size:clamp(1.8rem,3vw,2.4rem);max-width:24ch;margin:12px 0}.next-step p{color:#d3e1d7;max-width:55ch}.contact-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 24px;min-height:58px;background:var(--amber);color:var(--deep);border-radius:10px;font-weight:800;white-space:nowrap}.contact-cta:hover{background:#ffc282}.contact-cta:focus-visible{outline-color:var(--amber)}
 footer{padding:32px 0 40px;border-top:1px solid var(--line)}.foot-inner{display:flex;justify-content:space-between;align-items:start;gap:28px}.foot-brand img{width:110px;max-width:100%;height:auto}.foot-meta{max-width:66ch;font-size:.8rem;color:var(--ink-soft);text-align:right}.foot-meta a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.demo-grid{grid-template-columns:1fr}.description{min-height:0}.next-inner{align-items:start;flex-direction:column}.demo-hero{padding-top:46px}.foot-inner{flex-direction:column}.foot-meta{text-align:left}}
-@media(max-width:480px){.wrap{padding:0 18px}.card-top{padding:22px}.card-body{padding:22px 18px}.demo-note{padding:18px;gap:10px}.demo-hero h1{font-size:2.35rem}.how-to{gap:.8rem}.next-step{padding:42px 0}.contact-cta{white-space:normal;width:100%}}
+@media(max-width:480px){.wrap{padding:0 18px}.card-top{padding:22px}.card-body{padding:22px 18px}.demo-note{padding:18px;gap:10px}.demo-hero h2{font-size:2.35rem}.how-to{gap:.8rem}.next-step{padding:42px 0}.contact-cta{white-space:normal;width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <style id="aivic-chrome">
@@ -301,15 +328,42 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 </nav>
 <!-- AIVIC-CHROME:END -->
 <main id="main">
+<section class="christmas-demo-hero" aria-labelledby="christmas-demo-title">
+<input class="holiday-demo-toggle" type="checkbox" id="pause-demo-hero-snow">
+<div class="holiday-demo-snow" aria-hidden="true"><i class="holiday-demo-flake" style="--left:0%;--size:3px;--duration:13s;--delay:-0.0s"></i><i class="holiday-demo-flake" style="--left:43%;--size:4px;--duration:14s;--delay:-1.7s"></i><i class="holiday-demo-flake" style="--left:86%;--size:5px;--duration:15s;--delay:-3.4s"></i><i class="holiday-demo-flake" style="--left:29%;--size:6px;--duration:16s;--delay:-5.1s"></i><i class="holiday-demo-flake" style="--left:72%;--size:3px;--duration:17s;--delay:-6.8s"></i><i class="holiday-demo-flake" style="--left:15%;--size:4px;--duration:18s;--delay:-8.5s"></i><i class="holiday-demo-flake" style="--left:58%;--size:5px;--duration:19s;--delay:-10.2s"></i><i class="holiday-demo-flake" style="--left:1%;--size:6px;--duration:20s;--delay:-11.9s"></i><i class="holiday-demo-flake" style="--left:44%;--size:3px;--duration:21s;--delay:-13.6s"></i><i class="holiday-demo-flake" style="--left:87%;--size:4px;--duration:13s;--delay:-15.3s"></i><i class="holiday-demo-flake" style="--left:30%;--size:5px;--duration:14s;--delay:-17.0s"></i><i class="holiday-demo-flake" style="--left:73%;--size:6px;--duration:15s;--delay:-18.7s"></i><i class="holiday-demo-flake" style="--left:16%;--size:3px;--duration:16s;--delay:-20.4s"></i><i class="holiday-demo-flake" style="--left:59%;--size:4px;--duration:17s;--delay:-22.1s"></i><i class="holiday-demo-flake" style="--left:2%;--size:5px;--duration:18s;--delay:-23.8s"></i><i class="holiday-demo-flake" style="--left:45%;--size:6px;--duration:19s;--delay:-25.5s"></i><i class="holiday-demo-flake" style="--left:88%;--size:3px;--duration:20s;--delay:-27.2s"></i><i class="holiday-demo-flake" style="--left:31%;--size:4px;--duration:21s;--delay:-28.9s"></i><i class="holiday-demo-flake" style="--left:74%;--size:5px;--duration:13s;--delay:-30.6s"></i><i class="holiday-demo-flake" style="--left:17%;--size:6px;--duration:14s;--delay:-32.3s"></i><i class="holiday-demo-flake" style="--left:60%;--size:3px;--duration:15s;--delay:-34.0s"></i><i class="holiday-demo-flake" style="--left:3%;--size:4px;--duration:16s;--delay:-35.7s"></i></div>
+<div class="wrap holiday-demo-grid">
+<div class="holiday-demo-story"><p class="holiday-demo-kicker">A little Christmas magic for your business</p><h1 id="christmas-demo-title">AiVic saves Christmas <em>and you don't miss a beat!</em></h1><p class="holiday-demo-pitch">Reach out to us now and we can have a professional AI receptionist in action <strong>within 24 hours.</strong></p><a class="holiday-demo-browse" href="#demo-selection">Explore the demos below <span aria-hidden="true">↓</span></a></div>
+<aside class="holiday-demo-callout" aria-labelledby="holiday-demo-contact"><div class="holiday-demo-card-head"><h2 id="holiday-demo-contact">Reach out now.</h2><svg class="holiday-demo-art" viewBox="0 0 260 180" aria-hidden="true" focusable="false">
+<ellipse cx="130" cy="159" rx="100" ry="10" fill="#f4f5ee" opacity=".15"/>
+<path d="M24 151 45 112H34l22-40 22 40H67l21 39Z" fill="#587861"/><path d="m35 114 10-2-11 0 22-40 7 13-7-3-18 31Z" fill="#f4f5ee"/><path d="M55 151v9" stroke="#d7c8a0" stroke-width="4"/>
+<path d="m191 152 16-31h-8l17-32 17 32h-8l16 31Z" fill="#587861"/><path d="m203 121 13-32 6 11-6-3-10 23Z" fill="#f4f5ee"/>
+<g class="holiday-demo-present">
+<rect x="85" y="94" width="90" height="61" rx="3" fill="#9d303b"/>
+<rect x="80" y="77" width="100" height="20" rx="3" fill="#c34a50"/>
+<path d="M82 78h96" stroke="#fff7e5" stroke-width="4" stroke-linecap="round"/>
+<path d="M122 77h16v78h-16Z" fill="#e2bd72"/>
+<path d="M130 77c-38-3-38-29-20-25 12 3 20 25 20 25Zm0 0c38-3 38-29 20-25-12 3-20 25-20 25Z" fill="none" stroke="#e2bd72" stroke-width="5" stroke-linejoin="round"/>
+<path d="m139 93 16 12" fill="none" stroke="#fff7e5" stroke-width="2"/>
+<path d="m150 100 28 7-5 21-28-7Z" fill="#fff7e5"/><circle cx="151" cy="107" r="2" fill="#9d303b"/>
+<path d="m163 109 2 4 5 1-4 3 1 5-4-3-4 2 1-5-3-3 5-1Z" fill="#294638"/>
+</g>
+<g class="holiday-demo-spark" fill="#e2bd72"><path d="m196 29 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/></g>
+<g class="holiday-demo-spark holiday-demo-spark-late" fill="#e2bd72"><path d="m78 35 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
+<circle cx="225" cy="66" r="2" fill="#fff7e5"/><circle cx="38" cy="54" r="2" fill="#fff7e5"/>
+</svg></div><a class="holiday-demo-call" href="tel:+17784035597" aria-label="Call AiVic at 778-403-5597"><span>Call AiVic now</span><strong>778-403-5597</strong></a><a class="holiday-demo-message" href="/contact/">Prefer a message? Contact us <span aria-hidden="true">→</span></a></aside>
+<label class="holiday-demo-motion" for="pause-demo-hero-snow">Pause the snowfall</label>
+</div>
+<svg class="holiday-demo-snowbank" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 53Q220-12 460 43T940 38T1440 28V90H0Z" fill="#f8f4ec"/></svg>
+</section>
 <section class="demo-hero">
 <div class="wrap">
 <p class="kicker">AI receptionist demos · Victoria, BC</p>
-<h1>Hear how your next call <span>could sound.</span></h1>
+<h2>Hear how your next call <span>could sound.</span></h2>
 <p class="intro">Try an interactive AI receptionist for local trades, property services, business enquiries or a trip to the mountain. Pick a demo, use the sample line, and play the caller. Donna, Becky, Sean and Santa’s North Pole Hotline are still here.</p>
 <div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span></div>
 </div>
 </section>
-<section class="demos-section" aria-label="Choose a receptionist demo">
+<section class="demos-section" id="demo-selection" aria-label="Choose a receptionist demo">
 <div class="wrap">
 <div class="demo-grid">
 <article class="demo-card donna" id="donna">

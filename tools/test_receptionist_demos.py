@@ -143,6 +143,35 @@ class ReceptionistDemos(unittest.TestCase):
                     self.assertIn('cannot book or dispatch a real crew', text)
         self.assertNotIn('elevenlabs.io/app/', page)
 
+    def test_demo_page_has_festive_contact_hero_above_gallery(self):
+        import re
+        import runpy
+        from html import unescape
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        hero = re.search(r'<section class="christmas-demo-hero".*?</section>', page, re.S)
+        if hero is None:
+            self.fail('Add the Santa-styled Christmas contact hero above the demos')
+            return
+        text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', hero.group(0))).split())
+        self.assertIn("AiVic saves Christmas and you don't miss a beat!", text)
+        self.assertIn('professional AI receptionist in action within 24 hours', text)
+        self.assertLess(hero.start(), page.index('class="demo-grid"'))
+        self.assertEqual(len(re.findall(r'<h1\b', page)), 1)
+        chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
+        nodes = Elements(hero.group(0)).nodes
+        calls = [a for tag, a in nodes if tag == 'a' and 'holiday-demo-call' in a.get('class', '').split()]
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0].get('href'), 'tel:' + chrome['PHONE_TEL'])
+        self.assertIn(chrome['PHONE_DISPLAY'], text)
+        self.assertTrue(any(tag == 'a' and a.get('href') == '/contact/' for tag, a in nodes))
+        page_ids = {a['id'] for tag, a in Elements(page).nodes if 'id' in a}
+        self.assertIn('demo-selection', page_ids, 'The explore link needs a real gallery target')
+        self.assertTrue(any(tag == 'label' and a.get('for') == 'pause-demo-hero-snow' for tag, a in nodes))
+        self.assertIn('@keyframes holiday-demo-fall', page)
+        self.assertIn('.holiday-demo-snow{display:none}', page)
+        self.assertNotIn('data-demo-open', hero.group(0))
+        self.assertNotIn('<script', hero.group(0))
+
     def test_demo_script_url_tracks_its_content_hash(self):
         import hashlib
         script = ROOT / 'ai-receptionist-demos/demos.js'
