@@ -110,6 +110,17 @@ class SantaHotlinePage(unittest.TestCase):
                     self.assertLess(text.index('<a class="np-promo-phone"'), text.index('<a class="np-promo-cta"'))
 
 
+    def test_homepage_christmas_letter(self):
+        home = (ROOT / 'index.html').read_text()
+        section = home.split('<section class="np-promo"', 1)[1].split('</section>', 1)[0]
+        self.assertTrue('Dear Santa,' in section and 'np-seal' in section)
+        self.assertTrue('parent or guardian' in section and 'Buddy' in section)
+        self.assertFalse('A little Christmas make-believe' in section)
+        links = [a.get('href') for tag, a in Elements(section).nodes if tag == 'a']
+        self.assertIn('https://goldstreamfoodbank.org/donations-canada-helps/', links)
+        self.assertIn('/santa-hotline/#share-magic', links)
+        self.assertTrue('id="share-magic"' in self.page())
+
     def test_victoria_title_intro_and_subtle_business_demo_link(self):
         import re
         page = self.page()
