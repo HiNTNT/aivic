@@ -21,20 +21,59 @@ body{background:var(--sand);color:var(--ink);font-family:'Manrope',system-ui,san
 a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:20px;top:-100px;z-index:100;background:white;padding:12px}.skip:focus{top:12px}
-.christmas-demo-hero{--h-night:#102d2c;--h-cream:#fff7e5;--h-gold:#e2bd72;--h-red:#ae303b;--h-red-dark:#8c2430;position:relative;isolation:isolate;overflow:hidden;background:var(--h-night);color:var(--h-cream);padding:50px 0 70px}
-.holiday-demo-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px 62px;align-items:center}
-.holiday-demo-story{min-width:0}.holiday-demo-kicker{font:700 .66rem/1.6 'Space Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--h-gold);margin-bottom:20px}
-.christmas-demo-hero h1{font:400 clamp(2.6rem,4.8vw,4.6rem)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.04em;max-width:17ch;margin:0 0 24px;text-wrap:balance}
-.christmas-demo-hero h1 em{display:block;color:var(--h-gold);font-weight:400}
-.holiday-demo-pitch{font-size:1rem;line-height:1.8;max-width:46ch;color:#d0ded0}
-.holiday-demo-pitch strong{font-weight:750;color:var(--h-cream)}
-.holiday-demo-browse{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:14px;color:var(--h-cream);font-size:.8rem;text-decoration:underline;text-underline-offset:4px}
-.holiday-demo-callout{position:relative;min-width:0;padding:30px 26px 20px;background:var(--h-cream);color:#263c31;border:1px solid #ddcda6;border-radius:12px 12px 5px 5px;box-shadow:0 20px 70px #051b1b70}
-.holiday-demo-callout:before{content:"";position:absolute;top:0;left:0;right:0;height:9px;border-radius:11px 11px 0 0;background:repeating-linear-gradient(135deg,var(--h-red) 0 12px,var(--h-cream) 12px 24px)}
-.holiday-demo-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.holiday-demo-card-head h2{font:400 2rem/1.12 Georgia,serif;letter-spacing:-.03em;max-width:8ch}.holiday-demo-art{display:block;width:110px;height:auto;flex:none}
-.holiday-demo-call{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-height:90px;padding:14px 12px;border:1px solid var(--h-red-dark);border-radius:5px;background:var(--h-red);color:white;box-shadow:0 4px 0 var(--h-red-dark)}.holiday-demo-call span{font-size:.85rem;font-weight:750}.holiday-demo-call strong{font:800 clamp(1.5rem,2.6vw,2rem)/1.1 'Manrope',sans-serif;white-space:nowrap;letter-spacing:-.02em}.holiday-demo-call:hover{background:var(--h-red-dark)}
-.holiday-demo-message{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:13px;color:#294638;font-size:.8rem;text-decoration:underline;text-underline-offset:4px}
-.christmas-demo-hero a:focus-visible{outline:3px solid var(--h-gold);outline-offset:5px}.holiday-demo-callout a:focus-visible{outline-color:var(--h-red-dark)}
+.christmas-demo-hero{--h-gold:#ffbf63;--h-night:#042923;position:relative;isolation:isolate;overflow:hidden;color:#fff9ec;background:var(--h-night)}
+.dinner-photo{position:absolute;inset:0 0 0 auto;width:80%;height:100%;object-fit:cover;object-position:right 51%;z-index:-2}
+@media(min-width:801px) and (max-width:1820px){
+  .christmas-demo-hero:after{content:"";position:absolute;inset:-5%;z-index:-3;background:url('/ai-receptionist-demos/christmas-dinner.webp') right center/85% 100% no-repeat;filter:blur(18px) brightness(.7)}
+  .christmas-demo-hero .dinner-photo{height:min(100%,40vw);top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 11%,#000 89%,transparent)}
+}
+.christmas-demo-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#032720 0%,#032720 21%,rgba(3,39,32,.96) 29%,rgba(3,39,32,.87) 36%,transparent 49%);z-index:-1}
+.holiday-demo-grid{position:relative;z-index:1;padding:clamp(34px,3.5vw,70px) 0 12px;margin-left:clamp(30px,5vw,124px);width:min(39%,690px)}
+.christmas-demo-hero h1{font-size:clamp(1.92rem,3.25vw,3.65rem);font-weight:800;line-height:1.04;letter-spacing:-.05em;margin:0 0 1.35rem;color:#fff8ec;text-wrap:balance}
+.christmas-demo-hero h1 span{color:var(--h-gold);display:block}
+.rx-paper{display:flex;flex-direction:column;align-items:flex-start}
+.rx-offer-label,.demo-highlights .kicker{font:700 .78rem/1.4 var(--c-mono);letter-spacing:.12em;text-transform:uppercase}
+.rx-offer-label{color:var(--h-gold);margin-bottom:.45rem}
+.rx-setup{display:flex;align-items:center;gap:.48em;font-weight:700;font-size:clamp(1.15rem,1.6vw,1.7rem);line-height:1.05;letter-spacing:-.025em}
+.rx-setup s{text-decoration:line-through 3px #ff7358}
+.rx-setup strong{font-size:clamp(2.35rem,3.6vw,3.8rem);letter-spacing:-.05em}
+.rx-save{font-weight:750;color:#ffd08a;font-size:clamp(.88rem,1.12vw,1.08rem);margin-top:4px}
+.rx-plans{display:flex;gap:1.25rem;line-height:1.3;margin-top:16px}
+.rx-plans div+div{padding-left:1.25rem;border-left:1px solid #ffdc9366}
+.rx-plans span{display:block;font-size:.88rem;color:#f7e9cf}
+.rx-plans b{font-size:clamp(1.7rem,2.25vw,2.3rem);letter-spacing:-.035em}
+.rx-plans small{font-size:1rem;letter-spacing:0}
+.rx-call{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;min-height:52px;border-radius:9px;background:#ffb64c;color:#082e24;line-height:1.3;font-weight:800;margin:20px 0 10px;text-align:center}
+.rx-call:hover{background:#ffda91}
+.rx-paper>small{font-size:.78rem;line-height:1.45;color:#e2ebe5;max-width:44ch}
+.email-extra{display:block;width:fit-content;max-width:100%;margin-top:20px;border-top:1px solid #ffdb964f;padding:15px 0 6px;font-size:1rem;font-weight:750;line-height:1.45}
+.email-extra b{color:var(--h-gold);white-space:nowrap}
+.email-extra span{display:block;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;margin-top:4px}
+.christmas-demo-hero a:focus-visible{outline:3px solid #ffc76b;outline-offset:4px}
+.demo-highlights{padding:48px 0 44px;background:#fffcf5}
+.demo-highlights h2{font-size:clamp(1.85rem,3.35vw,2.75rem);line-height:1.1;letter-spacing:-.04em;margin:10px 0 30px}
+.rx-perks{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;gap:28px 36px}
+.rx-perks li{position:relative;padding-left:30px;color:#40584f;font-size:.98rem;line-height:1.55}
+.rx-perks li:before{content:'✓';position:absolute;left:0;top:2px;width:21px;line-height:21px;border-radius:50%;background:#106354;color:white;text-align:center;font-weight:800;font-size:.85rem}
+.rx-perks strong{display:block;font-size:1.13rem;font-weight:800;color:#073d34;line-height:1.28;margin-bottom:6px;letter-spacing:-.02em}
+.rx-more{color:#913e17;font-weight:800;display:inline-block}
+.demo-hero .try-demo{display:inline-flex;padding:12px 20px;align-items:center;background:#09574a;color:white;border-radius:10px;font-weight:750;margin-top:18px}
+.demo-hero .try-demo:hover{background:#04362e}
+@media(max-width:1250px){
+  .christmas-demo-hero .dinner-photo{width:78%;height:auto}
+  .holiday-demo-grid{width:40%;margin-left:4%}
+  .christmas-demo-hero:before{background:linear-gradient(90deg,#032720 25%,#032720ee 35%,transparent 49%)}
+}
+@media(max-width:980px){.rx-perks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){
+  .christmas-demo-hero .dinner-photo{display:block;position:relative;inset:auto;transform:none;width:100%;height:58vw;object-position:right center;mask-image:linear-gradient(#000 76%,transparent)}
+  .christmas-demo-hero:before{display:none}
+  .holiday-demo-grid{margin:-4vw auto 0;padding:0 22px 14px;width:100%;max-width:600px}
+  .christmas-demo-hero h1{font-size:clamp(1.8rem,7.6vw,2.75rem);margin-bottom:20px}
+  .rx-call{width:100%}.rx-paper>small{max-width:none}
+  .rx-plans{gap:1rem}.rx-plans div+div{padding-left:1rem}
+}
+@media(max-width:620px){.email-extra b{display:block;font-size:1.22rem}.rx-perks{grid-template-columns:1fr;gap:22px}.demo-highlights{padding:32px 0}.rx-plans span{font-size:.8rem}}
 .holiday-demo-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;container-type:size}
 .holiday-demo-flake{position:absolute;top:-15px;left:var(--left);width:var(--size);height:var(--size);background:#fff;border-radius:50%;opacity:.36;animation:holiday-demo-fall var(--duration) var(--delay) linear infinite}
 @keyframes holiday-demo-fall{to{transform:translate(35px,720px);transform:translate(35px,calc(100cqh + 30px))}}
@@ -44,9 +83,6 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .holiday-demo-toggle:checked~.holiday-demo-snow .holiday-demo-flake{animation-play-state:paused}
 .holiday-demo-toggle:checked~.holiday-demo-grid .holiday-demo-motion:before{background:var(--h-gold);box-shadow:inset 0 0 0 3px var(--h-night)}
 .holiday-demo-toggle:focus-visible~.holiday-demo-grid .holiday-demo-motion{outline:3px solid var(--h-gold);outline-offset:4px}
-.holiday-demo-snowbank{display:block;position:absolute;bottom:-1px;left:0;width:100%;height:36px;pointer-events:none}
-@media(max-width:800px){.christmas-demo-hero{padding:36px 0 60px}.holiday-demo-grid{grid-template-columns:1fr;gap:24px}.christmas-demo-hero h1{font-size:clamp(2.6rem,7vw,4.2rem)}.holiday-demo-callout{max-width:420px;width:100%}.holiday-demo-motion{grid-column:1}.holiday-demo-kicker{max-width:36ch}}
-@media(max-width:380px){.holiday-demo-callout{padding:27px 20px 18px}.holiday-demo-card-head h2{font-size:1.8rem}.holiday-demo-art{width:90px}}
 @media(prefers-reduced-motion:reduce){.holiday-demo-snow{display:none}.holiday-demo-flake{animation:none}.holiday-demo-toggle,.holiday-demo-motion{display:none}}
 .demo-hero{padding:42px 0 34px;position:relative;overflow:hidden}
 .demo-hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:55px solid rgba(14,124,111,.055);right:-70px;top:36px;pointer-events:none}
@@ -358,38 +394,56 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <!-- AIVIC-CHROME:END -->
 <main id="main">
 <section class="christmas-demo-hero" aria-labelledby="christmas-demo-title">
+<img class="dinner-photo" src="/ai-receptionist-demos/christmas-dinner.webp" alt="" width="1774" height="887" fetchpriority="high">
 <input class="holiday-demo-toggle" type="checkbox" id="pause-demo-hero-snow">
 <div class="holiday-demo-snow" aria-hidden="true"><i class="holiday-demo-flake" style="--left:0%;--size:3px;--duration:13s;--delay:-0.0s"></i><i class="holiday-demo-flake" style="--left:43%;--size:4px;--duration:14s;--delay:-1.7s"></i><i class="holiday-demo-flake" style="--left:86%;--size:5px;--duration:15s;--delay:-3.4s"></i><i class="holiday-demo-flake" style="--left:29%;--size:6px;--duration:16s;--delay:-5.1s"></i><i class="holiday-demo-flake" style="--left:72%;--size:3px;--duration:17s;--delay:-6.8s"></i><i class="holiday-demo-flake" style="--left:15%;--size:4px;--duration:18s;--delay:-8.5s"></i><i class="holiday-demo-flake" style="--left:58%;--size:5px;--duration:19s;--delay:-10.2s"></i><i class="holiday-demo-flake" style="--left:1%;--size:6px;--duration:20s;--delay:-11.9s"></i><i class="holiday-demo-flake" style="--left:44%;--size:3px;--duration:21s;--delay:-13.6s"></i><i class="holiday-demo-flake" style="--left:87%;--size:4px;--duration:13s;--delay:-15.3s"></i><i class="holiday-demo-flake" style="--left:30%;--size:5px;--duration:14s;--delay:-17.0s"></i><i class="holiday-demo-flake" style="--left:73%;--size:6px;--duration:15s;--delay:-18.7s"></i><i class="holiday-demo-flake" style="--left:16%;--size:3px;--duration:16s;--delay:-20.4s"></i><i class="holiday-demo-flake" style="--left:59%;--size:4px;--duration:17s;--delay:-22.1s"></i><i class="holiday-demo-flake" style="--left:2%;--size:5px;--duration:18s;--delay:-23.8s"></i><i class="holiday-demo-flake" style="--left:45%;--size:6px;--duration:19s;--delay:-25.5s"></i><i class="holiday-demo-flake" style="--left:88%;--size:3px;--duration:20s;--delay:-27.2s"></i><i class="holiday-demo-flake" style="--left:31%;--size:4px;--duration:21s;--delay:-28.9s"></i><i class="holiday-demo-flake" style="--left:74%;--size:5px;--duration:13s;--delay:-30.6s"></i><i class="holiday-demo-flake" style="--left:17%;--size:6px;--duration:14s;--delay:-32.3s"></i><i class="holiday-demo-flake" style="--left:60%;--size:3px;--duration:15s;--delay:-34.0s"></i><i class="holiday-demo-flake" style="--left:3%;--size:4px;--duration:16s;--delay:-35.7s"></i></div>
-<div class="wrap holiday-demo-grid">
-<div class="holiday-demo-story"><p class="holiday-demo-kicker">A little Christmas magic for your business</p><h1 id="christmas-demo-title">AiVic saves Christmas <em>and you don't miss a beat!</em></h1><p class="holiday-demo-pitch">Reach out to us now and we can have a professional AI receptionist in action <strong>within 24 hours.</strong></p><a class="holiday-demo-browse" href="#demo-selection">Explore the demos below <span aria-hidden="true">↓</span></a></div>
-<aside class="holiday-demo-callout" aria-labelledby="holiday-demo-contact"><div class="holiday-demo-card-head"><h2 id="holiday-demo-contact">Reach out now.</h2><svg class="holiday-demo-art" viewBox="0 0 260 180" aria-hidden="true" focusable="false">
-<ellipse cx="130" cy="159" rx="100" ry="10" fill="#f4f5ee" opacity=".15"/>
-<path d="M24 151 45 112H34l22-40 22 40H67l21 39Z" fill="#587861"/><path d="m35 114 10-2-11 0 22-40 7 13-7-3-18 31Z" fill="#f4f5ee"/><path d="M55 151v9" stroke="#d7c8a0" stroke-width="4"/>
-<path d="m191 152 16-31h-8l17-32 17 32h-8l16 31Z" fill="#587861"/><path d="m203 121 13-32 6 11-6-3-10 23Z" fill="#f4f5ee"/>
-<g class="holiday-demo-present">
-<rect x="85" y="94" width="90" height="61" rx="3" fill="#9d303b"/>
-<rect x="80" y="77" width="100" height="20" rx="3" fill="#c34a50"/>
-<path d="M82 78h96" stroke="#fff7e5" stroke-width="4" stroke-linecap="round"/>
-<path d="M122 77h16v78h-16Z" fill="#e2bd72"/>
-<path d="M130 77c-38-3-38-29-20-25 12 3 20 25 20 25Zm0 0c38-3 38-29 20-25-12 3-20 25-20 25Z" fill="none" stroke="#e2bd72" stroke-width="5" stroke-linejoin="round"/>
-<path d="m139 93 16 12" fill="none" stroke="#fff7e5" stroke-width="2"/>
-<path d="m150 100 28 7-5 21-28-7Z" fill="#fff7e5"/><circle cx="151" cy="107" r="2" fill="#9d303b"/>
-<path d="m163 109 2 4 5 1-4 3 1 5-4-3-4 2 1-5-3-3 5-1Z" fill="#294638"/>
-</g>
-<g class="holiday-demo-spark" fill="#e2bd72"><path d="m196 29 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/></g>
-<g class="holiday-demo-spark holiday-demo-spark-late" fill="#e2bd72"><path d="m78 35 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></g>
-<circle cx="225" cy="66" r="2" fill="#fff7e5"/><circle cx="38" cy="54" r="2" fill="#fff7e5"/>
-</svg></div><a class="holiday-demo-call" href="tel:+17784035597" aria-label="Call AiVic at 778-403-5597"><span>Call AiVic now</span><strong>778-403-5597</strong></a><a class="holiday-demo-message" href="/contact/">Prefer a message? Contact us <span aria-hidden="true">→</span></a></aside>
-<label class="holiday-demo-motion" for="pause-demo-hero-snow">Pause the snowfall</label>
+<div class="holiday-demo-grid">
+  <h1 id="christmas-demo-title"><span>Localized Ai Receptionist</span> fine-tuned for your small business.</h1>
+  <!-- receptionist:price -->
+<aside class="rx-price" aria-label="Christmas pricing for an AI phone receptionist">
+        <div class="rx-paper">
+          <div class="rx-offer-label">Christmas special</div>
+          <div class="rx-setup">Setup <s>$499</s> <strong>$199</strong></div>
+          <span class="rx-save">Save $300 on one-time setup</span>
+          <div class="rx-plans">
+            <div><span>Month to month</span><b>$399<small>/mo</small></b></div>
+            <div><span>Annual plan</span><b>$259<small>/mo</small></b></div>
+          </div>
+          <span class="rx-save">Save $140/month · $1,680 a year</span>
+          <a class="rx-call" href="tel:+17784035597">Call 778-403-5597 to get started</a>
+          <small>CAD + GST, plus one-time setup. Annual savings compared with 12 months at $399/month.</small>
+        </div>
+      </aside>
+<!-- /receptionist:price -->
+  <a class="email-extra" href="/contact/">Intuitive email management for just <b>$99/month</b>
+    <span>Ask about adding email to your plan →</span>
+  </a>
+  <label class="holiday-demo-motion" for="pause-demo-hero-snow">Pause the snowfall</label>
 </div>
-<svg class="holiday-demo-snowbank" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 53Q220-12 460 43T940 38T1440 28V90H0Z" fill="#f8f4ec"/></svg>
+</section>
+<section class="demo-highlights" aria-labelledby="features-title">
+  <div class="wrap">
+    <p class="kicker">Included with your receptionist</p>
+    <h2 id="features-title">Your calls, answered on your terms.</h2>
+    <!-- receptionist:features -->
+<ul class="rx-perks">
+      <li><strong>Turn missed calls into leads</strong>Capture requests for quotes and appointments before customers call a competitor.</li>
+      <li><strong>On when you’re off</strong>Choose 24/7 coverage or have AI step in only when you’re busy or closed.</li>
+      <li><strong>Let callers choose</strong>With hybrid answering, callers can speak to AI right away or hold for your team.</li>
+      <li><strong>Follow up while leads are warm</strong>Get call updates by text and email. Outbound follow-up calls are included.</li>
+      <li><strong>Up to 10 hours of calls a month</strong>Each plan includes up to 600 minutes. Need 15 hours? <span class="rx-more">Add 5 hours for $90.</span></li>
+      <li><strong>Ready in as little as 24 hours</strong>Choose from 5 voices and 10 personalities. Setup starts once we have your approved details and access.</li>
+    </ul>
+<!-- /receptionist:features -->
+  </div>
 </section>
 <section class="demo-hero">
 <div class="wrap">
-<p class="kicker">AI receptionist demos · Victoria, BC</p>
-<h2>Hear how your next call <span>could sound.</span></h2>
-<p class="intro">Try an interactive AI receptionist for local trades, property services, business enquiries or a trip to the mountain. Pick a demo, use the sample line, and play the caller. Donna, Becky, Sean and Santa’s North Pole Hotline are still here.</p>
-<div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span><span><b>4</b> <a href="tel:+17784035597">Call AiVic</a></span><span><b>5</b> Phone agent LIVE in 24hrs</span></div>
+<p class="kicker">Interactive voice demos · Victoria, BC</p>
+<h2>Try a call <span>in your industry.</span></h2>
+<p class="intro">Pick a receptionist and play the caller. Try asking for a quote, reporting a repair or requesting a table. Use the sample prompt or ask your own question.</p>
+<a class="try-demo" href="#demo-selection">Choose a demo ↓</a>
+<div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span><span><b>4</b> <a href="tel:+17784035597">Call AiVic</a></span><span><b>5</b> Go live in as little as 24 hours</span></div>
 </div>
 </section>
 <section class="demos-section" id="demo-selection" aria-label="Choose a receptionist demo">

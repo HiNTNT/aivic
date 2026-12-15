@@ -183,19 +183,31 @@ class ReceptionistDemos(unittest.TestCase):
             self.fail('Add the Santa-styled Christmas contact hero above the demos')
             return
         text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', hero.group(0))).split())
-        self.assertIn("AiVic saves Christmas and you don't miss a beat!", text)
-        self.assertIn('professional AI receptionist in action within 24 hours', text)
+        self.assertIn('Localized Ai Receptionist fine-tuned for your small business.', text)
+        self.assertIn('Intuitive email management', text)
+        self.assertIn('$99/month', text)
+        self.assertNotIn('#demo-selection', hero.group(0))
+        home = (ROOT / 'index.html').read_text()
+        for pattern in (r'<aside class="rx-price".*?</aside>', r'<ul class="rx-perks">.*?</ul>'):
+            blocks = re.findall(pattern, home, re.S)
+            self.assertEqual(len(blocks), 1)
+            self.assertTrue(blocks[0] in page)
+        self.assertLess(page.index('<ul class="rx-perks">'), page.index('href="#demo-selection"'))
+        self.assertTrue((ROOT / 'ai-receptionist-demos/christmas-dinner.webp').is_file())
         self.assertLess(hero.start(), page.index('class="demo-grid"'))
         self.assertEqual(len(re.findall(r'<h1\b', page)), 1)
         chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
         nodes = Elements(hero.group(0)).nodes
-        calls = [a for tag, a in nodes if tag == 'a' and 'holiday-demo-call' in a.get('class', '').split()]
+        calls = [a for tag, a in nodes if tag == 'a' and 'rx-call' in a.get('class', '').split()]
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0].get('href'), 'tel:' + chrome['PHONE_TEL'])
         self.assertIn(chrome['PHONE_DISPLAY'], text)
         self.assertTrue(any(tag == 'a' and a.get('href') == '/contact/' for tag, a in nodes))
         page_ids = {a['id'] for tag, a in Elements(page).nodes if 'id' in a}
         self.assertIn('demo-selection', page_ids, 'The explore link needs a real gallery target')
+        updated = home.replace('$199', '$TEST').replace('Let callers choose', 'TEST FEATURE')
+        regenerated = chrome['sync_receptionist_offer'](page, updated)
+        self.assertTrue('$TEST' in regenerated and 'TEST FEATURE' in regenerated)
         self.assertTrue(any(tag == 'label' and a.get('for') == 'pause-demo-hero-snow' for tag, a in nodes))
         self.assertIn('@keyframes holiday-demo-fall', page)
         self.assertIn('.holiday-demo-snow{display:none}', page)
@@ -214,7 +226,7 @@ class ReceptionistDemos(unittest.TestCase):
         steps = re.findall(r'<span>(.*?)</span>', guide.group(1), re.S)
         actual = [' '.join(unescape(re.sub(r'<[^>]+>', ' ', s)).split()) for s in steps]
         self.assertEqual(actual, ['1 Pick a receptionist', '2 Allow your microphone',
-                                  '3 Have a conversation', '4 Call AiVic', '5 Phone agent LIVE in 24hrs'])
+                                  '3 Have a conversation', '4 Call AiVic', '5 Go live in as little as 24 hours'])
         chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
         links = [a for tag, a in Elements(guide.group(0)).nodes if tag == 'a']
         self.assertEqual(len(links), 1)

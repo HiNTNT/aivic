@@ -466,9 +466,28 @@ FOOT_CONTACT_RE = re.compile(
 LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
 
+def sync_receptionist_offer(html, home):
+    """Homepage owns the complete offer. Copy at build time, not after page load."""
+    for name, pattern in (
+        ('price', r'<aside class="rx-price"[^>]*>.*?</aside>'),
+        ('features', r'<ul class="rx-perks">.*?</ul>'),
+    ):
+        blocks = re.findall(pattern, home, re.S)
+        if len(blocks) != 1:
+            raise RuntimeError(f'Expected one homepage receptionist {name} block')
+        start = f'<!-- receptionist:{name} -->'
+        end = f'<!-- /receptionist:{name} -->'
+        if html.count(start) != 1 or html.count(end) != 1 or html.index(start) >= html.index(end):
+            raise RuntimeError(f'Invalid receptionist {name} markers on demo page')
+        html = html[:html.index(start)+len(start)] + '\n' + blocks[0] + '\n' + html[html.index(end):]
+    return html
+
+
 def transform(rel, html):
     notes = []
     hub, sub, top = PAGES[rel]
+    if rel == 'ai-receptionist-demos/index.html':
+        html = sync_receptionist_offer(html, (ROOT / 'index.html').read_text(encoding='utf-8'))
 
     html = ICON_LINK_RE.sub('', html)
     html = html.replace('</head>', BRAND_LINKS + '\n</head>')
@@ -534,14 +553,21 @@ def main():
     missing = found - set(PAGES)
     if missing:
         raise SystemExit(f"Pages not in PAGES map (add them): {sorted(missing)}")
+    stale = []
     for rel in PAGES:
         path = ROOT / rel
         before = path.read_text(encoding="utf-8")
         after, notes = transform(rel, before)
         changed = after != before
+        if check and changed:
+            stale.append(rel)
         if changed and not check:
             path.write_text(after, encoding="utf-8")
         print(f"{'CHANGED ' if changed else 'same    '}{rel}  {' | '.join(notes)}")
+
+
+    if stale:
+        raise SystemExit(f'Run python3 tools/build_chrome.py to update {stale}')
 
 
 if __name__ == "__main__":
