@@ -518,6 +518,28 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 @media(prefers-reduced-motion:reduce){
   .site-header *,.hub *{transition:none!important}
 }
+
+/* Winter campaign: photos cropped from AiVic's own creative, never rasterized copy. */
+:is(section.hero,section.article-hero,section.contact-hero){
+  --photo:url('/ai-consultant-victoria-bc/break.webp');
+  background:#032620;position:relative;isolation:isolate;overflow:hidden;color:#fff8ec
+}
+section.hero:before{display:none}
+section.hero:has(.consult-title,.phone-title){min-height:clamp(460px,42vw,620px)}
+section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-title){--photo:url('/ai-consultant-victoria-bc/line.webp')}
+:is(section.hero,section.article-hero,section.contact-hero)::after{
+  content:"";position:absolute;inset:0 0 0 auto;width:min(57%,940px);z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#032620,transparent 36%),var(--photo) right bottom/100% auto no-repeat;
+}
+:is(section.hero,section.article-hero,section.contact-hero)>.wrap{width:100%;box-sizing:border-box;padding-right:min(45vw,510px)}
+.hero .hero-actions .btn-primary,.hero>.wrap>.btn-primary{background:#ffb54f;color:#082c24;box-shadow:none;border:none}
+.hero .hero-actions .btn-primary:hover,.hero>.wrap>.btn-primary:hover{background:#ffdb99;color:#032620}
+.hero .hero-badge,.hero .hero-kicker{color:#ffc26c;background:none;backdrop-filter:none;border:0;padding:0;letter-spacing:.08em;text-transform:uppercase;font:700 .74rem/1.5 var(--c-mono)}
+.hero .hero-trust{font-size:.83rem;gap:.4rem 1rem}
+@media(max-width:800px){
+  :is(section.hero,section.article-hero,section.contact-hero)>.wrap{padding:38px 22px 42vw}
+  :is(section.hero,section.article-hero,section.contact-hero)::after{width:100%;background-size:100% auto,87% auto;background-image:linear-gradient(90deg,#032620 13%,transparent 32%),var(--photo);background-position:right bottom}
+}
 </style>
 </head>
 <body>
@@ -610,53 +632,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero">
-  <div class="hero-bg">
-    <!-- Vancouver Island dusk: layered mountains, sunset, ocean -->
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vancouver Island coastline at dusk">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0b2f2c"/>
-          <stop offset="42%" stop-color="#1a5a6b"/>
-          <stop offset="70%" stop-color="#e08a5a"/>
-          <stop offset="100%" stop-color="#f2b070"/>
-        </linearGradient>
-        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f4c07e"/>
-          <stop offset="30%" stop-color="#4d7f89"/>
-          <stop offset="100%" stop-color="#123f42"/>
-        </linearGradient>
-        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff2d6" stop-opacity=".95"/>
-          <stop offset="45%" stop-color="#ffd39a" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#ffd39a" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
 
-      <rect width="1440" height="620" fill="url(#sky)"/>
-      <circle cx="1050" cy="470" r="230" fill="url(#sunGlow)"/>
-      <circle cx="1050" cy="470" r="74" fill="#ffe9c2"/>
-
-      <!-- far range -->
-      <path d="M0 470 L120 430 L260 468 L420 410 L560 460 L720 405 L900 455 L1080 400 L1260 452 L1440 415 L1440 620 L0 620 Z" fill="#2e5f68" opacity=".7"/>
-      <!-- mid range -->
-      <path d="M0 512 L160 470 L320 512 L470 452 L640 508 L820 448 L1000 505 L1180 452 L1360 505 L1440 470 L1440 620 L0 620 Z" fill="#22525a" opacity=".85"/>
-      <!-- near range -->
-      <path d="M0 560 L180 512 L360 560 L540 500 L740 558 L940 505 L1160 560 L1340 512 L1440 548 L1440 620 L0 620 Z" fill="#173f43"/>
-
-      <!-- water -->
-      <rect y="620" width="1440" height="280" fill="url(#water)"/>
-      <!-- sun reflection -->
-      <rect x="1010" y="620" width="80" height="280" fill="#ffe1ab" opacity=".22"/>
-      <path d="M980 640 h140 M995 668 h110 M1005 700 h90 M1015 740 h70 M1025 790 h50" stroke="#ffe9c2" stroke-width="4" opacity=".3" stroke-linecap="round"/>
-
-      <!-- foreground treeline silhouette -->
-      <g fill="#0c2b28">
-        <rect y="812" width="1440" height="90"/>
-        <path d="M60 812 l14-54 14 54 z M120 812 l16-64 16 64 z M210 812 l12-46 12 46 z M300 812 l18-70 18 70 z M400 812 l14-54 14 54 z M500 812 l16-60 16 60 z M600 812 l12-48 12 48 z M700 812 l18-72 18 72 z M820 812 l14-56 14 56 z M930 812 l16-62 16 62 z M1040 812 l12-46 12 46 z M1140 812 l18-70 18 70 z M1250 812 l14-54 14 54 z M1350 812 l16-64 16 64 z"/>
-      </g>
-    </svg>
-  </div>
-  <div class="hero-fade"></div>
 
   <div class="hero-content wrap">
     <div class="hero-badge">

@@ -338,6 +338,23 @@
   @media(max-width:480px){.rx-try{width:100%;padding:1rem 1.1rem;gap:.85rem}.rx-try>svg{margin-left:auto}}
   @media(prefers-reduced-motion:reduce){.rx-bars i{animation:none}.rx-try{transition:none}}
 
+
+  .hero h1.phone-title{font-size:clamp(2.5rem,6.25vw,5rem);text-transform:uppercase;line-height:1;font-weight:800;letter-spacing:-.055em}
+  .phone-title span{color:#ffb54f}
+  .mission summary{cursor:pointer;font-weight:650;margin-top:14px;padding-block:12px;width:fit-content}
+  @media(max-width:600px){.hero h1.phone-title{font-size:11vw}}
+  .platforms{background:#fffaf2;color:#13392f;border-bottom:1px solid #e4dace}
+  .platforms .wrap{display:flex;align-items:center;gap:26px;padding-block:32px}
+  .platforms h2{font:700 .75rem/1.48 var(--c-mono);letter-spacing:.09em;text-transform:uppercase;flex:0 0 16ch}
+  .platform-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent)}
+  .platform-track,.platform-track div{display:flex;align-items:center;width:max-content}
+  .platform-track{animation:platform-loop 32s linear infinite}
+  .platform-track span{padding-inline:24px;white-space:nowrap;font-size:1.3rem;letter-spacing:-.045em;color:#49645e;font-weight:800}
+  .platforms button{background:none;border:1px solid #adc1b8;border-radius:50%;color:inherit;flex:none;height:44px;width:44px;cursor:pointer}
+  .platform-window:hover .platform-track,.platforms[data-paused] .platform-track{animation-play-state:paused}
+  @keyframes platform-loop{to{transform:translateX(-50%)}}
+  @media(max-width:660px){.platforms .wrap{flex-wrap:wrap;gap:6px;padding-block:20px}.platforms h2{flex:1 0 100%}.platform-window{flex:1;min-width:0}}
+  @media(prefers-reduced-motion:reduce){.platform-track{animation:none}.platform-track div[aria-hidden],.platforms button{display:none}.platform-track,.platform-track div{width:100%;flex-wrap:wrap;gap:10px 18px}.platform-track span{padding:0;font-size:1rem}.platform-window{mask-image:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -599,6 +616,28 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 @media(prefers-reduced-motion:reduce){
   .site-header *,.hub *{transition:none!important}
 }
+
+/* Winter campaign: photos cropped from AiVic's own creative, never rasterized copy. */
+:is(section.hero,section.article-hero,section.contact-hero){
+  --photo:url('/ai-consultant-victoria-bc/break.webp');
+  background:#032620;position:relative;isolation:isolate;overflow:hidden;color:#fff8ec
+}
+section.hero:before{display:none}
+section.hero:has(.consult-title,.phone-title){min-height:clamp(460px,42vw,620px)}
+section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-title){--photo:url('/ai-consultant-victoria-bc/line.webp')}
+:is(section.hero,section.article-hero,section.contact-hero)::after{
+  content:"";position:absolute;inset:0 0 0 auto;width:min(57%,940px);z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#032620,transparent 36%),var(--photo) right bottom/100% auto no-repeat;
+}
+:is(section.hero,section.article-hero,section.contact-hero)>.wrap{width:100%;box-sizing:border-box;padding-right:min(45vw,510px)}
+.hero .hero-actions .btn-primary,.hero>.wrap>.btn-primary{background:#ffb54f;color:#082c24;box-shadow:none;border:none}
+.hero .hero-actions .btn-primary:hover,.hero>.wrap>.btn-primary:hover{background:#ffdb99;color:#032620}
+.hero .hero-badge,.hero .hero-kicker{color:#ffc26c;background:none;backdrop-filter:none;border:0;padding:0;letter-spacing:.08em;text-transform:uppercase;font:700 .74rem/1.5 var(--c-mono)}
+.hero .hero-trust{font-size:.83rem;gap:.4rem 1rem}
+@media(max-width:800px){
+  :is(section.hero,section.article-hero,section.contact-hero)>.wrap{padding:38px 22px 42vw}
+  :is(section.hero,section.article-hero,section.contact-hero)::after{width:100%;background-size:100% auto,87% auto;background-image:linear-gradient(90deg,#032620 13%,transparent 32%),var(--photo);background-position:right bottom}
+}
 </style>
 </head>
 <body>
@@ -691,73 +730,47 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero">
-  <div class="hero-bg">
-    <!-- Vancouver Island dusk: layered mountains, sunset, ocean -->
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vancouver Island coastline at dusk">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0b2f2c"/>
-          <stop offset="42%" stop-color="#1a5a6b"/>
-          <stop offset="70%" stop-color="#e08a5a"/>
-          <stop offset="100%" stop-color="#f2b070"/>
-        </linearGradient>
-        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f4c07e"/>
-          <stop offset="30%" stop-color="#4d7f89"/>
-          <stop offset="100%" stop-color="#123f42"/>
-        </linearGradient>
-        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff2d6" stop-opacity=".95"/>
-          <stop offset="45%" stop-color="#ffd39a" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#ffd39a" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
 
-      <rect width="1440" height="620" fill="url(#sky)"/>
-      <circle cx="1050" cy="470" r="230" fill="url(#sunGlow)"/>
-      <circle cx="1050" cy="470" r="74" fill="#ffe9c2"/>
-
-      <!-- far range -->
-      <path d="M0 470 L120 430 L260 468 L420 410 L560 460 L720 405 L900 455 L1080 400 L1260 452 L1440 415 L1440 620 L0 620 Z" fill="#2e5f68" opacity=".7"/>
-      <!-- mid range -->
-      <path d="M0 512 L160 470 L320 512 L470 452 L640 508 L820 448 L1000 505 L1180 452 L1360 505 L1440 470 L1440 620 L0 620 Z" fill="#22525a" opacity=".85"/>
-      <!-- near range -->
-      <path d="M0 560 L180 512 L360 560 L540 500 L740 558 L940 505 L1160 560 L1340 512 L1440 548 L1440 620 L0 620 Z" fill="#173f43"/>
-
-      <!-- water -->
-      <rect y="620" width="1440" height="280" fill="url(#water)"/>
-      <!-- sun reflection -->
-      <rect x="1010" y="620" width="80" height="280" fill="#ffe1ab" opacity=".22"/>
-      <path d="M980 640 h140 M995 668 h110 M1005 700 h90 M1015 740 h70 M1025 790 h50" stroke="#ffe9c2" stroke-width="4" opacity=".3" stroke-linecap="round"/>
-
-      <!-- foreground treeline silhouette -->
-      <g fill="#0c2b28">
-        <rect y="812" width="1440" height="90"/>
-        <path d="M60 812 l14-54 14 54 z M120 812 l16-64 16 64 z M210 812 l12-46 12 46 z M300 812 l18-70 18 70 z M400 812 l14-54 14 54 z M500 812 l16-60 16 60 z M600 812 l12-48 12 48 z M700 812 l18-72 18 72 z M820 812 l14-56 14 56 z M930 812 l16-62 16 62 z M1040 812 l12-46 12 46 z M1140 812 l18-70 18 70 z M1250 812 l14-54 14 54 z M1350 812 l16-64 16 64 z"/>
-      </g>
-    </svg>
-  </div>
-  <div class="hero-fade"></div>
 
   <div class="hero-content wrap">
     <div class="hero-badge">
       <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="#f2a65a" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4" fill="#f2a65a" stroke="none"/></svg>
       Island owned &amp; operated · Victoria, BC
     </div>
-    <h1>Smarter Ai designed to give local business super-human strength.</h1>
-    <p class="lead">The mission at Ai Vic is simple: Develop fast, easy and cost effective Ai solutions designed for the local small business owner that are worth 10x more than what they pay.</p>
-    <p class="lead hero-proof">...and make them generate proof in results tomorrow.</p>
+    <h1 class="phone-title">You’re busy.<br><span>AI picks up.</span></h1>
+    <p class="lead">AiVic sets up an AI receptionist to answer calls, take messages and handle appointment requests for your business.</p>
     <div class="hero-actions">
       <a href="tel:+17784035597" class="btn btn-primary call-link">Give us a call <span class="arrow">→</span></a>
-      <a href="/#how" class="btn btn-ghost">See how it works</a>
+      <a href="/ai-receptionist-demos/" class="btn btn-ghost">Try a receptionist demo</a>
     </div>
+    <details class="mission"><summary>Our mission</summary><p class="lead">The mission at Ai Vic is simple: Develop fast, easy and cost effective Ai solutions designed for the local small business owner that are worth 10x more than what they pay.</p>
+    <p class="lead hero-proof">...and make them generate proof in results tomorrow.</p>
     <div class="hero-trust">
       <span><span class="tick">✦</span> AI consulting for Victoria and Vancouver Island businesses</span>
       <span><span class="tick">✦</span> Discovery call + written assessment + follow-up review</span>
       <span><span class="tick">✦</span> Practical recommendation guarantee — see details below</span>
-    </div>
+    </div></details>
   </div>
 </section>
+
+<section class="platforms" aria-labelledby="platform-title">
+  <div class="wrap">
+    <h2 id="platform-title">Built on the platforms you already use</h2>
+    <div class="platform-window"><div class="platform-track">
+      <div><span>QuickBooks</span><span>Slack</span><span>Zapier</span><span>Google Workspace</span><span>Microsoft 365</span><span>ChatGPT</span><span>Canva</span><span>Claude</span><span>Gmail</span></div>
+      <div aria-hidden="true"><span>QuickBooks</span><span>Slack</span><span>Zapier</span><span>Google Workspace</span><span>Microsoft 365</span><span>ChatGPT</span><span>Canva</span><span>Claude</span><span>Gmail</span></div>
+    </div></div>
+    <button type="button" aria-label="Pause platform scrolling">Ⅱ</button>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector('.platforms');
+  rail.querySelector('button').addEventListener('click', function () {
+    const paused = rail.toggleAttribute('data-paused');
+    this.textContent = paused ? '▶' : 'Ⅱ';
+    this.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' platform scrolling');
+  });
+</script>
 
 <!-- ===================== NORTH POLE HOTLINE ===================== -->
 <section class="np-promo" id="north-pole-hotline" aria-labelledby="np-promo-title">

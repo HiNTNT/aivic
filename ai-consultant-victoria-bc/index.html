@@ -286,6 +286,31 @@
   .service-evidence h3{font-size:1.35rem;line-height:1.3;color:var(--deep);margin-bottom:14px}.service-evidence p+p{margin-top:14px}
   .service-evidence a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}.service-sources{padding-left:22px;margin-top:16px}.service-sources li{margin-top:8px}.service-sources li>span{display:block;font-size:.85rem;line-height:1.65}.service-sources a{font-size:.85rem;font-weight:500;overflow-wrap:anywhere}
   @media(max-width:760px){.services-table,.services-table tbody,.services-table tr,.services-table th,.services-table td{display:block;width:100%}.services-table caption{display:block;width:100%}.services-table colgroup{display:none}.services-table thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.services-table tr{padding:16px 18px;border-bottom:1px solid var(--line)}.services-table th,.services-table td{padding:8px 0;border:0}.services-table h3{font-size:1.2rem}.service-cell-label{position:static;display:block;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-family:'Space Mono',monospace;font-size:.65rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}.service-disclosure{padding:18px}.service-quicklinks{gap:0 18px}.service-menu{padding:64px 0}}
+
+  .hero h1.consult-title{font-size:clamp(2.5rem,6.3vw,5.05rem);line-height:.99;text-transform:uppercase;font-weight:800;letter-spacing:-.055em;color:#fff9ef;text-shadow:none}
+  .consult-title span{display:block;color:#ffb54f}
+  .hero .consult-title+.lead{max-width:42ch}
+  #services{padding-top:clamp(32px,4vw,62px)}
+  #services .section-head{margin-bottom:23px}
+  #services .service-quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+  #services .service-quicklinks a{justify-content:space-between;gap:12px;padding:14px 18px;min-height:66px;background:#083e34;color:#fff9ec;text-decoration:none;border-radius:10px;line-height:1.3;font-size:1rem;font-weight:750;box-shadow:0 3px 0 #021f19}
+  #services .service-quicklinks a:after{content:'↘';font-size:1.3rem;color:#ffbd5e}
+  #services .service-quicklinks a:is(:hover,:focus-visible){background:#ffbd5e;color:#082e26}
+  #services .service-quicklinks a:is(:hover,:focus-visible):after{color:inherit}
+  #services .service-quicklinks a:active{transform:translateY(2px);box-shadow:none}
+  #services tr:target{background:#ffebc8;outline:2px solid #bd541e;outline-offset:-2px}
+  #services .service-evidence{margin:48px 0 34px;border-block:4px double #163e33;padding:14px 0 18px;color:#15352e}
+  .pressline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 .76rem var(--c-mono);text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid;padding-bottom:12px}
+  .pressline b{color:#a33920}
+  #services-research-title{font:700 clamp(2rem,4vw,3.2rem)/1 Georgia,serif;letter-spacing:-.04em;margin:22px 0}
+  .dispatch{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:18px 0;font:1.1rem/1.48 Georgia,serif}
+  .dispatch article+article{border-left:1px solid #a6b2a8;padding-left:28px}
+  .dispatch h4{font:700 .76rem var(--c-mono);color:#9f371a;text-transform:uppercase;margin:0 0 10px}
+  .dispatch strong{font-size:1.25em}
+  .service-evidence summary{cursor:pointer;padding:13px 0;font-weight:750;text-decoration:underline}
+  .service-evidence .research-hero{max-width:540px}
+  @media(max-width:850px){#services .service-quicklinks{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){#services .service-quicklinks,.dispatch{grid-template-columns:1fr}.dispatch article+article{padding:0;border:none}#services .service-quicklinks a{min-height:54px}.hero h1.consult-title{font-size:11vw}}
 </style>
 <script type="application/ld+json">
 {
@@ -539,6 +564,28 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 @media(prefers-reduced-motion:reduce){
   .site-header *,.hub *{transition:none!important}
 }
+
+/* Winter campaign: photos cropped from AiVic's own creative, never rasterized copy. */
+:is(section.hero,section.article-hero,section.contact-hero){
+  --photo:url('/ai-consultant-victoria-bc/break.webp');
+  background:#032620;position:relative;isolation:isolate;overflow:hidden;color:#fff8ec
+}
+section.hero:before{display:none}
+section.hero:has(.consult-title,.phone-title){min-height:clamp(460px,42vw,620px)}
+section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-title){--photo:url('/ai-consultant-victoria-bc/line.webp')}
+:is(section.hero,section.article-hero,section.contact-hero)::after{
+  content:"";position:absolute;inset:0 0 0 auto;width:min(57%,940px);z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#032620,transparent 36%),var(--photo) right bottom/100% auto no-repeat;
+}
+:is(section.hero,section.article-hero,section.contact-hero)>.wrap{width:100%;box-sizing:border-box;padding-right:min(45vw,510px)}
+.hero .hero-actions .btn-primary,.hero>.wrap>.btn-primary{background:#ffb54f;color:#082c24;box-shadow:none;border:none}
+.hero .hero-actions .btn-primary:hover,.hero>.wrap>.btn-primary:hover{background:#ffdb99;color:#032620}
+.hero .hero-badge,.hero .hero-kicker{color:#ffc26c;background:none;backdrop-filter:none;border:0;padding:0;letter-spacing:.08em;text-transform:uppercase;font:700 .74rem/1.5 var(--c-mono)}
+.hero .hero-trust{font-size:.83rem;gap:.4rem 1rem}
+@media(max-width:800px){
+  :is(section.hero,section.article-hero,section.contact-hero)>.wrap{padding:38px 22px 42vw}
+  :is(section.hero,section.article-hero,section.contact-hero)::after{width:100%;background-size:100% auto,87% auto;background-image:linear-gradient(90deg,#032620 13%,transparent 32%),var(--photo);background-position:right bottom}
+}
 </style>
 </head>
 <body>
@@ -631,100 +678,13 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero">
-  <div class="hero-bg">
-    <!-- Vancouver Island dusk: layered mountains, sunset, ocean -->
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vancouver Island coastline at dusk">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0b2f2c"/>
-          <stop offset="42%" stop-color="#1a5a6b"/>
-          <stop offset="70%" stop-color="#e08a5a"/>
-          <stop offset="100%" stop-color="#f2b070"/>
-        </linearGradient>
-        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f4c07e"/>
-          <stop offset="30%" stop-color="#4d7f89"/>
-          <stop offset="100%" stop-color="#123f42"/>
-        </linearGradient>
-        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff2d6" stop-opacity=".95"/>
-          <stop offset="45%" stop-color="#ffd39a" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#ffd39a" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-
-      <rect width="1440" height="620" fill="url(#sky)"/>
-      <circle cx="1050" cy="470" r="230" fill="url(#sunGlow)"/>
-      <circle cx="1050" cy="470" r="74" fill="#ffe9c2"/>
-
-      <!-- far range -->
-      <path d="M0 470 L120 430 L260 468 L420 410 L560 460 L720 405 L900 455 L1080 400 L1260 452 L1440 415 L1440 620 L0 620 Z" fill="#2e5f68" opacity=".7"/>
-      <!-- mid range -->
-      <path d="M0 512 L160 470 L320 512 L470 452 L640 508 L820 448 L1000 505 L1180 452 L1360 505 L1440 470 L1440 620 L0 620 Z" fill="#22525a" opacity=".85"/>
-      <!-- near range -->
-      <path d="M0 560 L180 512 L360 560 L540 500 L740 558 L940 505 L1160 560 L1340 512 L1440 548 L1440 620 L0 620 Z" fill="#173f43"/>
-
-      <!-- water -->
-      <rect y="620" width="1440" height="280" fill="url(#water)"/>
-      <!-- sun reflection -->
-      <rect x="1010" y="620" width="80" height="280" fill="#ffe1ab" opacity=".22"/>
-      <path d="M980 640 h140 M995 668 h110 M1005 700 h90 M1015 740 h70 M1025 790 h50" stroke="#ffe9c2" stroke-width="4" opacity=".3" stroke-linecap="round"/>
-
-      <!-- foreground treeline silhouette -->
-      <g fill="#0c2b28">
-        <rect y="812" width="1440" height="90"/>
-        <path d="M60 812 l14-54 14 54 z M120 812 l16-64 16 64 z M210 812 l12-46 12 46 z M300 812 l18-70 18 70 z M400 812 l14-54 14 54 z M500 812 l16-60 16 60 z M600 812 l12-48 12 48 z M700 812 l18-72 18 72 z M820 812 l14-56 14 56 z M930 812 l16-62 16 62 z M1040 812 l12-46 12 46 z M1140 812 l18-70 18 70 z M1250 812 l14-54 14 54 z M1350 812 l16-64 16 64 z"/>
-      </g>
-    </svg>
-  </div>
-  <div class="hero-fade"></div>
-
   <div class="hero-content wrap">
-    <div class="hero-badge">
-      <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="#f2a65a" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4" fill="#f2a65a" stroke="none"/></svg>
-      Island owned &amp; operated · Victoria, BC
-    </div>
-    <h1>AI consultant in Victoria BC for practical business implementation.</h1>
-    <p class="lead"><strong>AiVic</strong> helps Victoria business owners decide where AI actually fits, which tools are worth using, and what to implement first without turning the business into an IT project.</p>
+    <div class="hero-badge">AI consulting &nbsp; / &nbsp; Victoria, BC</div>
+    <h1 class="consult-title">Less admin.<span>More time.</span></h1>
+    <p class="lead">Calls, email or follow-ups? AiVic helps you decide what to automate first, then sets it up for you.</p>
     <div class="hero-actions">
-      <a href="https://calendar.app.google/hTg8qPQyWzDt9QZH7" class="btn btn-primary book-link">Request a Founding Client Assessment <span class="arrow">→</span></a>
-      <a href="/#offer" class="btn btn-ghost">See the assessment</a>
-    </div>
-    <div class="hero-trust">
-      <span><span class="tick">✦</span> AI consulting for Victoria BC businesses</span>
-      <span><span class="tick">✦</span> Discovery call + written assessment + follow-up review</span>
-      <span><span class="tick">✦</span> Founding Client Program: first 3 at $499 CAD + GST</span>
-    </div>
-  </div>
-</section>
-
-<!-- wave -->
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 C240 8 480 8 720 34 C960 60 1200 60 1440 30 L1440 70 L0 70 Z" fill="#0b2f2c"/></svg>
-
-<!-- ===================== SERVICE DETAIL ===================== -->
-<section class="band problem">
-  <div class="wrap">
-    <div class="section-head left">
-      <span class="eyebrow">Local AI help</span>
-      <h2 class="title">Practical AI consulting before expensive AI projects.</h2>
-      <p class="sub">The point is not to buy more software. The point is to find the few workflows where AI can safely reduce admin, speed up follow-up, and give owners time back.</p>
-    </div>
-    <div class="prob-grid">
-      <div class="prob-card">
-        <div class="prob-ic amber"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h14c0 6-5 7-7 10 2 3 7 4 7 10H9c0-6 5-7 7-10-2-3-7-4-7-10Z"/><path d="M13 23.4c1-1 2-1 3 0s2 1 3 0"/></svg></div>
-        <h3>Workflow-first consulting</h3>
-        <p>We map the work before recommending tools, so AI is tied to real business bottlenecks instead of hype.</p>
-      </div>
-      <div class="prob-card">
-        <div class="prob-ic teal"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5 L21.5 14.5 H17.5 L23.5 23 H8.5 L14.5 14.5 H10.5 Z"/><line x1="16" y1="23" x2="16" y2="27.5"/></svg></div>
-        <h3>Plain-language recommendations</h3>
-        <p>You get a prioritized list of practical tools and workflow changes, written for owners and operators rather than engineers.</p>
-      </div>
-      <div class="prob-card">
-        <div class="prob-ic coral"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25 L23 20"/><path d="M7 25 L18 6"/><circle cx="18" cy="6" r="1.9" fill="currentColor" stroke="none"/><circle cx="23" cy="20" r="1.9" fill="none"/></svg></div>
-        <h3>Implementation path</h3>
-        <p>The assessment explains what to do first, what it may cost, and what should wait.</p>
-      </div>
+      <a href="#services" class="btn btn-primary">Explore services <span aria-hidden="true">↓</span></a>
+      <a href="https://calendar.app.google/hTg8qPQyWzDt9QZH7" class="btn btn-ghost book-link">Request an assessment</a>
     </div>
   </div>
 </section>
@@ -732,15 +692,32 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <!-- ===================== SERVICE MENU ===================== -->
 <section class="band service-menu" id="services" aria-labelledby="services-title">
 <div class="wrap">
-<div class="section-head left"><span class="eyebrow">Service menu</span><h2 class="title" id="services-title">Start with one job you want off your plate.</h2><p class="sub">A practical menu of workflows we can assess and scope for your business. Implementation is scoped separately from the AI Business Assessment, not included in its fee.</p></div>
-<aside class="service-evidence" aria-labelledby="services-research-title">
-<h3 id="services-research-title">What Canadian small businesses report</h3>
-<figure class="research-hero"><picture><source media="(max-width:620px)" srcset="/ai-consultant-victoria-bc/time-back-hero-mobile.jpg?v=b9ba041568ce" width="800" height="1200"><img src="/ai-consultant-victoria-bc/time-back-hero-desktop.jpg?v=da55e01c60c2" width="1600" height="900" loading="lazy" decoding="async" alt="AiVic: Canadian micro-firms reported average AI time savings of 5.7 hours per week. Fast setup; we do the work. Selected services ready next day."></picture><figcaption>Survey benchmark, not an AiVic result or guarantee. Next-day setup is available on selected services after approved content and access are ready; timing varies by service.</figcaption></figure>
-<p>In Intuit QuickBooks’ vendor-commissioned <cite>The Growth Gap</cite> report (November 2025), Canadian micro-firms reported average AI time savings of <strong>5.7 hours per week</strong>; the survey included 1,200 Canadian SMB leaders.<sup><a href="#service-source-1" aria-label="Source 1: Canadian Growth Gap report">[1]</a></sup> This is self-reported research, not an AiVic result or guarantee.</p>
-<p>In BDC’s September 2024 study, <strong>44%</strong> of AI-using SME respondents reported time savings, increased efficiency or faster completion of complex tasks.<sup><a href="#service-source-2" aria-label="Source 2: BDC AI study">[2]</a></sup> That is a share of respondents, not hours saved.</p>
-<ol class="service-sources" aria-label="Research sources"><li id="service-source-1"><a href="https://digitalasset.intuit.com/render/content/dam/intuit/sbseg/en_ca/blog/downloadable-assets/ebook/the-growth-gap-canada.pdf">Intuit QuickBooks: The Growth Gap — Canada, November 2025 (PDF; printed pp. 21, 26)</a></li><li id="service-source-2"><a href="https://www.bdc.ca/globalassets/digizuite/51604-artificial-intelligence-imperative-canada-entrepreneurs.pdf">BDC: The AI Imperative for Canada’s Entrepreneurs, September 2024 (PDF; pp. 27, 29, 39)</a><span>AI-tool-user question base: 813; “don’t know” excluded; multiple answers allowed.</span></li></ol>
-</aside>
+<div class="section-head left"><h2 class="title" id="services-title">What would you like to hand off?</h2></div>
 <nav class="service-quicklinks" aria-label="Service menu shortcuts"><a href="#service-phone">AI receptionist</a><a href="#service-email">Email &amp; admin assistant</a><a href="#service-followup">Follow-up &amp; appointment requests</a><a href="#service-chat">Website FAQ assistant</a><a href="#service-documents">Documents &amp; data entry</a><a href="#service-content">Marketing content drafts</a><a href="#service-hintnt">HiNTNT</a><a href="#service-content-posting">Automated Content Gen &amp; Posting</a><a href="#service-video">Automated Video Content Creation</a></nav>
+<p>Implementation is scoped separately from the AI Business Assessment and is not included in its fee.</p>
+<aside class="service-evidence" aria-labelledby="services-research-title">
+<div class="pressline"><b>AiVic Business Brief</b><span>Canada &nbsp; / &nbsp; Small business</span></div>
+<h3 id="services-research-title">Canadian micro-firms report saving 5.7 hours a week with AI</h3>
+<details><summary>View the survey graphic and setup conditions</summary><figure class="research-hero"><picture><source media="(max-width:620px)" srcset="/ai-consultant-victoria-bc/time-back-hero-mobile.jpg?v=b9ba041568ce" width="800" height="1200"><img src="/ai-consultant-victoria-bc/time-back-hero-desktop.jpg?v=da55e01c60c2" width="1600" height="900" loading="lazy" decoding="async" alt="AiVic: Canadian micro-firms reported average AI time savings of 5.7 hours per week. Fast setup; we do the work. Selected services ready next day."></picture><figcaption>Survey benchmark, not an AiVic result or guarantee. Next-day setup is available on selected services after approved content and access are ready; timing varies by service.</figcaption></figure></details>
+<div class="dispatch">
+<article><h4>Intuit QuickBooks · November 2025</h4><p>Canadian micro-firms reported saving an average of <strong>5.7 hours per week</strong> with AI. Intuit QuickBooks commissioned <cite>The Growth Gap</cite>, which surveyed 1,200 Canadian SMB leaders.<sup><a href="#service-source-1">[1]</a></sup></p></article>
+<article><h4>BDC · September 2024</h4><p>In a separate study, <strong>44%</strong> of AI-using SME respondents reported saving time, working more efficiently or completing complex tasks faster. That percentage measures respondents, not hours saved.<sup><a href="#service-source-2">[2]</a></sup></p></article>
+</div>
+<p><strong>Survey benchmarks:</strong> Self-reported findings, not an AiVic result or guarantee.</p>
+<p>Next-day setup is available for selected services once approved content and access are ready. Timing varies by service.</p>
+<details id="research-notes"><summary>Sources &amp; survey notes</summary><ol class="service-sources" aria-label="Research sources"><li id="service-source-1"><a href="https://digitalasset.intuit.com/render/content/dam/intuit/sbseg/en_ca/blog/downloadable-assets/ebook/the-growth-gap-canada.pdf">Intuit QuickBooks: The Growth Gap — Canada, November 2025 (PDF; printed pp. 21, 26)</a></li><li id="service-source-2"><a href="https://www.bdc.ca/globalassets/digizuite/51604-artificial-intelligence-imperative-canada-entrepreneurs.pdf">BDC: The AI Imperative for Canada’s Entrepreneurs, September 2024 (PDF; pp. 27, 29, 39)</a><span>AI-tool-user question base: 813; “don’t know” excluded; multiple answers allowed.</span></li></ol></details>
+</aside>
+<script>
+  function showResearchNotes() {
+    if (/^#service-source-[12]$/.test(location.hash)) document.getElementById('research-notes').open = true;
+  }
+  document.querySelectorAll('.dispatch a').forEach(link => link.addEventListener('click', () => {
+    document.getElementById('research-notes').open = true;
+  }));
+  showResearchNotes();
+  window.addEventListener('hashchange', showResearchNotes);
+</script>
+
 <div class="service-disclosure" id="services-estimates"><p><strong>Planning examples, not measured averages.</strong> These are transparent workload examples, not AiVic client results. The net minutes assume time left for routine human review; they are illustrative inputs, not measured task benchmarks. Actual savings may be lower or zero.</p><p><strong>Setup windows are provisional estimates</strong> for one straightforward workflow after scope, access, approved content and required integrations are ready. We confirm timing before work starts; complex or sensitive systems need separate scoping. Do not add these savings together: workflows can overlap.</p></div>
 <table class="services-table" role="table" aria-describedby="services-estimates"><caption>Compare services, illustrative time savings and provisional setup windows</caption><colgroup><col style="width:20%"><col style="width:35%"><col style="width:25%"><col style="width:20%"></colgroup><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Service</th><th scope="col" role="columnheader">Basic overview</th><th scope="col" role="columnheader">Illustrative saving / week</th><th scope="col" role="columnheader">Estimated setup</th></tr></thead><tbody role="rowgroup">
 <tr id="service-phone" role="row"><th scope="row" role="rowheader"><h3>AI receptionist</h3></th><td class="service-overview" role="cell"><span class="service-cell-label" aria-hidden="true">Overview</span><p>Answer routine calls from approved information, collect enquiry details and route requests to your team. Booking integrations are scoped separately.</p></td><td class="service-saving" role="cell"><span class="service-cell-label" aria-hidden="true">Illustrative weekly saving</span><strong>3 hours/week</strong><small>Example: 60 routine calls/week × 3 net minutes saved each.</small></td><td class="service-setup" role="cell"><span class="service-cell-label" aria-hidden="true">Estimated setup</span><strong>Within 24 hours for a basic configuration</strong></td></tr>

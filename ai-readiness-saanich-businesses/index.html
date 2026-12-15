@@ -186,6 +186,28 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 @media(prefers-reduced-motion:reduce){
   .site-header *,.hub *{transition:none!important}
 }
+
+/* Winter campaign: photos cropped from AiVic's own creative, never rasterized copy. */
+:is(section.hero,section.article-hero,section.contact-hero){
+  --photo:url('/ai-consultant-victoria-bc/break.webp');
+  background:#032620;position:relative;isolation:isolate;overflow:hidden;color:#fff8ec
+}
+section.hero:before{display:none}
+section.hero:has(.consult-title,.phone-title){min-height:clamp(460px,42vw,620px)}
+section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-title){--photo:url('/ai-consultant-victoria-bc/line.webp')}
+:is(section.hero,section.article-hero,section.contact-hero)::after{
+  content:"";position:absolute;inset:0 0 0 auto;width:min(57%,940px);z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#032620,transparent 36%),var(--photo) right bottom/100% auto no-repeat;
+}
+:is(section.hero,section.article-hero,section.contact-hero)>.wrap{width:100%;box-sizing:border-box;padding-right:min(45vw,510px)}
+.hero .hero-actions .btn-primary,.hero>.wrap>.btn-primary{background:#ffb54f;color:#082c24;box-shadow:none;border:none}
+.hero .hero-actions .btn-primary:hover,.hero>.wrap>.btn-primary:hover{background:#ffdb99;color:#032620}
+.hero .hero-badge,.hero .hero-kicker{color:#ffc26c;background:none;backdrop-filter:none;border:0;padding:0;letter-spacing:.08em;text-transform:uppercase;font:700 .74rem/1.5 var(--c-mono)}
+.hero .hero-trust{font-size:.83rem;gap:.4rem 1rem}
+@media(max-width:800px){
+  :is(section.hero,section.article-hero,section.contact-hero)>.wrap{padding:38px 22px 42vw}
+  :is(section.hero,section.article-hero,section.contact-hero)::after{width:100%;background-size:100% auto,87% auto;background-image:linear-gradient(90deg,#032620 13%,transparent 32%),var(--photo);background-position:right bottom}
+}
 </style>
 </head>
 <body>
