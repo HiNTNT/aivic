@@ -197,7 +197,9 @@ class ReceptionistDemos(unittest.TestCase):
             self.fail('Add the Santa-styled Christmas contact hero above the demos')
             return
         text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', hero.group(0))).split())
-        self.assertIn('Localized Ai Receptionist fine-tuned for your small business.', text)
+        self.assertIn('You handle the Turkey, let AiVic handle the calls.', text)
+        self.assertIn('data-default-title="Localized Ai Receptionist fine-tuned for your small business."', hero.group(0))
+        self.assertTrue('receptionist-season.js' in page)
         self.assertIn('Intuitive email management', text)
         self.assertIn('$99/month', text)
         self.assertNotIn('#demo-selection', hero.group(0))

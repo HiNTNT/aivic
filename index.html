@@ -376,6 +376,14 @@
 
   .hero h1.phone-title{font-size:clamp(2.5rem,6.25vw,5rem);text-transform:uppercase;line-height:1;font-weight:800;letter-spacing:-.055em}
   .phone-title span{color:#ffb54f}
+  html[data-receptionist="boxing"] section.hero:has(.phone-title)::after{background:url('/ai-receptionist-demos/boxing-phone.webp') center/contain no-repeat;width:50%;right:2%;mask-image:linear-gradient(90deg,transparent,#000 12%)}
+  html[data-receptionist] .rx-desk{border-radius:14px;mask-image:none}
+  html[data-receptionist] .rx-price:before{display:none}
+  html[data-receptionist] .rx-copy h2{font-size:clamp(2.15rem,4.5vw,4.1rem)}
+  @media(max-width:800px){
+    html[data-receptionist="boxing"] section.hero:has(.phone-title)::after{right:0;width:100%;background-position:bottom;mask-image:linear-gradient(transparent calc(100% - 42vw),black calc(100% - 35vw))}
+    html[data-receptionist="boxing"] section.hero>.wrap{padding-bottom:48vw}
+  }
   .mission summary{cursor:pointer;font-weight:650;margin-top:14px;padding-block:12px;width:fit-content}
   @media(max-width:600px){.hero h1.phone-title{font-size:11vw}}
   .platforms{background:#fffaf2;color:#13392f;border-bottom:1px solid #e4dace}
@@ -490,6 +498,7 @@
 }
 </script>
 <meta name="theme-color" content="#0b2f2c">
+<script src="/ai-receptionist-demos/receptionist-season.js?v=1" defer></script>
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">

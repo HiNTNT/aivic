@@ -84,6 +84,17 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .holiday-demo-toggle:checked~.holiday-demo-grid .holiday-demo-motion:before{background:var(--h-gold);box-shadow:inset 0 0 0 3px var(--h-night)}
 .holiday-demo-toggle:focus-visible~.holiday-demo-grid .holiday-demo-motion{outline:3px solid var(--h-gold);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.holiday-demo-snow{display:none}.holiday-demo-flake{animation:none}.holiday-demo-toggle,.holiday-demo-motion{display:none}}
+html[data-receptionist] .christmas-demo-hero:after{content:"";position:absolute;z-index:-3;inset:0;background:linear-gradient(#f6e9da 0% 70%,#d6b696 84%);filter:none}
+html[data-receptionist] .christmas-demo-hero:before{background:linear-gradient(90deg,#042923 29%,#042923f5 38%,transparent 57%)}
+html[data-receptionist] .christmas-demo-hero .dinner-photo{width:59%;height:auto;top:auto;bottom:0;right:0;transform:none;border-radius:0;mask-image:linear-gradient(transparent,#000 15%)}
+html[data-receptionist="boxing"] .holiday-demo-grid{display:flex;flex-direction:column;align-items:flex-start}
+html[data-receptionist="boxing"] .email-extra{order:-1;border:0;padding:0 0 16px;margin:0;max-width:32ch}
+html[data-receptionist="boxing"] .holiday-demo-grid h1{order:-2}
+html[data-receptionist] .christmas-demo-hero{background:radial-gradient(ellipse at 78% 42%,#216353,#042923 65%)}
+@media(max-width:800px){
+  html[data-receptionist] .christmas-demo-hero:after{display:none}
+  html[data-receptionist] .christmas-demo-hero .dinner-photo{width:100%;transform:none;inset:auto;border-radius:0;mask-image:linear-gradient(#000 86%,transparent);margin-bottom:26px}
+}
 .demo-hero{padding:42px 0 34px;position:relative;overflow:hidden}
 .demo-hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:55px solid rgba(14,124,111,.055);right:-70px;top:36px;pointer-events:none}
 .kicker{font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
@@ -127,6 +138,7 @@ footer{padding:32px 0 40px;border-top:1px solid var(--line)}.foot-inner{display:
 @media(max-width:480px){.wrap{padding:0 18px}.card-top{padding:22px}.card-body{padding:22px 18px}.demo-note{padding:18px;gap:10px}.demo-hero h2{font-size:2.35rem}.how-to{gap:.8rem}.next-step{padding:42px 0}.contact-cta{white-space:normal;width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<script src="/ai-receptionist-demos/receptionist-season.js?v=1" defer></script>
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
@@ -409,7 +421,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <input class="holiday-demo-toggle" type="checkbox" id="pause-demo-hero-snow">
 <div class="holiday-demo-snow" aria-hidden="true"><i class="holiday-demo-flake" style="--left:0%;--size:3px;--duration:13s;--delay:-0.0s"></i><i class="holiday-demo-flake" style="--left:43%;--size:4px;--duration:14s;--delay:-1.7s"></i><i class="holiday-demo-flake" style="--left:86%;--size:5px;--duration:15s;--delay:-3.4s"></i><i class="holiday-demo-flake" style="--left:29%;--size:6px;--duration:16s;--delay:-5.1s"></i><i class="holiday-demo-flake" style="--left:72%;--size:3px;--duration:17s;--delay:-6.8s"></i><i class="holiday-demo-flake" style="--left:15%;--size:4px;--duration:18s;--delay:-8.5s"></i><i class="holiday-demo-flake" style="--left:58%;--size:5px;--duration:19s;--delay:-10.2s"></i><i class="holiday-demo-flake" style="--left:1%;--size:6px;--duration:20s;--delay:-11.9s"></i><i class="holiday-demo-flake" style="--left:44%;--size:3px;--duration:21s;--delay:-13.6s"></i><i class="holiday-demo-flake" style="--left:87%;--size:4px;--duration:13s;--delay:-15.3s"></i><i class="holiday-demo-flake" style="--left:30%;--size:5px;--duration:14s;--delay:-17.0s"></i><i class="holiday-demo-flake" style="--left:73%;--size:6px;--duration:15s;--delay:-18.7s"></i><i class="holiday-demo-flake" style="--left:16%;--size:3px;--duration:16s;--delay:-20.4s"></i><i class="holiday-demo-flake" style="--left:59%;--size:4px;--duration:17s;--delay:-22.1s"></i><i class="holiday-demo-flake" style="--left:2%;--size:5px;--duration:18s;--delay:-23.8s"></i><i class="holiday-demo-flake" style="--left:45%;--size:6px;--duration:19s;--delay:-25.5s"></i><i class="holiday-demo-flake" style="--left:88%;--size:3px;--duration:20s;--delay:-27.2s"></i><i class="holiday-demo-flake" style="--left:31%;--size:4px;--duration:21s;--delay:-28.9s"></i><i class="holiday-demo-flake" style="--left:74%;--size:5px;--duration:13s;--delay:-30.6s"></i><i class="holiday-demo-flake" style="--left:17%;--size:6px;--duration:14s;--delay:-32.3s"></i><i class="holiday-demo-flake" style="--left:60%;--size:3px;--duration:15s;--delay:-34.0s"></i><i class="holiday-demo-flake" style="--left:3%;--size:4px;--duration:16s;--delay:-35.7s"></i></div>
 <div class="holiday-demo-grid">
-  <h1 id="christmas-demo-title"><span>Localized Ai Receptionist</span> fine-tuned for your small business.</h1>
+  <h1 id="christmas-demo-title" data-default-title="Localized Ai Receptionist fine-tuned for your small business."><span>You handle the Turkey,</span> let AiVic handle the calls.</h1>
   <!-- receptionist:price -->
 <aside class="rx-price" aria-label="Christmas pricing for an AI phone receptionist">
         <div class="rx-paper">
