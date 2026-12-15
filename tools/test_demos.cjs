@@ -139,7 +139,7 @@ for (const [index, agent] of agents.entries()) test(agent.key + ' mounts lazily 
   assert.equal(widget.getAttribute('agent-id'), agent.agent_id);
   assert.deepEqual(JSON.parse(widget.getAttribute('override-config')), {...f.config, disable_banner: true});
   assert.equal(f.config.disable_banner, false, 'Original public config is not mutated');
-  assert.ok(JSON.parse(widget.getAttribute('text-contents')).main_label.startsWith(agent.name));
+  assert.ok(JSON.parse(widget.getAttribute('text-contents')).main_label.startsWith(agent.player_name || agent.name));
   assert.deepEqual(JSON.parse(widget.getAttribute('text-contents')), {
     main_label: frame.payload.demo.name + ' · ' + frame.payload.demo.label,
     start_call: 'Start voice demo', end_call: 'End voice demo', start_chat: 'Type instead'

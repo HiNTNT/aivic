@@ -113,7 +113,7 @@ class ReceptionistDemos(unittest.TestCase):
         self.assertIn('parent or guardian', page)
         self.assertIn('agent_5601m9mbwx92fb4v4f8c3z8p8wv0', (ROOT / 'ai-receptionist-demos/demos.js').read_text())
 
-    def test_seven_industry_demos_are_ordered_unique_and_have_visible_samples(self):
+    def test_industry_demos_are_ordered_unique_and_have_visible_samples(self):
         import json
         import re
         from html import unescape
@@ -139,6 +139,11 @@ class ReceptionistDemos(unittest.TestCase):
                 self.assertIn('Interactive demo', text)
                 if case['key'] == 'riley':
                     self.assertIn('not affiliated with Mount Washington Alpine Resort', text)
+                elif case['key'] == 'alex':
+                    self.assertIn('Independent aivic.ca demo', text)
+                    self.assertIn('Reservation requests are unconfirmed until the restaurant or its official booking system confirms them.', text)
+                    for sample in case['scenarios']:
+                        self.assertIn(sample, text)
                 else:
                     self.assertIn('cannot book or dispatch a real crew', text)
         self.assertNotIn('elevenlabs.io/app/', page)
@@ -171,6 +176,47 @@ class ReceptionistDemos(unittest.TestCase):
         self.assertIn('.holiday-demo-snow{display:none}', page)
         self.assertNotIn('data-demo-open', hero.group(0))
         self.assertNotIn('<script', hero.group(0))
+
+    def test_demo_guide_has_five_requested_steps_and_business_call_link(self):
+        import re
+        import runpy
+        from html import unescape
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        guide = re.search(r'<div class="how-to"[^>]*>(.*?)</div>', page, re.S)
+        self.assertIsNotNone(guide)
+        if guide is None:
+            return
+        steps = re.findall(r'<span>(.*?)</span>', guide.group(1), re.S)
+        actual = [' '.join(unescape(re.sub(r'<[^>]+>', ' ', s)).split()) for s in steps]
+        self.assertEqual(actual, ['1 Pick a receptionist', '2 Allow your microphone',
+                                  '3 Have a conversation', '4 Call AiVic', '5 Phone agent LIVE in 24hrs'])
+        chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
+        links = [a for tag, a in Elements(guide.group(0)).nodes if tag == 'a']
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0].get('href'), 'tel:' + chrome['PHONE_TEL'])
+
+    def test_cactus_club_card_has_alex_agent_and_demo_phone(self):
+        import json
+        import re
+        from html import unescape
+        page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        card = re.search(r'<article class="demo-card industry alex".*?</article>', page, re.S)
+        if card is None:
+            self.fail('Add the independent Cactus Club Cafe card')
+            return
+        nodes = Elements(card.group(0)).nodes
+        buttons = [a for tag, a in nodes if tag == 'button' and a.get('data-demo-open') == 'alex']
+        self.assertEqual(len(buttons), 1)
+        self.assertIn('Talk to Alex', card.group(0))
+        links = [a for tag, a in nodes if tag == 'a']
+        self.assertEqual([a.get('href') for a in links], ['tel:+17785611181'])
+        text = ' '.join(unescape(re.sub(r'<[^>]+>', ' ', card.group(0))).split())
+        self.assertIn('Restaurants & Hospitality', text)
+        self.assertIn('Independent aivic.ca demo', text)
+        script = (ROOT / 'ai-receptionist-demos/demos.js').read_text()
+        self.assertEqual(script.count("'agent_4801m9w0wdr2enwaaq7bhak5qr6c'"), 1)
+        fixtures = json.loads((ROOT / 'tools/industry_demo_fixtures.json').read_text())
+        self.assertEqual([x['key'] for x in fixtures][:7], ['harbour', 'canopy', 'bedrock', 'beaconline', 'tidelane', 'southinlet', 'riley'])
 
     def test_demo_script_url_tracks_its_content_hash(self):
         import hashlib

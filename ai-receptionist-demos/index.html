@@ -56,12 +56,13 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .demo-hero h2 span{color:var(--teal)}
 .intro{max-width:62ch;color:var(--ink-soft);font-size:1.08rem}
 .how-to{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.6rem;font-size:.88rem;font-weight:650}
-.how-to span{display:flex;gap:.55rem;align-items:center}.how-to b{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #c8d7cc;border-radius:50%;font-family:'Space Mono',monospace;font-size:.7rem;color:var(--teal)}
+.how-to span{display:flex;gap:.55rem;align-items:center;min-height:44px;max-width:100%}.how-to a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}.how-to b{flex:none}.how-to b{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #c8d7cc;border-radius:50%;font-family:'Space Mono',monospace;font-size:.7rem;color:var(--teal)}
 .demos-section{padding:0 0 64px}.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .demo-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
 .card-top{padding:26px 28px 22px;background:#f8eee4;border-bottom:1px solid var(--line)}.demo-card.becky .card-top{background:#e8f2ec}
 .demo-card.sean .card-top{background:#e8f0f7}.sean .card-eyebrow .kicker,.sean .sound-mark{color:#1d6a94}
 .demo-card.santa .card-top{background:#f8e9e6}.santa .card-eyebrow .kicker,.santa .sound-mark{color:#a13232}
+.demo-phone-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--teal);font-size:.85rem;font-weight:750;text-decoration:underline;text-underline-offset:4px}
 .santa-page-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:#a13232;font-size:.85rem;font-weight:750;text-decoration:underline;text-underline-offset:4px}
 .card-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.card-eyebrow .kicker{color:#8b401f}.becky .card-eyebrow .kicker{color:#125c47}
 .sound-mark{display:flex;gap:4px;align-items:center;height:30px;color:#a34e29}.becky .sound-mark{color:var(--teal)}.sound-mark i{display:block;width:4px;background:currentColor;border-radius:4px;height:13px}.sound-mark i:nth-child(2),.sound-mark i:nth-child(4){height:22px}.sound-mark i:nth-child(3){height:30px}
@@ -360,7 +361,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <p class="kicker">AI receptionist demos · Victoria, BC</p>
 <h2>Hear how your next call <span>could sound.</span></h2>
 <p class="intro">Try an interactive AI receptionist for local trades, property services, business enquiries or a trip to the mountain. Pick a demo, use the sample line, and play the caller. Donna, Becky, Sean and Santa’s North Pole Hotline are still here.</p>
-<div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span></div>
+<div class="how-to" aria-label="How to try a demo"><span><b>1</b> Pick a receptionist</span><span><b>2</b> Allow your microphone</span><span><b>3</b> Have a conversation</span><span><b>4</b> <a href="tel:+17784035597">Call AiVic</a></span><span><b>5</b> Phone agent LIVE in 24hrs</span></div>
 </div>
 </section>
 <section class="demos-section" id="demo-selection" aria-label="Choose a receptionist demo">
@@ -455,6 +456,15 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 <button class="demo-open" type="button" data-demo-open="riley" aria-expanded="false" aria-controls="riley-panel"><span>Try Mount Washington Alpine Resort — Riley</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
 <div class="widget-panel" id="riley-panel" role="region" aria-labelledby="riley-panel-title" hidden><h3 id="riley-panel-title">Talk to Mount Washington Alpine Resort — Riley</h3><p class="demo-status" id="riley-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="riley-mount"></div><button class="retry" type="button" data-demo-retry="riley" hidden>Retry this demo</button></div>
 </div></article>
+<article class="demo-card industry alex" id="alex">
+<div class="card-top"><div class="card-eyebrow"><p class="kicker">Restaurants &amp; Hospitality</p><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div><h2>Cactus Club Cafe — Victoria Receptionist</h2><p class="role">Independent aivic.ca demo · Interactive demo</p></div>
+<div class="card-body">
+<p class="description">Meet Alex, a virtual host for the Douglas Street location in Victoria. Ask about signature dishes and happy hour, make a reservation request, share feedback, or get ideas for what to do downtown before and after dinner.</p>
+<div class="scenario"><span class="kicker">Try saying</span><p>“Can I get a table for four this Friday at seven?”</p><p>“What’s in the butternut squash ravioli?”</p><p>“What should we do downtown after dinner if it’s raining?”</p><small>Independent aivic.ca demo. Reservation requests are unconfirmed until the restaurant or its official booking system confirms them.</small></div>
+<button class="demo-open" type="button" data-demo-open="alex" aria-expanded="false" aria-controls="alex-panel"><span>Talk to Alex</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<a class="demo-phone-link" href="tel:+17785611181" aria-label="Call the Cactus Club Cafe demo at 778-561-1181">Call the demo</a>
+<div class="widget-panel" id="alex-panel" role="region" aria-labelledby="alex-panel-title" hidden><h3 id="alex-panel-title">Talk to Alex</h3><p class="demo-status" id="alex-status" role="status" aria-live="polite">Loading the voice demo…</p><div id="alex-mount"></div><button class="retry" type="button" data-demo-retry="alex" hidden>Retry Alex's demo</button></div>
+</div></article>
 </div>
 <aside class="demo-note" aria-label="Before you try a demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v2"/></svg><div><p><strong>These are demos, not a real service desk.</strong> They do not book real appointments or dispatch technicians. For an actual emergency, contact the appropriate emergency service.</p><p>Use fictional details, not personal or customer information. Your audio and messages are processed by a third-party voice AI service. Your browser will ask for microphone access when you start a call. Only one demo player can be open at a time. Opening another closes the previous player.</p></div></aside>
 <noscript><p style="margin-top:20px">Voice demos need JavaScript. Please <a href="/contact/" style="text-decoration:underline">contact AiVic</a> if you need help trying one.</p></noscript>
@@ -472,7 +482,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
     </div>
   </div>
 </footer>
-<script src="./demos.js?v=9ffa58423d2d" defer></script>
+<script src="./demos.js?v=7c886f96e57f" defer></script>
 <script id="aivic-chrome-js">
 (function(){
   var d=document,hdr=d.querySelector('[data-site-header]');if(!hdr)return;

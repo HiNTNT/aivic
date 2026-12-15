@@ -13,7 +13,8 @@
     beaconline: {name: 'Beaconline Property Management', label: 'Property management demo', agentId: 'agent_0301m9vzc5dqekbs8s24fpgb905f'},
     tidelane: {name: 'Tidelane Water Restoration', label: 'Water restoration demo', agentId: 'agent_2401m9vzcxdxfqwa8hadcrd5r1hj'},
     southinlet: {name: 'South Inlet Commercial Refrigeration', label: 'Commercial refrigeration demo', agentId: 'agent_9301m9vzdm24f29tbkatz9s7x0g8'},
-    riley: {name: 'Mount Washington Alpine Resort — Riley', label: 'Independent resort receptionist demo', agentId: 'agent_2501m9vznhrzeedvm64v55z9e760'}
+    riley: {name: 'Mount Washington Alpine Resort — Riley', label: 'Independent resort receptionist demo', agentId: 'agent_2501m9vznhrzeedvm64v55z9e760'},
+    alex: {name: 'Alex', label: 'Victoria restaurant receptionist demo', agentId: 'agent_4801m9w0wdr2enwaaq7bhak5qr6c'}
   };
   const WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.32.0/dist/index.js';
   const TIMEOUT_MS = 15000;

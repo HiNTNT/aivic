@@ -47,5 +47,20 @@
     "agent_id": "agent_2501m9vznhrzeedvm64v55z9e760",
     "description": "An independent resort receptionist demo with a friendly Canadian ski-bum voice. Riley checks posted snow and lift reports, DriveBC road updates, and listed après events.",
     "scenario": "“Is Eagle Chair running, what’s the road like, and where’s the après tonight?”"
+  },
+  {
+    "key": "alex",
+    "name": "Cactus Club Cafe — Victoria Receptionist",
+    "player_name": "Alex",
+    "agent_id": "agent_4801m9w0wdr2enwaaq7bhak5qr6c",
+    "category": "Restaurants & Hospitality",
+    "description": "Meet Alex, a virtual host for the Douglas Street location in Victoria. Ask about signature dishes and happy hour, make a reservation request, share feedback, or get ideas for what to do downtown before and after dinner.",
+    "scenario": "“Can I get a table for four this Friday at seven?”",
+    "scenarios": [
+      "“Can I get a table for four this Friday at seven?”",
+      "“What’s in the butternut squash ravioli?”",
+      "“What should we do downtown after dinner if it’s raining?”"
+    ],
+    "phone": "tel:+17785611181"
   }
 ]

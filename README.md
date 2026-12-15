@@ -32,6 +32,8 @@ This repo contains only deployable static files, not the full SeanOS folder.
   5. Tidelane Water Restoration — `agent_2401m9vzcxdxfqwa8hadcrd5r1hj`.
   6. South Inlet Commercial Refrigeration — `agent_9301m9vzdm24f29tbkatz9s7x0g8`.
   7. Mount Washington Alpine Resort — Riley — `agent_2501m9vznhrzeedvm64v55z9e760`.
+  8. Cactus Club Cafe — Victoria Receptionist (Alex) — `agent_4801m9w0wdr2enwaaq7bhak5qr6c`. Independent aivic.ca demo; reservation requests remain unconfirmed until the restaurant or its official booking system confirms them. Secondary phone link: `tel:+17785611181`.
+- The guide now includes five steps: Pick a receptionist → Allow your microphone → Have a conversation → Call AiVic → Phone agent LIVE in 24hrs. Call AiVic links to the authoritative AiVic business number, not the Cactus demo number.
 - Trade cards explicitly state that they cannot book or dispatch a real crew. Riley is an independent demo, not affiliated with Mount Washington Alpine Resort; the sample line is visible before opening each player.
 - Santa's current public greeting is Buddy the elf asking for a parent or guardian. The card states that accurately, asks for adult supervision and fictional details, and preserves the agent's recording/third-party processing consent. Do not remove consent terms while disabling promotional attribution.
 - `ai-receptionist-demos/demos.js` maps the agents. Add a matching accessible card in the page when adding a genuinely provisioned agent; do not advertise nonexistent demos.
