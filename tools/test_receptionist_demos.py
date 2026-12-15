@@ -59,6 +59,17 @@ class ReceptionistDemos(unittest.TestCase):
         for href, _ in actual:
             self.assertIn(href.split('#')[1], ids)
 
+    def test_shared_brand_assets(self):
+        import runpy
+        chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))
+        for rel in chrome['PAGES']:
+            page = (ROOT / rel).read_text()
+            self.assertFalse('data:image/png;base64,' in page, rel)
+            self.assertEqual(page.count('src="/aivic-icon.png?v='), 1 if rel.startswith('santa-hotline/') else 2, rel)
+            for name in ('favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'site.webmanifest'):
+                self.assertTrue(f'href="/{name}?v=' in page, rel)
+        self.assertTrue('aivic-icon.png' in (ROOT / '.cpanel.yml').read_text())
+
     def test_generated_chrome_is_current_and_idempotent(self):
         import runpy
         chrome = runpy.run_path(str(ROOT / 'tools/build_chrome.py'))

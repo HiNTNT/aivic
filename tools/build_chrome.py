@@ -11,6 +11,7 @@ re-run; do not hand-edit anything between AIVIC-CHROME markers in the pages.
 
 Not deployed: .cpanel.yml copies an explicit file list and tools/ is not in it.
 """
+import hashlib
 import json
 import re
 import sys
@@ -182,8 +183,9 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 .site-header{position:sticky;top:0;z-index:60;background:rgba(248,244,236,.95);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(18,33,29,.14);color:var(--ink,#12211d);font-family:var(--c-sans)}
 .sh-inner{position:relative;max-width:1120px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;gap:1.1rem}
 .sh-brand{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.22rem;letter-spacing:-.03em;color:var(--ink,#12211d)}
-.sh-tile{display:flex;align-items:center;justify-content:center;height:46px;padding:0 10px;border-radius:8px;background:var(--deep,#0b2f2c)}
-.sh-tile img{height:25px;width:auto;display:block}
+.sh-tile{display:flex;align-items:center;height:46px}
+.sh-tile img{display:block;width:58px;height:auto}
+footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-box;padding:5px;background:#fff;border-radius:8px}
 .sh-nav{display:flex;align-items:stretch;gap:1.1rem;margin-left:auto;height:100%}
 .sh-nav>a,.sh-explore>button{position:relative;display:flex;align-items:center;gap:.35rem;height:100%;font:650 .875rem/1 var(--c-sans);color:var(--ink,#12211d);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
 .sh-nav>a::after,.sh-explore>button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--coral,#ec6a4b);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
@@ -267,6 +269,7 @@ h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
 @media(max-width:640px){
   .sh-inner{height:68px;padding:0 18px}
   .sh-tile{height:42px}
+  .sh-tile img{width:46px}
   .sh-mobile{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);padding:16px 18px 28px}
   .hub-inner{padding:0 18px}
   .hub-label{flex-basis:138px;padding-right:.9rem}
@@ -333,13 +336,13 @@ def numbered(items, cls=None):
 SEASONAL_CSS = """
 .np-header{position:relative;z-index:4;max-width:1240px;margin:0 auto;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(238,218,169,.18)}
 .np-brand{display:flex;align-items:center;gap:12px;color:#f4ead3;text-decoration:none}
-.np-brand img{display:block;width:48px;height:32px;object-fit:contain;background:transparent;padding:2px}
+.np-brand img{display:block;width:62px;height:auto;background:#fff;border-radius:8px;padding:5px}
 .np-brand span{font:650 .72rem/1.5 'Manrope',sans-serif;letter-spacing:.07em}
 .np-nav{display:flex;align-items:center;gap:24px;font:650 .78rem/1.4 'Manrope',sans-serif}
 .np-nav a{display:inline-flex;align-items:center;min-height:44px;color:#e8d6ac;text-decoration:none}
 .np-nav a:hover{color:#fff9e9;text-decoration:underline;text-underline-offset:5px}
 .np-header a:focus-visible{outline:2px solid #e8c46f;outline-offset:5px}
-@media(max-width:600px){.np-header{padding:16px 22px;gap:12px;flex-wrap:wrap}.np-nav{gap:20px}.np-brand img{width:40px}.np-nav a{min-height:44px}}
+@media(max-width:600px){.np-header{padding:16px 22px;gap:12px;flex-wrap:wrap}.np-nav{gap:20px}.np-brand img{width:48px}.np-nav a{min-height:44px}}
 """
 
 
@@ -445,7 +448,15 @@ HEADER_RE = re.compile(
 STYLE_RE = re.compile(r"<style id=\"aivic-chrome\">.*?</style>\n?", re.S)
 SCRIPT_RE = re.compile(r"<script id=\"aivic-chrome-js\">.*?</script>\n?", re.S)
 FONT_LINK_RE = re.compile(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">')
-LOGO_RE = re.compile(r'<img src="(data:image/png;base64,[A-Za-z0-9+/=]+)"')
+BRAND_VERSION = hashlib.sha256((ROOT / 'aivic-icon.png').read_bytes()).hexdigest()[:12]
+BRAND_ICON = f'/aivic-icon.png?v={BRAND_VERSION}'
+BRAND_LINKS = f'''<link rel="icon" href="/favicon.ico?v={BRAND_VERSION}">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v={BRAND_VERSION}">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v={BRAND_VERSION}">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v={BRAND_VERSION}">
+<link rel="manifest" href="/site.webmanifest?v={BRAND_VERSION}">'''
+ICON_LINK_RE = re.compile(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n?')
+FOOT_MARK_RE = re.compile(r'(<div class="foot-brand"><img src=")[^"]+"')
 FOOTER_RE = re.compile(r"<footer>.*?</footer>", re.S)
 FOOT_CONTACT_RE = re.compile(
     r'(<a href="mailto:sean@aivic\.ca" class="email-link">sean@aivic\.ca</a>)'
@@ -459,9 +470,8 @@ def transform(rel, html):
     notes = []
     hub, sub, top = PAGES[rel]
 
-    logo = LOGO_RE.search(html)
-    if not logo:
-        raise RuntimeError(f"{rel}: logo data URI not found")
+    html = ICON_LINK_RE.sub('', html)
+    html = html.replace('</head>', BRAND_LINKS + '\n</head>')
 
     # 1. fonts
     html, n = FONT_LINK_RE.subn(lambda m: FONT_LINK, html)
@@ -473,7 +483,7 @@ def transform(rel, html):
         notes.append("WARN leftover old font reference")
 
     # 2. header + hub
-    html, n = HEADER_RE.subn(lambda m: build_chrome(logo.group(1), hub, sub, top), html, count=1)
+    html, n = HEADER_RE.subn(lambda m: build_chrome(BRAND_ICON, hub, sub, top), html, count=1)
     if n != 1:
         raise RuntimeError(f"{rel}: header block not found")
 
@@ -500,6 +510,9 @@ def transform(rel, html):
                    f' · <a href="/contact/">Contact</a> · aivic.ca'), foot.group(0))
     if n != 1:
         raise RuntimeError(f"{rel}: footer contact line matched {n} times")
+    new_foot, marks = FOOT_MARK_RE.subn(lambda m: m.group(1) + BRAND_ICON + '"', new_foot)
+    if marks != (0 if hub == 'seasonal' else 1):
+        raise RuntimeError(f'{rel}: unexpected footer logo count: {marks}')
     html = html[:foot.start()] + new_foot + html[foot.end():]
 
     # 6. structured data: add telephone next to the business email
