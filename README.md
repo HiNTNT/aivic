@@ -24,7 +24,8 @@ This repo contains only deployable static files, not the full SeanOS folder.
 
 - Route: `/ai-receptionist-demos/`, prominently linked from the homepage receptionist section and shared Explore navigation.
 - Real agents: Donna (HVAC, Westshore HVAC demo), `agent_4901m9k74qeffe3bhb62ftvp7ckf`; Becky (general business, AiVic), `agent_6601m9faeda0f3pvz6qsg13z9xwa`; Sean (A.i. Vic Receptionist), `agent_8701m9mak8fxfr6rw82b03gzzghb`; Santa’s North Pole Hotline (seasonal), `agent_5601m9mbwx92fb4v4f8c3z8p8wv0`. Each has an independent card and retry controls. The selected public widget runs inside a disposable iframe; switching demos destroys the previous browsing context, including an in-progress connection. The same pinned SDK is loaded lazily inside each selected frame and can be reused by the browser cache.
-- Additional interactive demos, in order:
+- Holiday gallery order: Santa, Alex, Riley, Donna, Tidelane, Beaconline, Harbour Current, South Inlet, Canopy & Coast, Bedrock, Becky, Sean. The homepage carousel is independent.
+- Additional interactive demos (agent reference, not display order):
   1. Harbour Current Electrical — `agent_6401m9vyqayxfssvaef3czxavdya`.
   2. Canopy & Coast Tree Service — `agent_2301m9vyrw3rfbfsm372cdj4152k`.
   3. Bedrock Excavation & Emergency Snow — `agent_0901m9vysbrbey4symgn14txf9dk`.
