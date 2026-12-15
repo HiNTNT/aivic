@@ -17,6 +17,20 @@ class Elements(HTMLParser):
 
 
 class ReceptionistDemos(unittest.TestCase):
+    def test_holiday_offer_and_gallery_links(self):
+        home = (ROOT / 'index.html').read_text()
+        offer = home.split('id="receptionist"', 1)[1].split('</section>', 1)[0]
+        for text in ('Give the gift <span>of time.', '<s>$499</s>', '$199', 'Save $300', '$399', '$259',
+                     'Save $140', '600 minutes', 'Add 5 hours for $90', 'CAD + GST', 'data-becky-open'):
+            self.assertTrue(text in offer, text)
+        self.assertNotIn('$400', offer)
+        demo = (ROOT / 'ai-receptionist-demos/index.html').read_text()
+        cards = [a['id'] for tag, a in Elements(demo).nodes if tag == 'article' and 'demo-card' in a.get('class', '').split()]
+        targets = [a['href'].split('#')[1] for tag, a in Elements(offer).nodes
+                   if tag == 'a' and a.get('href', '').startswith('/ai-receptionist-demos/#')]
+        self.assertCountEqual(cards, targets)
+        self.assertTrue('id="rx-pause"' in offer and 'data-demo-open' not in offer)
+
     def test_homepage_receptionist_links_to_demo_selection(self):
         home = (ROOT / 'index.html').read_text()
         section = home.split('id="receptionist"', 1)[1].split('</section>', 1)[0]
@@ -52,7 +66,7 @@ class ReceptionistDemos(unittest.TestCase):
             ('/#how', '01 - Fast: ready to deploy in 24hrs or less'),
             ('/#how', '02 - Easy: We do the work, you see the results.'),
             ('/#island', '03 - Local: Island owned & operated'),
-            ('/#receptionist', '04 - Affordable: Ai Receptionist & email for just $499 per month'),
+            ('/#receptionist', '04 - Affordable: AI receptionist: save $300 on setup'),
         ])
         homepage = (ROOT / 'index.html').read_text()
         ids = {attrs.get('id') for tag, attrs in Elements(homepage).nodes}

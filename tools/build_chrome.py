@@ -94,7 +94,7 @@ PROMISES = [
     ("/#how", "Fast", "ready to deploy in 24hrs or less"),
     ("/#how", "Easy", "We do the work, you see the results."),
     ("/#island", "Local", "Island owned &amp; operated"),
-    ("/#receptionist", "Affordable", "Ai Receptionist &amp; email for just $499 per month"),
+    ("/#receptionist", "Affordable", "AI receptionist: save $300 on setup"),
 ]
 
 # page -> (hub key, active sub href, active top-nav href)
