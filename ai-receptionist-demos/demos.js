@@ -3,6 +3,7 @@
 
   // Add real, provisioned agents here and matching accessible cards in index.html.
   const DEMOS = {
+    mila: {name: 'Mila', label: 'Executive Office Receptionist', signed: true, agentId: 'agent_9001m9yd48ynee3r8q6035t8jaa2'},
     donna: {name: 'Donna', label: 'HVAC receptionist', agentId: 'agent_4901m9k74qeffe3bhb62ftvp7ckf'},
     becky: {name: 'Becky', label: 'AiVic receptionist', agentId: 'agent_6601m9faeda0f3pvz6qsg13z9xwa'},
     sean: {name: 'Sean', label: 'A.i. Vic Receptionist', agentId: 'agent_8701m9mak8fxfr6rw82b03gzzghb'},
@@ -71,7 +72,74 @@
     document.head.appendChild(script);
   }
 
+  // Only Mila uses authenticated WebSocket sessions. No transcript, audio,
+  // or signed URL is written to storage, HTML, analytics or the console.
+  async function startMila(selection, controller) {
+    const view = selection.view;
+    const end = document.getElementById('mila-end');
+    const active = () => current === selection && !controller.signal.aborted;
+    const finish = (failed) => {
+      if (!active()) return;
+      selection.phase = 'error';
+      dispose(selection);
+      view.status.textContent = failed ? 'Mila is unavailable. Check microphone access and try again.' : 'Voice demo ended.';
+      view.retry.hidden = !failed;
+    };
+    end.hidden = false;
+    end.onclick = () => finish(false);
+    selection.timer = window.setTimeout(() => finish(true), 45000);
+    try {
+      if (!window.ElevenLabsClient) await new Promise((resolve, reject) => {
+        const sdk = document.createElement('script');
+        sdk.src = 'https://unpkg.com/@elevenlabs/client@1.42.1/dist/lib.iife.js';
+        sdk.crossOrigin = 'anonymous';
+        sdk.integrity = 'sha384-Q2MaOXm7xCOwWlsycFhhtExJqObJcf5IeLjx5PeOa4wyiEprK0kcey4p4S7NpEG/';
+        sdk.onload = resolve;
+        sdk.onerror = reject;
+        document.head.appendChild(sdk);
+      });
+      if (!active()) return;
+      const response = await fetch('/mila-session/', {method: 'POST', headers: {'X-Mila-Demo': 'voice'},
+        cache: 'no-store', redirect: 'error', signal: controller.signal});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      const url = new URL(data.signed_url);
+      if (data.agent_id !== view.demo.agentId || url.protocol !== 'wss:' ||
+          !['api.us.elevenlabs.io','api.elevenlabs.io'].includes(url.host) ||
+          url.pathname !== '/v1/convai/conversation' || !url.search) throw new Error();
+      if (!active()) return;
+      view.status.textContent = 'Allow microphone access to speak with Mila.';
+      const call = await window.ElevenLabsClient.Conversation.startSession({
+        signedUrl: data.signed_url, connectionType: 'websocket',
+        onDisconnect: () => finish(false), onError: () => finish(true),
+        onModeChange: ({mode}) => {
+          if (active()) view.status.textContent = mode === 'speaking' ? 'Mila is speaking…' : 'Mila is listening…';
+        }
+      });
+      if (!active()) { await call.endSession(); return; }
+      selection.call = call;
+      selection.phase = 'ready';
+      window.clearTimeout(selection.timer);
+      view.status.textContent = 'Connected to Mila. This demo is recorded.';
+    } catch (_) { finish(true); }
+  }
+
+  window.addEventListener('pagehide', function () {
+    if (current && current.view.demo.signed) { dispose(current); current = null; }
+  });
+
   function dispose(selection) {
+    if (selection.view.demo.signed) {
+      const end = document.getElementById('mila-end');
+      end.hidden = true;
+      end.onclick = null;
+      selection.controller.abort();
+      if (selection.call) {
+        const call = selection.call;
+        selection.call = null;
+        call.endSession().catch(() => {});
+      }
+    }
     window.clearTimeout(selection.timer);
     if (selection.controller) selection.controller.abort();
     // Removing the whole context tears down media AND unresolved SDK starts.
@@ -121,6 +189,7 @@
       if (!window.customElements || !window.AbortController) throw new Error('Browser unsupported');
       const controller = new AbortController();
       selection.controller = controller;
+      if (view.demo.signed) return startMila(selection, controller);
       selection.timer = window.setTimeout(function () { fail(selection, 'Demo configuration timed out'); }, TIMEOUT_MS);
       const response = await fetch('https://api.us.elevenlabs.io/v1/convai/agents/' + encodeURIComponent(view.demo.agentId) + '/widget', {signal: controller.signal});
       if (current !== selection || selection.phase !== 'loading' || controller.signal.aborted) return;

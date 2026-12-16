@@ -17,12 +17,21 @@ class Elements(HTMLParser):
 
 
 class ReceptionistDemos(unittest.TestCase):
+    def test_mila_private_voice(self):
+        card = (ROOT / 'ai-receptionist-demos/index.html').read_text().split('id="mila"', 1)[1].split('</article>', 1)[0]
+        self.assertLess(card.replace('<strong>', '').replace('</strong>', '').index('This demo is recorded. Please use fictional details and avoid sharing confidential information.'), card.index('Talk to Mila'))
+        self.assertEqual(card.count('?”') + card.count('.”'), 3)
+        self.assertNotIn('tel:', card)
+        self.assertIn('Try Mila', (ROOT / 'index.html').read_text().split('#mila"')[1].split('</a>')[0])
+        for path in ['ai-receptionist-demos/demos.js', 'tools/mila/passenger_wsgi.py']:
+            self.assertIn('agent_9001m9yd48ynee3r8q6035t8jaa2', (ROOT / path).read_text())
+
     def test_each_demo_shares_its_portrait_with_the_homepage(self):
         import re
         home = (ROOT / 'index.html').read_text()
         page = (ROOT / 'ai-receptionist-demos/index.html').read_text()
         cards = re.findall(r'<article class="demo-card[^>]*id="([^"]+)"[^>]*>(.*?)</article>', page, re.S)
-        self.assertEqual(len(cards), 12)
+        self.assertEqual(len(cards), 13)
         for key, card in cards:
             with self.subTest(demo=key):
                 path = f'/ai-receptionist-demos/portraits/{key}.webp'
@@ -161,8 +170,8 @@ class ReceptionistDemos(unittest.TestCase):
         script = (ROOT / 'ai-receptionist-demos/demos.js').read_text()
         triggers = [a['data-demo-open'] for tag, a in Elements(page).nodes
                     if tag == 'button' and 'data-demo-open' in a]
-        self.assertCountEqual(triggers, ['donna', 'becky', 'sean', 'santa'] + [x['key'] for x in cases])
-        self.assertEqual(triggers, ['santa', 'alex', 'riley', 'donna', 'tidelane', 'beaconline', 'harbour', 'southinlet', 'canopy', 'bedrock', 'becky', 'sean'])
+        self.assertCountEqual(triggers, ['donna', 'becky', 'sean', 'santa', 'mila'] + [x['key'] for x in cases])
+        self.assertEqual(triggers, ['santa', 'alex', 'riley', 'mila', 'donna', 'tidelane', 'beaconline', 'harbour', 'southinlet', 'canopy', 'bedrock', 'becky', 'sean'])
         agent_ids = re.findall(r"agentId:\s*'([^']+)'", script)
         self.assertEqual(len(agent_ids), len(set(agent_ids)), 'Agent IDs must not be duplicated')
         cards = re.findall(r'<article\b[^>]*>.*?</article>', page, re.S)
