@@ -1,0 +1,265 @@
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Westshore Snow &amp; Yard · AiVic inbox demo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#103930;font:16px/1.48 'Manrope',system-ui,sans-serif}button,select,textarea{font:inherit;color:inherit}button,select{min-height:44px;cursor:pointer;font-size:.9rem;font-weight:680;border:1px solid #afc7bb;background:#fff;border-radius:10px;padding:10px 15px}button:hover,button[aria-pressed=true]{background:#e0efe7;border-color:#126153}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #db602a;outline-offset:2px}button:disabled{opacity:.6;cursor:default}.primary{background:#075344;color:white;border-color:#075344}.primary:hover{background:#093c33}.hot{background:#ff966b;color:#122f27;border:none}.hot:hover{background:#ffbe80}p,h1,h2,h3{margin:0}p+p{margin-top:9px}.wrap{width:min(1170px,94%);margin:auto}header{background:#042d27;color:white;padding:18px 0 65px;border-bottom:4px solid #ed724f}nav,.row,.actions,.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,.row,.top{justify-content:space-between}nav{padding-bottom:16px;border-bottom:1px solid #ffffff38;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800}.brand img{border-radius:11px}.brand small{font-size:.83rem;color:#c7e0d3;font-weight:600;border-left:1px solid #8db0a3;padding-left:12px}#reset{background:transparent;color:white;border-color:#84a39a}#reset:hover{background:#154b40}h1{font-size:clamp(1.9rem,4vw,3.25rem);letter-spacing:-.055em;line-height:1.13}h1 span{color:#ffb463}header p{font-size:.9rem;color:#d9eae3;margin-top:9px}.label,dt{font-size:.71rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#44695e}.top .label{color:#ffbd78;margin-bottom:6px}.stages{display:flex;gap:6px;flex-wrap:wrap}.stages button{border:1px solid #78a89a;color:#f5f5ec;background:transparent;padding:8px 12px}.stages button[aria-current=step],.stages button:hover{background:#ffb666;color:#10372f;border-color:#ffb666}
+main.wrap{display:grid;grid-template-columns:minmax(290px,32%) minmax(0,1fr);gap:20px;margin-top:-39px;align-items:start}aside,#reader{background:white;border:1px solid #d7ded5;box-shadow:0 10px 35px #0025180c;border-radius:19px;min-width:0}aside{overflow:hidden}.filters{padding:20px;border-bottom:1px solid #dbe6dc}.filters select{width:100%;margin-top:12px}.filters h2{font-size:1.2rem}#count{font-size:.8rem}#rows{max-height:652px;overflow:auto;padding:5px;scrollbar-color:#a3beb0 transparent}#rows button{display:block;width:100%;text-align:left;border:1px solid transparent;border-bottom-color:#e3eae4;padding:13px;line-height:1.4;overflow-wrap:anywhere}#rows button[aria-current=true]{background:#e6f3eb;border-color:#78aa94;box-shadow:inset 4px 0 #116651}#rows small,#rows span{display:block;font-weight:540}#rows small{font-size:.74rem;color:#4b685e;margin-top:5px}#rows b{display:block;margin:3px 0}#rows span{font-size:.85rem}#rows .urgent{color:#a2391c;font-weight:800}#reader{padding:clamp(17px,3vw,34px);overflow-wrap:anywhere}#reader:focus{outline:none}h2{font-size:clamp(1.45rem,2.45vw,2.1rem);line-height:1.15;letter-spacing:-.04em;margin:10px 0}h3{font-size:1.1rem;line-height:1.25;margin-bottom:8px}.badge{font-size:.78rem;color:#71411f;background:#fff0d9;padding:5px 10px;border-radius:30px;font-weight:700}.by{font-size:.86rem;color:#49685e;margin:10px 0}.body{padding:15px 0;border-block:1px solid #dce4de}dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}dd{font-size:.88rem;font-weight:650;margin:3px 0 0}.step{font-size:.92rem;margin:15px 0}.box{background:#edf5ef;border-radius:13px;padding:18px;margin-top:17px}.box .label{margin-bottom:7px}.box p,.hint{font-size:.91rem}.hint{color:#47665e;margin:10px 0}.actions{margin-top:14px}.paper{background:white;border:1px solid #d7e5da;border-radius:10px;padding:13px;margin:12px 0}.warn{background:#fff0de}.actions button{flex:auto}textarea{resize:vertical;width:100%;border-radius:10px;padding:12px;border:1px solid #9bb6a7;margin-top:10px;line-height:1.5;background:white}label{font-weight:740}footer{padding:24px 0 38px;text-align:center;font-size:.85rem;color:#45675c}#inbox{display:none;color:#083c33;background:#ffb666;border:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:840px){main.wrap{grid-template-columns:minmax(0,1fr);gap:12px}aside{order:2}#reader{order:1}#inbox{display:block;margin-left:auto}.brand small{display:none}.top{gap:14px}nav{margin-bottom:16px}.stages{width:100%}.stages button{flex:auto;padding:7px;font-size:.82rem}header{padding-top:10px}.box{padding:14px}.wrap{width:94%}#rows{max-height:480px}.filters select{font-size:16px}}@media(max-width:420px){.stages button{font-size:.76rem;padding:6px 3px}.brand{font-size:1.1rem}.brand img{width:32px;height:32px}button{padding:9px}.actions button{width:100%}.top h1{font-size:1.78rem}nav{gap:5px}.box{margin-inline:-5px}}
+</style></head><body><header><div class="wrap"><nav aria-label="Demo controls"><div class="brand"><img src="data:image/webp;base64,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" alt="" width="40" height="40">AiVic <small>Email &amp; Admin Assistant</small></div><button id="inbox">Inbox · 20</button><button id="reset">↺ Replay</button></nav><div class="top"><div><div class="label">Langford, BC · Sample inbox</div><h1>Westshore <span>Snow &amp; Yard</span></h1></div><div class="stages" aria-label="Walkthrough"><button data-go="SNOW-01">1. Coach</button><button data-go="SNOW-20">2. Draft</button><button data-go="SNOW-09">3. Review</button></div></div><p>Fictional messages. No mailbox, microphone or calendar connection. Nothing is sent.</p></div></header>
+<main class="wrap"><aside aria-label="Message worklist"><div class="filters"><div class="row"><h2>Inbox</h2><span id="count"></span></div><label class="sr" for="filter">Filter inbox</label><select id="filter"></select></div><div id="rows"></div></aside><article id="reader" tabindex="-1"></article></main><footer class="wrap">The guided onboarding call targets 15–30 representative emails in about 15 minutes. Complex threads may take longer.</footer><div class="sr" role="status" id="live"></div>
+<script type="application/json" id="messages">[
+  {
+    "id": "SNOW-01",
+    "category": "snow-removal",
+    "sender": "Morgan Chen",
+    "from": "morgan.chen@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Driveway clearing in Westhills",
+    "body": "Hi, can I get my driveway cleared in Westhills? It’s a two-car driveway on a bit of a slope. Do you do one-time visits?",
+    "expected_handling": "Ask for the service address and whether the front walkway is included. Confirm availability with dispatch."
+  },
+  {
+    "id": "SNOW-02",
+    "category": "spam",
+    "sender": "Search Visibility Team",
+    "from": "search.visibility.team@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Your business listing will be suspended today",
+    "body": "Final notice. Your listing expires tonight. Reply with your login details to restore access and receive a free visibility report.",
+    "expected_handling": "Flag as suspected spam. Suppress the reply draft."
+  },
+  {
+    "id": "SNOW-03",
+    "category": "snow-removal",
+    "sender": "Robin Patel",
+    "from": "robin.patel@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Snow clearing before our shop opens",
+    "body": "We have a small storefront near Goldstream Avenue. Could you clear the entrance and sidewalk before we open at 8? We’d also like to know whether you offer de-icing.",
+    "expected_handling": "Flag the opening deadline. Confirm the storefront address and de-icing needs. Escalate availability to dispatch."
+  },
+  {
+    "id": "SNOW-04",
+    "category": "bill",
+    "sender": "Harbour Equipment Supply",
+    "from": "harbour.equipment.supply@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Invoice HES-1048 for bulk de-icer",
+    "body": "Hello, invoice HES-1048 covers last week’s pallet of de-icer. The balance is CAD $486.70, due January 15. Please let us know if you need another copy.",
+    "expected_handling": "Route to bookkeeping. Record the stated amount and due date for verification."
+  },
+  {
+    "id": "SNOW-05",
+    "category": "landscaping-quote",
+    "sender": "Jamie Brooks",
+    "from": "jamie.brooks@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Quote for new front garden beds",
+    "body": "We’re in Langford near Glen Lake and want to replace two tired garden beds with low-maintenance plants and fresh mulch. Could you quote the work or arrange a site visit?",
+    "expected_handling": "Ask for rough bed dimensions, photos, and any plant preferences."
+  },
+  {
+    "id": "SNOW-06",
+    "category": "snow-removal",
+    "sender": "Casey Wong",
+    "from": "casey.wong@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Strata snow removal for our townhouse complex",
+    "body": "Our strata is looking for seasonal snow service for 18 townhomes in Langford. We need the common driveway, visitor stalls and shared paths cleared. Can you send a proposal for council?",
+    "expected_handling": "Ask for the site address, service map and desired trigger depth. Route to estimating."
+  },
+  {
+    "id": "SNOW-07",
+    "category": "lawn-care-quote",
+    "sender": "Taylor Reid",
+    "from": "taylor.reid@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Biweekly mowing and edging in Langford",
+    "body": "Could you quote biweekly mowing and edging for a small front and back lawn near Happy Valley Road? The backyard has a narrow side gate. Please let me know what details you need.",
+    "expected_handling": "Ask for approximate lawn area and gate width before estimating."
+  },
+  {
+    "id": "SNOW-08",
+    "category": "snow-removal",
+    "sender": "Drew Martin",
+    "from": "drew.martin@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Car is stuck at the end of the driveway",
+    "body": "The street plow left a heavy ridge across the end of our driveway near Jacklin Road. I can’t get my car out. Is there anyone who can clear just the ridge this morning?",
+    "expected_handling": "Flag same-day need for dispatch. Ask for the service address. Leave arrival time unconfirmed."
+  },
+  {
+    "id": "SNOW-09",
+    "category": "spring-cancellation",
+    "sender": "Alex Nguyen",
+    "from": "alex.nguyen@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Please cancel my spring yard cleanup",
+    "body": "Hi, I booked a spring cleanup for April 10 in Westhills. We’re moving and won’t need it. Can you confirm the booking is cancelled and let me know what happens to the deposit?",
+    "expected_handling": "Verify the booking and deposit terms. Request staff confirmation before changing the schedule or promising a refund."
+  },
+  {
+    "id": "SNOW-10",
+    "category": "snow-removal",
+    "sender": "Ellis Green",
+    "from": "ellis.green@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Can you clear and salt a steep driveway?",
+    "body": "We’re off Happy Valley Road. Our driveway has iced over with snow on top, and the top section is steep. Do you handle that, or should I arrange separate salting?",
+    "expected_handling": "Flag the ice and slope. Ask for the service address and have dispatch assess the work before committing."
+  },
+  {
+    "id": "SNOW-11",
+    "category": "landscaping-quote",
+    "sender": "Avery Bell",
+    "from": "avery.bell@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Replace gravel path with pavers",
+    "body": "We’d like a quote to replace a gravel walkway by our house near Florence Lake with pavers. It’s about 12 metres long and water tends to pool at the bottom. Can you take a look?",
+    "expected_handling": "Route to landscaping estimates. Flag the drainage concern for a site assessment."
+  },
+  {
+    "id": "SNOW-12",
+    "category": "snow-removal",
+    "sender": "Jordan Singh",
+    "from": "jordan.singh@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Side entrance snow clearing for accessibility",
+    "body": "Could you clear the path from our parking pad to the side entrance in Langford? It needs to be wide enough for a walker. The driveway itself can wait.",
+    "expected_handling": "Flag the access priority. Ask for the site address, path details and timing. Route to dispatch."
+  },
+  {
+    "id": "SNOW-13",
+    "category": "bill",
+    "sender": "Coastal Fleet Service",
+    "from": "coastal.fleet.service@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Updated payment details for invoice CFS-883",
+    "body": "Please use our new bank details for invoice CFS-883, CAD $312.40 due January 20. Reply here before paying and we’ll send the updated deposit information.",
+    "expected_handling": "Route to bookkeeping. Flag the payment-detail change for independent verification through a known supplier contact."
+  },
+  {
+    "id": "SNOW-14",
+    "category": "snow-removal",
+    "sender": "Riley Foster",
+    "from": "riley.foster@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Recurring plowing for a small Langford lot",
+    "body": "I manage a six-stall office lot in Langford. We’re looking for plowing after overnight snow, plus the walk to the door. Do you offer per-visit pricing or a seasonal plan?",
+    "expected_handling": "Ask for the lot address, service hours and desired trigger depth. Route for a commercial quote."
+  },
+  {
+    "id": "SNOW-15",
+    "category": "spam",
+    "sender": "Local Growth Desk",
+    "from": "local.growth.desk@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Exclusive directory placement reserved for your crew",
+    "body": "You’ve been selected as Langford’s featured contractor. Send your card details today to reserve the placement. The introductory fee is CAD $199.",
+    "expected_handling": "Flag as suspected spam. Suppress the reply draft."
+  },
+  {
+    "id": "SNOW-16",
+    "category": "snow-removal",
+    "sender": "Cameron Ross",
+    "from": "cameron.ross@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Can you come back after the city plow?",
+    "body": "Your crew cleared my driveway this morning, but a plow came by and left a bank across the entrance. Can you come back to clear it? I’m on the same Langford route as before.",
+    "expected_handling": "Find the prior work order. Check return-visit terms and dispatch availability before giving an answer."
+  },
+  {
+    "id": "SNOW-17",
+    "category": "lawn-care-quote",
+    "sender": "Parker Lewis",
+    "from": "parker.lewis@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Weekly lawn maintenance for a rental property",
+    "body": "Looking for a weekly mowing, trimming and cleanup quote for a Langford rental from April through September. Can you give me a monthly price and let me know whether you invoice the owner directly?",
+    "expected_handling": "Ask for the property address and lawn size. Verify billing options before including them in the quote."
+  },
+  {
+    "id": "SNOW-18",
+    "category": "snow-removal",
+    "sender": "Sage Bains",
+    "from": "sage.bains@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Snow off the front steps and sidewalk only",
+    "body": "I’m near Langford Lake and only need the front steps and the sidewalk cleared. No driveway work. Can I book a single visit, and do you bring pet-safe ice melt?",
+    "expected_handling": "Ask for the service address. Confirm the approved de-icer option and availability. Keep the driveway out of scope."
+  },
+  {
+    "id": "SNOW-19",
+    "category": "landscaping-quote",
+    "sender": "Noah Ellis",
+    "from": "noah.ellis@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "Backyard cleanup and new sod estimate",
+    "body": "We have a patchy backyard in Langford and want the old turf lifted, the ground levelled and new sod put down. Access is through a 36-inch gate. Could I get an estimate?",
+    "expected_handling": "Ask for the yard dimensions and photos. Flag gate width and disposal for the estimator."
+  },
+  {
+    "id": "SNOW-20",
+    "category": "snow-removal",
+    "sender": "Quinn Wallace",
+    "from": "quinn.wallace@example.com",
+    "to": "inbox@westshore-snow.example",
+    "subject": "New request: driveway and steps in Langford",
+    "body": "Hi, we’re near Glen Lake and looking for a quote for one-time snow clearing. It’s a short single-car driveway and three steps to the front door. Are you taking new jobs?",
+    "expected_handling": "Use the approved intake rule if available. Ask for the service address, acknowledge the stated steps, and leave price and arrival time for dispatch."
+  }
+]</script><script>
+"use strict";
+const $=id=>document.getElementById(id), messages=JSON.parse($('messages').textContent);
+const categories={all:'All messages',review:'Owner questions','snow-removal':'Snow removal','landscaping-quote':'Landscaping','lawn-care-quote':'Lawn care','spring-cancellation':'Spring cancellation',bill:'Bills',spam:'Suspected spam'};
+const questions={9:'Is the April 10 cleanup on the schedule, and which deposit terms apply? Staff must verify both before changing the booking or discussing a refund.',16:'Does the original work order cover a return visit after the city plow? Check the terms and dispatch availability.',18:'Which de-icer is approved for this job? Check the product and availability with dispatch first.'};
+const rules={address:'Ask for the missing service address on one-time Langford snow requests.',walkway:'Ask for the missing service address and whether a separate walkway also needs clearing on one-time Langford snow requests.'};
+const replies={3:'What is the storefront address, and which surfaces need de-icing? We’ll check with dispatch about your 8 am opening.',5:'Could you send approximate bed dimensions, photos and any plant preferences?',6:'Could you share the site address, service map and desired snow trigger depth for the 18 townhomes? We’ll pass them to estimating.',7:'Could you share the approximate lawn area and the width of the side gate?',8:'What is the service address? We’ll check with dispatch about the plow ridge this morning. We can’t confirm a time yet.',9:'Thanks for letting us know about the April 10 cleanup. We’ll check the booking and deposit terms before confirming any changes.',10:'Could you send the service address? Dispatch needs to assess the ice and slope before we can confirm the work.',11:'We’ve noted the drainage concern on the 12-metre path. Could you send the address for our landscaping team to review?',12:'We’ve noted the walker access priority. Could you send the address, path dimensions and preferred timing so dispatch can assess it?',14:'What’s the lot address, service hours and desired snow trigger depth? Our estimator will review options for the lot and walkway.',16:'We’ll check the original work order, return-visit terms and crew availability before confirming anything.',17:'Could you share the property address and lawn size? We’ll check billing options before quoting.',18:'Could you send the service address? We’ll check availability and ice melt options for just the steps and sidewalk.',19:'Could you send the yard dimensions and photos? We’ll flag the 36-inch gate and turf disposal for estimating.'};
+const num=m=>Number(m.id.slice(-2));
+let current,choice,approved,accepted,notes,saved,edits,variants;
+function reset(){choice=approved=null;variants={};accepted=false;notes={};saved={};edits={};current=messages[0];$('filter').value='all';render()}
+const pending=n=>questions[n]&&!notes[n];
+const filtered=k=>messages.filter(m=>k==='all'||(k==='review'?pending(num(m)):m.category===k));
+const priority=n=>[3,8,10,12].includes(n)?'Urgent · Dispatch':n===13?'High · Verify supplier':n===9?'High · Owner review':[2,15].includes(n)?'Hold':'Normal';
+function follow(n){return ({2:'No reply',15:'No reply',4:'Verify Jan 15',13:'Verify payment change'})[n]|| (notes[n]?'Staff check pending':pending(n)?'Owner question':[5,6,7,11,14,17,19].includes(n)?'Estimator review':'Dispatch check')}
+function state(n){if([2,15].includes(n))return 'Flagged';if([4,13].includes(n))return 'Open · Bookkeeping';if(n===1&&accepted)return 'Open · sample approved';return saved[n]===edits[n]&&saved[n]?'Open · draft saved':edits[n]!==undefined?'Open · unsaved edits':'Open'}
+function rows(){const key=$('filter').value||'all';$('filter').replaceChildren(...Object.entries(categories).map(([k,name])=>new Option(`${name} (${filtered(k).length})`,k,false,k===key)));const list=filtered(key);$('count').textContent=`${list.length} of ${messages.length}`;
+$('rows').innerHTML=list.map(m=>{const n=num(m);return `<button data-id="${m.id}" aria-current="${current===m}"><small class="${/High|Urgent/.test(priority(n))?'urgent':''}">${m.id} · ${priority(n)}</small><b>${m.sender}</b><span>${m.subject}</span><small>${state(n)} · ${follow(n)}</small></button>`}).join('')||'<p class="box">No questions waiting.</p>'}
+function jump(id){current=messages.find(m=>m.id===id);if(!filtered($('filter').value).includes(current))$('filter').value='all';render();$('reader').focus({preventScroll:true});$('reader').scrollIntoView({block:'start'});if(innerWidth<=840)window.scrollTo(0,$('reader').getBoundingClientRect().top+scrollY-8)}
+function coach(){return `<section class="box"><div class="label">Coaching call · Simulation</div><h3>How should we reply to Morgan?</h3><p class="paper">Hi Morgan, could you send the service address${choice==='walkway'?' and let us know if you’d also like the front walkway cleared':''}? We’ll check with dispatch about a one-time visit.</p><div class="actions"><button data-choice="address" aria-pressed="${choice==='address'}">Ask for the address</button><button data-choice="walkway" aria-pressed="${choice==='walkway'}">Address + walkway</button></div>
+<p class="hint">Approving this draft doesn’t send it or create a rule. Approve a rule separately to apply it to Quinn’s email.</p>
+${accepted?`<div class="paper"><h3>${approved?'Approved rule':'Suggested rule · Not yet active'}</h3><p>${rules[choice]}</p></div>`:`<button class="primary" id="accept" ${choice?'':'disabled'}>Approve sample draft only</button>`}
+<div class="actions">${approved?'<button class="primary" data-go="SNOW-20">See Quinn’s draft →</button>':`${accepted?'<button class="primary" id="approve">Approve rule & see next email →</button>':''}<button id="skip">Skip rule & continue</button>`}</div></section>`}
+function draft(m){let n=num(m);if(n===20)return `Hi Quinn, thanks for asking about one-time clearing for your short single-car driveway and three steps near Glen Lake. ${approved?'Could you share the service address'+(approved==='walkway'?' and let us know if a separate walkway needs clearing too':'')+'? ':''}Dispatch will need to confirm availability, pricing and timing.`;return `Hi ${m.sender.split(' ')[0]}, ${replies[n]}`}
+function question(n){if(!questions[n])return '';if(notes[n])return '<section class="box"><h3>Owner guidance recorded</h3><p id="recorded"></p><p>Still open for staff verification. No booking or payment changed.</p><button id="review-more">Review remaining questions</button></section>';
+return `<section class="box warn"><div class="label">Outside the rule · Owner review</div><h3>${questions[n]}</h3><label for="answer">Internal answer · fictional details only</label><textarea id="answer" rows="2" maxlength="450" placeholder="Add guidance for staff…"></textarea><div class="actions"><button id="note" class="primary">Save guidance</button><button id="call">Simulate review call (${filtered('review').length})</button></div><div id="call-panel"></div></section>`}
+function work(m){const n=num(m);if(m.category==='spam')return '<div class="box warn"><h3>Suspected spam</h3>No reply draft. No links opened.</div>';if(m.category==='bill')return `<div class="box ${n===13?'warn':''}"><h3>Bookkeeping · ${n===13?'Independent verification required':'Verify invoice'}</h3>${n===13?'CFS-883 · CAD $312.40 · January 20. Call the supplier using a number already on file. Do not use payment details from this message.':'HES-1048 · CAD $486.70 · January 15. Match against purchase records.'}<p>No payment or reply initiated.</p></div>`;
+return `<section class="box"><div class="label">${n===20?(approved?'Approved rule applied':'No rule applied · General reply'):questions[n]?'Preliminary acknowledgment':'Review before sending'}</div>${n===20?`<p class="hint">${approved?rules[approved]:'No feedback has been applied. Check the missing details yourself.'}</p>`:''}<label for="draft">Gmail draft · Simulation</label><textarea rows="5" id="draft" maxlength="1500"></textarea><p class="hint" id="draft-status" role="status">${state(n)} · Not sent</p><div class="actions"><button id="save" class="primary">Save draft</button>${n===20?'<button id="next" data-go="SNOW-09">Review Alex’s exception →</button>':''}</div></section>`+question(n)}
+function render(){const m=current,n=num(m);rows();document.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===m.id?'step':'false'));
+$('reader').innerHTML=`<div class="row"><span class="label">${m.id} / ${categories[m.category]}</span><span class="badge">${priority(n)}</span></div><h2>${m.subject}</h2><p class="by"><b>${m.sender}</b> · ${m.from}</p><p class="body">${m.body}</p><dl><div><dt>Worklist</dt><dd id="state">${state(n)}</dd></div><div><dt>Follow-up</dt><dd>${follow(n)}</dd></div></dl><p class="step"><b>Next step</b> · ${m.expected_handling}</p>`+(n===1?coach():work(m))+`<div class="actions"><button id="browse">Browse all 20 emails</button>${n===9?'<button id="replay">Replay walkthrough</button>':''}</div>`;
+if($('draft'))$('draft').value=edits[n]??draft(m);if($('recorded'))$('recorded').textContent=notes[n];if($('review-more')&&!filtered('review').length)$('review-more').hidden=true;
+}
+function setRule(value){
+  if(approved===value)return;
+  variants[approved]={edit:edits[20],draft:saved[20]};
+  approved=value;
+  edits[20]=variants[value]?.edit;
+  saved[20]=variants[value]?.draft;
+}
+function showCall(n){const sample={9:'Check the booking and written deposit policy. Do not cancel or promise a refund until staff confirm.',16:'Have dispatch check the previous work order before offering a return visit.',18:'Ask dispatch to verify the de-icer product before naming it.'}[n];$('call-panel').innerHTML=`<div class="paper"><h3>10-minute review · Simulation</h3><p>${filtered('review').length} outstanding questions. Start with ${current.sender}.</p><div class="actions"><button id="slot">Sample time · Tomorrow, 10 am</button></div><p id="slot-info" role="status"></p><p><strong>Example owner guidance</strong></p><p>${sample}</p><div class="actions"><button class="primary" id="resolve">Use this answer</button></div></div>`;$('resolve').onclick=()=>resolve(n,sample);$('slot').focus()}
+function resolve(n,value){if(!value.trim()){$('answer').focus();$('answer').placeholder='Enter guidance before saving.';return}notes[n]=value.trim();render();$('recorded').scrollIntoView({block:'nearest'});$('live').textContent='Owner guidance recorded. Still open for staff review.'}
+$('filter').onchange=()=>{rows();$('rows').scrollTop=0};
+$('reader').oninput=e=>{if(e.target.id==='draft'){const n=num(current);edits[n]=e.target.value;$('save').disabled=!edits[n].trim();$('state').textContent=state(n);$('draft-status').textContent=state(n)+' · Not sent';rows()}};
+document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;const n=num(current);if(b.dataset.go||b.dataset.id){jump(b.dataset.go||b.dataset.id);return}
+if(b.dataset.choice){choice=b.dataset.choice;accepted=false;setRule(null);render();$('accept').focus();return}
+switch(b.id){
+case 'accept': if(choice){accepted=true;render();$('approve').focus()}break;
+case 'approve':if(accepted&&choice){setRule(choice);jump('SNOW-20')}break;
+case 'skip':setRule(null);choice=null;accepted=false;jump('SNOW-20');break;
+case 'save':if(!$('draft').value.trim())return;saved[n]=edits[n]=$('draft').value;$('state').textContent=state(n);$('draft-status').textContent='Draft saved · Still open · Not sent';rows();break;
+case 'note':resolve(n,$('answer').value);break;
+case 'call':showCall(n);break;
+case 'slot':$('slot-info').textContent='Sample time selected. No event or call was created.';break;
+case 'review-more':jump(filtered('review')[0].id);showCall(num(current));break;
+case 'reset':case 'replay':reset();$('rows').scrollTop=0;window.scrollTo(0,0);$('live').textContent='Walkthrough reset. All sample edits cleared.';document.querySelector('.stages button').focus({preventScroll:true});break;
+case 'browse':case 'inbox':$('filter').value='all';rows();$('rows').scrollTop=0;$('filter').focus();$('filter').scrollIntoView({block:'start'});break;
+}});
+reset();
+</script></body></html>

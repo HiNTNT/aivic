@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Try AiVic’s Email &amp; Admin Assistant for Victoria service businesses. See a Gmail draft, train a reply rule and handle a warranty question.">
+<meta name="description" content="Try AiVic’s Email &amp; Admin Assistant for Victoria service businesses. See a Gmail draft, train a reply rule and review a cancellation.">
 <title>Email &amp; Admin Assistant | AiVic</title>
 <link rel="canonical" href="https://aivic.ca/email-admin-assistant/">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -442,14 +442,14 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <p class="eyebrow"><svg width="27" height="23" viewBox="0 0 27 23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="25" height="18" rx="3"/><path d="m2 5 11.5 9L25 5"/></svg>Email &amp; Admin Assistant</p>
       <h1 id="title">See what needs a reply. <em>Start with a draft.</em></h1>
       <p class="lede">Spot new enquiries, review a draft in your business’s voice and see who needs a follow-up. You send the reply from Gmail.</p>
-      <a class="button dark" href="#demo">Try the demo <span aria-hidden="true">↗</span></a>
+      <a class="button dark" href="/email-admin-assistant/demo/">Try the demo <span aria-hidden="true">↗</span></a>
       <p class="local">Built for service businesses in Greater Victoria and across Vancouver Island. Connect one Google Workspace inbox and add Google Calendar if you’d like AiVic to check availability.</p>
-      <nav class="mail-links" aria-label="On this page"><a href="#training">Try training</a><a href="#work">What it handles</a><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav>
+      <nav class="mail-links" aria-label="On this page"><a href="#training">Training call</a><a href="#work">What it handles</a><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav>
     </div>
     <section class="demo" id="demo" aria-labelledby="demo-title" tabindex="-1">
       <div class="demo-top">
-        <h2 id="demo-title" class="eyebrow" style="font-family: inherit">Try a quote enquiry</h2>
-        <span class="sample">Fictional example</span>
+        <h2 id="demo-title" class="eyebrow" style="font-family: inherit">Try a snow removal enquiry</h2>
+        <span class="sample">Sample data</span>
       </div>
       <div class="controls" aria-label="Walkthrough stages" hidden>
         <button type="button" aria-pressed="true" aria-controls="enquiry">1. Enquiry</button>
@@ -458,31 +458,31 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       </div>
       <div class="example" id="enquiry">
         <div class="example-head">
-          <div><p class="sender">Morgan Chen · 8:42 am</p><h3>Fence repair estimate</h3></div>
-          <span class="tag">Quote request</span>
+          <div><p class="sender">Morgan Chen · 8:42 am</p><h3>Driveway clearing in Westhills</h3></div>
+          <span class="tag">Snow removal</span>
         </div>
-        <p class="note"><strong>Incoming email</strong>Hi, a section of our backyard fence came down. We’re in Saanich. Could you give us an estimate?</p>
-        <p class="note"><strong>What AiVic picked up</strong>Saanich is in your service area. The crew needs photos and the approximate length to scope the repair.</p>
+        <p class="note"><strong>Incoming email</strong>Hi, can I get my driveway cleared in Westhills? It’s a two-car driveway on a bit of a slope. Do you do one-time visits?</p>
+        <p class="note"><strong>What AiVic picked up</strong>The property is in Langford. Morgan wants a one-time visit. The crew needs the service address and whether the front walkway is included.</p>
         <p class="next-action">Suggested next step · Ask for the missing details</p>
       </div>
       <div class="example" id="reply" hidden>
         <div class="example-head">
-          <div><p class="sender">To Morgan Chen · In the original thread</p><h3>Re: Fence repair estimate</h3></div>
+          <div><p class="sender">To Morgan Chen · In the original thread</p><h3>Re: Driveway clearing in Westhills</h3></div>
           <span class="tag">Draft ready</span>
         </div>
-        <div class="note"><strong>Draft for your review</strong><p>Hi Morgan, thanks for reaching out. Could you send a couple of photos and the approximate length of the damaged section? That’ll help us figure out what’s involved and get back to you about an estimate.</p><p style="margin-top: 8px">Thanks,<br>The Fence Crew</p></div>
+        <div class="note"><strong>Draft for your review</strong><p>Hi Morgan, thanks for reaching out. Could you send the service address and let us know if you’d like the front walkway cleared too? We’ll check the route and get back to you about a one-time visit.</p><p style="margin-top: 8px">Thanks,<br>Westshore Snow &amp; Yard</p></div>
         <p class="next-action">Next step · Review the draft and send it from Gmail</p>
       </div>
       <div class="example" id="reminder" hidden>
         <div class="example-head">
-          <div><p class="sender">Morgan Chen · Fence repair estimate</p><h3>Waiting for photos</h3></div>
+          <div><p class="sender">Morgan Chen · Driveway clearing in Westhills</p><h3>Waiting for the service address</h3></div>
           <span class="tag">Follow-up set</span>
         </div>
         <p class="note"><strong>After you send the reply</strong>AiVic tracks the thread and puts the next step on your worklist.</p>
         <p class="note"><strong>Reminder rule</strong>Remind the office reviewer in two business days if Morgan hasn’t replied.</p>
         <p class="next-action">If Morgan replies · Bring the thread back for review</p>
       </div>
-      <p class="demo-status" id="demo-status" aria-live="polite">Step 1 of 3 · AiVic flags the new quote request.</p>
+      <p class="demo-status" id="demo-status" aria-live="polite">Step 1 of 3 · AiVic flags the snow removal request.</p>
     </section>
   </section>
   </div>
@@ -508,35 +508,12 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
         <p>We aim to cover 15–30 emails in about 15 minutes. Complex threads may take longer.</p><p>If unfamiliar requests pile up, AiVic can offer a review call. Until you answer, those drafts stay in your queue.</p>
       </div>
       <div class="training-demo">
-        <div class="training-heading">
-          <h3>Coach AiVic</h3>
-          <span class="tag">Interactive example</span>
-        </div>
-        <p class="simulation">Fictional emails only. This example doesn’t call you or connect to your inbox.</p>
-        <p class="note"><strong>Incoming email · Fence repair estimate</strong>A homeowner in Saanich asks for an estimate after part of their fence came down.</p>
-        <p class="note"><strong>AiVic’s suggested reply</strong>“Could you send a couple of photos so we can see what needs repairing?”</p>
-        <fieldset id="training-options" hidden>
-          <legend>What would you tell AiVic?</legend>
-          <button class="button outline" type="button" data-feedback="photos" aria-pressed="false">Ask for photos</button>
-          <button class="button outline" type="button" data-feedback="length" aria-pressed="false">Ask for photos and length</button>
-        </fieldset>
-        <div class="training-output" id="training-feedback" role="status" aria-live="polite" aria-atomic="true">
-          <strong id="training-rule-label">Your approval comes first</strong>
-          <p id="training-rule">Choose a response to see the rule AiVic suggests. Your choice applies only to this example.</p>
-        </div>
-        <button class="button dark" type="button" id="approve-rule" hidden>Approve this rule</button>
-        <div id="training-exception" hidden>
-          <p class="note"><strong>Next estimate request · Draft for your review</strong><span id="applied-reply" style="display:block"></span></p>
-          <div class="exception-case">
-            <strong>Outside the rule · Warranty enquiry</strong>
-            <h3 tabindex="-1" id="exception-title">“Is my repair covered by warranty?”</h3>
-            <p class="note"><strong>Preliminary draft</strong>Hi Morgan, thanks for checking. We’ll review the repair details before confirming whether the warranty applies.</p>
-            <p class="note"><strong>Private question for the owner</strong>Does your workmanship warranty cover storm damage, or should the crew inspect the fence first?</p>
-            <p class="pending">Waiting for your review · Nothing sent</p>
-          </div>
-        </div>
-        <button class="button outline" type="button" id="reset-training" hidden>Start over</button>
-        <noscript>For example, you can approve a rule to request photos for estimates. A warranty question still needs your guidance. Enable JavaScript to try both decisions.</noscript>
+        <div class="training-heading"><h3>Westshore Snow &amp; Yard</h3><span class="tag">Langford, BC</span></div>
+        <p class="note"><strong>Coach AiVic</strong>Choose what to ask Morgan about a sloping driveway. Decide whether your feedback should become a rule.</p>
+        <p class="note"><strong>Check Quinn’s draft</strong>Edit the reply and save it in a simulated Gmail inbox. Nothing gets sent.</p>
+        <p class="note"><strong>Handle a cancellation</strong>Help Alex with a spring cleanup request without promising a refund.</p>
+        <a class="button dark" href="/email-admin-assistant/demo/">Open all 20 sample emails →</a>
+        <p class="simulation">Fictional data. No login, microphone or phone call.</p>
       </div>
     </div>
   </section>
@@ -584,7 +561,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
   const buttons = Array.from(controls.querySelectorAll('button'));
   const status = demo.querySelector('#demo-status');
   const messages = [
-    'Step 1 of 3 · AiVic flags the new quote request.',
+    'Step 1 of 3 · AiVic flags the snow removal request.',
     'Step 2 of 3 · AiVic prepares a draft for your review.',
     'Step 3 of 3 · Your reminder tracks the follow-up.'
   ];
@@ -600,45 +577,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
     });
   });
   controls.hidden = false;
-  const trainingOptions = document.querySelector('#training-options');
-  const trainingButtons = Array.from(trainingOptions.querySelectorAll('button'));
-  const trainingRule = document.querySelector('#training-rule');
-  const trainingRuleLabel = document.querySelector('#training-rule-label');
-  const trainingException = document.querySelector('#training-exception');
-  const proposedRules = {
-    photos: 'For fence repairs in the service area, ask for photos before preparing an estimate.',
-    length: 'For fence repairs in the service area, ask for photos and the approximate length of the damaged section before preparing an estimate.'
-  };
 
-  const approve = document.querySelector('#approve-rule');
-  const reset = document.querySelector('#reset-training');
-  const applied = document.querySelector('#applied-reply');
-  const initial = [trainingRuleLabel.textContent, trainingRule.textContent];
-  let choice = null;
-  function choose(button) {
-    choice = button?.dataset.feedback || null;
-    trainingButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    trainingRuleLabel.textContent = choice ? 'Suggested rule · Awaiting your approval' : initial[0];
-    trainingRule.textContent = choice ? proposedRules[choice] : initial[1];
-    trainingException.hidden = true;
-    applied.textContent = '';
-    approve.hidden = reset.hidden = !choice;
-  }
-  trainingButtons.forEach(button => button.addEventListener('click', () => choose(button)));
-  approve.addEventListener('click', () => {
-    if (!choice) return;
-    trainingRuleLabel.textContent = 'Rule approved for this example';
-    applied.textContent = choice === 'photos'
-      ? 'Thanks for reaching out. Could you send a couple of photos of the damaged fence?'
-      : 'Thanks for reaching out. Could you send a couple of photos and the approximate length of the damaged section?';
-    approve.hidden = true;
-    trainingException.hidden = false;
-    applied.setAttribute('tabindex', '-1');
-    applied.focus({preventScroll:true});
-    trainingException.scrollIntoView({block:'start'});
-  });
-  reset.addEventListener('click', () => { choose(null); trainingButtons[0].focus(); });
-  trainingOptions.hidden = false;
 
   controls.addEventListener('keydown', event => {
     const i = buttons.indexOf(event.target);
