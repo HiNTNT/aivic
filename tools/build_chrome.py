@@ -45,6 +45,7 @@ EXPLORE = [
     ("/#receptionist", "AI Receptionist"),
     ("/ai-receptionist-demos/", "Receptionist demos"),
     ("/email-admin-assistant/", "Email &amp; Admin Assistant"),
+    ("/accountability-coach/", "Accountability Coach"),
     ("/#how", "How it works"),
     ("/#offer", "The Assessment"),
     ("/ai-tools/", "AI Tools"),
@@ -83,6 +84,7 @@ SUBS = {
     "services": [
         ("/ai-receptionist-demos/", "Receptionist demos"),
         ("/email-admin-assistant/", "Email &amp; Admin Assistant"),
+        ("/accountability-coach/", "Accountability Coach"),
         ("/#offer", "The Assessment"),
         ("/ai-consultant-victoria-bc/", "AI consulting"),
         ("/ai-implementation-vancouver-island/", "Implementation"),
@@ -120,6 +122,7 @@ PAGES = {
         ("local", "/ai-tools-sidney-saanich-peninsula-businesses/", "/local-ai-guides/"),
     "ai-consultant-victoria-bc/index.html": ("services", "/ai-consultant-victoria-bc/", None),
     "email-admin-assistant/index.html": ("services", "/email-admin-assistant/", None),
+    "accountability-coach/index.html": ("services", "/accountability-coach/", None),
     "ai-implementation-vancouver-island/index.html":
         ("services", "/ai-implementation-vancouver-island/", None),
     "contact/index.html": ("services", "/contact/", "/contact/"),
@@ -209,7 +212,7 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
 .hub a:focus-visible{outline-color:var(--amber,#f2a65a);outline-offset:-3px}
 
 /* ---- explore mega menu ---- */
-.sh-mega{position:absolute;top:100%;right:24px;width:min(940px,calc(100vw - 48px));display:grid;grid-template-columns:.78fr 1.6fr;gap:26px;padding:26px;background:var(--c-night);color:#fff;border-top:3px solid var(--coral,#ec6a4b);border-radius:0 0 14px 14px;box-shadow:0 30px 60px -24px rgba(4,20,18,.65)}
+.sh-mega{max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;position:absolute;top:100%;right:24px;width:min(940px,calc(100vw - 48px));display:grid;grid-template-columns:.78fr 1.6fr;gap:26px;padding:26px;background:var(--c-night);color:#fff;border-top:3px solid var(--coral,#ec6a4b);border-radius:0 0 14px 14px;box-shadow:0 30px 60px -24px rgba(4,20,18,.65)}
 .sh-mega[hidden],.sh-mobile[hidden]{display:none}
 .sh-mega-intro small{display:block;font:700 .64rem/1.5 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a)}
 .sh-mega-intro strong{display:block;margin:.9rem 0 .7rem;font:760 1.55rem/1.08 var(--c-sans);letter-spacing:-.035em}

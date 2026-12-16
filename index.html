@@ -598,7 +598,7 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
 .hub a:focus-visible{outline-color:var(--amber,#f2a65a);outline-offset:-3px}
 
 /* ---- explore mega menu ---- */
-.sh-mega{position:absolute;top:100%;right:24px;width:min(940px,calc(100vw - 48px));display:grid;grid-template-columns:.78fr 1.6fr;gap:26px;padding:26px;background:var(--c-night);color:#fff;border-top:3px solid var(--coral,#ec6a4b);border-radius:0 0 14px 14px;box-shadow:0 30px 60px -24px rgba(4,20,18,.65)}
+.sh-mega{max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;position:absolute;top:100%;right:24px;width:min(940px,calc(100vw - 48px));display:grid;grid-template-columns:.78fr 1.6fr;gap:26px;padding:26px;background:var(--c-night);color:#fff;border-top:3px solid var(--coral,#ec6a4b);border-radius:0 0 14px 14px;box-shadow:0 30px 60px -24px rgba(4,20,18,.65)}
 .sh-mega[hidden],.sh-mobile[hidden]{display:none}
 .sh-mega-intro small{display:block;font:700 .64rem/1.5 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a)}
 .sh-mega-intro strong{display:block;margin:.9rem 0 .7rem;font:760 1.55rem/1.08 var(--c-sans);letter-spacing:-.035em}
@@ -724,16 +724,17 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
           <a href="/#receptionist"><small>00</small><span>AI Receptionist</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           <a href="/ai-receptionist-demos/"><small>01</small><span>Receptionist demos</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           <a href="/email-admin-assistant/"><small>02</small><span>Email &amp; Admin Assistant</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/#how"><small>03</small><span>How it works</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/#offer"><small>04</small><span>The Assessment</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/ai-tools/"><small>05</small><span>AI Tools</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/local-ai-guides/"><small>06</small><span>Local AI Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/the-lead-leak/"><small>07</small><span>The Lead Leak</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/the-busy-tax/"><small>08</small><span>The Busy Tax</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/ai-consultant-victoria-bc/"><small>09</small><span>AI consulting</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/ai-implementation-vancouver-island/"><small>10</small><span>Implementation</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/#island"><small>11</small><span>Why AiVic</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/contact/"><small>12</small><span>Contact</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/accountability-coach/"><small>03</small><span>Accountability Coach</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#how"><small>04</small><span>How it works</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#offer"><small>05</small><span>The Assessment</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-tools/"><small>06</small><span>AI Tools</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/local-ai-guides/"><small>07</small><span>Local AI Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-lead-leak/"><small>08</small><span>The Lead Leak</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-busy-tax/"><small>09</small><span>The Busy Tax</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-consultant-victoria-bc/"><small>10</small><span>AI consulting</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-implementation-vancouver-island/"><small>11</small><span>Implementation</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#island"><small>12</small><span>Why AiVic</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/contact/"><small>13</small><span>Contact</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           </nav>
         </div>
       </div>
@@ -754,16 +755,17 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
           <a href="/#receptionist"><small>01</small><span>AI Receptionist</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           <a href="/ai-receptionist-demos/"><small>02</small><span>Receptionist demos</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           <a href="/email-admin-assistant/"><small>03</small><span>Email &amp; Admin Assistant</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/#how"><small>04</small><span>How it works</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/#offer"><small>05</small><span>The Assessment</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/ai-tools/"><small>06</small><span>AI Tools</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/local-ai-guides/"><small>07</small><span>Local AI Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/the-lead-leak/"><small>08</small><span>The Lead Leak</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/the-busy-tax/"><small>09</small><span>The Busy Tax</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/ai-consultant-victoria-bc/"><small>10</small><span>AI consulting</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/ai-implementation-vancouver-island/"><small>11</small><span>Implementation</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/#island"><small>12</small><span>Why AiVic</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a href="/contact/"><small>13</small><span>Contact</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/accountability-coach/"><small>04</small><span>Accountability Coach</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#how"><small>05</small><span>How it works</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#offer"><small>06</small><span>The Assessment</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-tools/"><small>07</small><span>AI Tools</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/local-ai-guides/"><small>08</small><span>Local AI Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-lead-leak/"><small>09</small><span>The Lead Leak</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-busy-tax/"><small>10</small><span>The Busy Tax</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-consultant-victoria-bc/"><small>11</small><span>AI consulting</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-implementation-vancouver-island/"><small>12</small><span>Implementation</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#island"><small>13</small><span>Why AiVic</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/contact/"><small>14</small><span>Contact</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </nav>
     </div>
   </div>
@@ -969,6 +971,15 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 C240 8 480 8 720 34 C960 60 1200 60 1440 30 L1440 70 L0 70 Z" fill="#0b2f2c"/></svg>
 
 <!-- ===================== PROBLEM ===================== -->
+<section id="coach-intro" aria-labelledby="coach-heading" style="background:#fff1dc;color:#093c32;padding:clamp(36px,5vw,72px) 0">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <div style="max-width:680px"><p class="eyebrow">Accountability Coach</p>
+      <h2 id="coach-heading" style="font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;margin:12px 0">Who’s calling the customer back?</h2>
+      <p>Try a morning brief, assign the callback and see what happens if it slips. Interactive demo with fictional work.</p>
+    </div>
+    <a href="/accountability-coach/" style="display:inline-flex;background:#073c32;color:white;padding:16px 22px;border-radius:14px;font-weight:800;text-decoration:none">Meet the Coach →</a>
+  </div>
+</section>
 <section class="mail-spot" id="email-admin" aria-labelledby="mail-title">
   <div class="wrap mail-layout">
     <div>

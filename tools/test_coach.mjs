@@ -1,0 +1,87 @@
+// Optional browser acceptance run: node check-ui.mjs (Python 3, Node 22+, Chrome).
+import {spawn} from 'node:child_process';
+import {mkdtempSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import assert from 'node:assert/strict';
+import {setTimeout as delay} from 'node:timers/promises';
+const tmp=mkdtempSync(tmpdir()+'/coach-'), chrome=process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+assert(existsSync('index.html'),'Missing Coach workspace');
+const srv=spawn('python3',['-B','-u','-m','http.server','0','--bind','127.0.0.1']);
+const browser=spawn(chrome,['--headless','--disable-background-networking','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+tmp+'/profile','about:blank'],{stdio:'ignore'});
+let base='',ws,startup='';
+srv.stdout.on('data',b=>{
+ if(base)return;
+ startup+=b;
+ const port=startup.match(/port (\d+)\s/);
+ if(port)base='http://127.0.0.1:'+port[1]+'/';
+});srv.stderr.resume();
+async function until(test,msg){for(let i=0;i<100;i++){if(await test())return;await delay(60)}throw Error(msg)}
+try {
+ await until(()=>base&&existsSync(tmp+'/profile/DevToolsActivePort'),'Startup failed');
+ const port=readFileSync(tmp+'/profile/DevToolsActivePort','utf8').split('\n')[0];
+ const page=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=>t.type==='page');
+ ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(resolve=>ws.onopen=resolve);
+ const pending=new Map(),errors=[];let n=0;
+ ws.onmessage=({data})=>{const m=JSON.parse(data);if(m.id){pending.get(m.id)(m);pending.delete(m.id)}if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.method==='Network.requestWillBeSent'&&m.params.documentURL.includes('/accountability-coach/demo/')&&!m.params.request.url.startsWith('data:')&&m.params.type!=='Document')errors.push(m.params.request.url)};
+ const send=(method,params={})=>new Promise((resolve,reject)=>{pending.set(++n,m=>m.error?reject(Error(m.error.message)):resolve(m.result));ws.send(JSON.stringify({id:n,method,params}))});
+ async function js(expression){const r=await send('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception.description);return r.result.value}
+ const click=async s=>{const q=`document.querySelector(${JSON.stringify(s)})`;await until(()=>js(`${q}?.getClientRects().length && !${q}.disabled`),s);await js(`${q}.click()`)};
+ const wait=exp=>until(()=>js(exp),exp);
+ for(const d of ['Runtime','Network','Page'])await send(d+'.enable');
+ await send('Network.setBlockedURLs',{urls:['https://*','http://localhost/*']});
+ await send('Network.setCacheDisabled',{cacheDisabled:true});
+ const pagePath='accountability-coach/',demo=pagePath+'demo/';
+ const size=async width=>{await send('Emulation.setDeviceMetricsOverride',{width,height:width<700?844:920,deviceScaleFactor:1,mobile:width<700});await delay(80)};
+ const nav=async path=>{await send('Page.navigate',{url:base+path});await wait(`location.href===${JSON.stringify(base+path)}&&document.readyState==='complete'`)};
+ const snap=async name=>{if(process.env.SHOTS){await delay(150);writeFileSync(process.env.SHOTS+'/'+name+'.png',Buffer.from((await send('Page.captureScreenshot')).data,'base64'))}};
+ const fit=async ()=>assert(await js('document.documentElement.scrollWidth<=innerWidth'),'overflow '+await js('location.href'));
+ for(const w of [1440,390]){
+   await size(w);await nav('');await click(w>1180?'[data-explore-toggle]':'[data-mobile-toggle]');
+   await click((w>1180?'#sh-mega':'#sh-mobile')+' a[href="/accountability-coach/"]');
+   await wait(`location.pathname==='/accountability-coach/'&&document.readyState==='complete'`);await fit();await snap('landing-'+w);
+   assert(await js(`document.querySelector('.ac-action').getBoundingClientRect().bottom<innerHeight`));
+   await click('details summary');assert(await js(`document.querySelector('details').open`));
+ }
+ await nav('');await click('#coach-intro a');await wait(`location.pathname==='/accountability-coach/'`);
+ await nav('ai-consultant-victoria-bc/');await click('.service-quicklinks [href="/accountability-coach/"]');await wait(`location.pathname==='/accountability-coach/'`);
+ for(const w of [320,390,768,1024,1440]){await size(w);await fit()}
+ console.log('PASS: homepage, desktop Explore, mobile drawer, services, FAQ, five widths');
+ if(!process.env.LANDING_ONLY){
+ await click('.ac-lead .ac-action');await wait(`location.hash==='#briefing' && document.querySelector('#guide')?.innerText.includes('Good morning')`);
+ await click('#guide [data-op=take]');await click('#cancel');assert(await js(`record('fence').owner==='Unassigned'`));
+ await click('#guide [data-op=take]');await click('#confirm');await click('#guide [data-op=delegate]');await click('#confirm');
+ await click('#nextBrief');await click('#guide [data-op=remind]');await click('#confirm');await click('#nextBrief');await click('#nextBrief');await click('#saveRecap');
+ await wait(`document.querySelector('#recap').innerText.includes('11:30')`);
+ const savedTime=await js('state.clock.label');
+ await click('[data-email=followup]');await click('#confirm');await wait(`document.querySelector('#brief').innerText.includes('9:15')`);
+ await click('#evening');await click('#confirm');await wait(`document.querySelector('#dayReview').innerText.includes('Jordan')`);
+ assert.deepEqual(await js(`state.history.filter(h=>['expired','checkpoint','miss'].includes(h.op)).map(h=>h.minute).reverse()`),[555,601,690,721]);
+ await click('#morning');await click('#confirm');await wait(`document.querySelector('#headline').innerText.includes('2 overdue')`);
+ await click('#brief [data-op=reschedule]');await js(`document.querySelector('#reason').value='<b>test</b>'`);await click('#confirm');await wait(`document.querySelector('#history').innerText.includes('<b>test</b>')`);assert(await js(`!document.querySelector('#history b')`));
+ await click('#morning');await click('#confirm');await wait(`document.querySelector('#advice').innerText.includes('repeated delays')`);
+ assert(await js(`document.querySelector('#recap summary').textContent.endsWith(${JSON.stringify(savedTime)})`),'recap must retain the original practice time');
+ assert.deepEqual(await js('insights(state).missed'),[], 'Tuesday target missed before Wednesday');
+ await click('#backlog');await click('#confirm');await wait(`document.querySelector('#advice').innerText.includes('8,450')`);await click('#score summary');
+ await js(`document.querySelector('#score').scrollIntoView()`);await snap('dashboard');
+ for(const w of [320,390,768,1024,1440]){await size(w);await fit()}
+ await click('#resetDemo');await click('#confirmReset');await wait(`document.querySelector('#headline')?.innerText.includes('3 open') && document.querySelector('#badge')?.hidden`);
+ assert(await js(`!document.querySelector('#history').innerText.includes('test') && !document.querySelector('#advice').innerText.includes('8,450')`));
+ const ask=async(q,part)=>{await js(`document.querySelector('#question').value=${JSON.stringify(q)};document.querySelector('#ask').requestSubmit()`);await wait(`document.querySelector('#chat .answer:last-child')?.innerText.includes(${JSON.stringify(part)})`)};
+ await click('[data-email=snow]');await click('[data-email=snow]');assert.equal(await js(`state.unread`),1);
+ await click('[data-email=bill]');await click('#launcher');await wait(`selected==='bill' && state.unread===1`);
+ await ask('What if $7,250 arrives late?','24,250');await click('#panel [data-op=slip]');await click('#confirm');await wait(`document.querySelector('#selected').innerText.includes('26,500')`);
+ await click('#close');await click('#launcher');await ask('What if clearing takes 23 minutes?','3 min short');await click('#panel [data-op=queue]');await click('#confirm');await click('#panel [data-op=reroute]');await click('#confirm');await wait(`record('snow').status==='Blocked'`);
+ await click('#close');await click('[data-email=lunch]');await click('#launcher');await click('#panel [data-op=reserve]');await click('#cancel');assert(await js(`record('lunch').actions.includes('reserve')`));await click('#panel [data-op=reserve]');await click('#confirm');await wait(`record('lunch').detail.includes('No invitation')`);await ask('Was Alex invited?','invitation');
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});await wait(`document.activeElement.id==='launcher'`);
+ await send('Network.setCacheDisabled',{cacheDisabled:false});
+ for(const key of ['snow','bill','lunch','evening']){
+   await size(390);await nav(pagePath);await click(`main a[href$="#${key}"]`);
+   if(key==='evening'){await wait(`document.querySelector('#review')?.open`);await click('#confirm');await wait(`!document.querySelector('#dayReview').hidden`)}
+   else{await wait(`document.querySelector('#panel') && !document.querySelector('#panel').hidden && selected==='${key}'`);await snap(key);assert(await js(`document.querySelector('#panel').scrollWidth<=document.querySelector('#panel').clientWidth`))}
+   await fit();
+ }
+ await nav(demo);await wait(`!!document.querySelector('#brief [data-op=take]')`);await snap('phone');await click('#startBrief');await snap('brief');
+ console.log('PASS: public dialogue, delegation, checkpoint, recap, F-17, evening, revision, repeated miss, backlog, dashboard, reset, duplicate alerts, cash, dispatch, reservation without invite, focus, deep links');
+ }
+ assert.deepEqual(errors,[]);
+} finally {ws?.close();browser.kill();srv.kill()}
