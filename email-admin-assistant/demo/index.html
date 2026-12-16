@@ -5,8 +5,19 @@ main.wrap{display:grid;grid-template-columns:minmax(290px,32%) minmax(0,1fr);gap
 [hidden]{display:none!important}#quote-panel input{font:inherit;font-size:1rem;font-weight:500;background:#fff;color:#12392f;display:block;min-width:0;width:100%;margin:4px 0 12px;border:1px solid #91ac9e;border-radius:8px;padding:10px}#quote-panel label{font-size:.84rem;display:block;margin-top:10px}.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}#total{font-size:1.25rem}#details,#sent-copy{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:12px}#quote{background:#ffbb75;border-color:#ebac69;color:#232e25}#quote:hover{background:#ffce98}#receipt:focus{outline:2px solid #19725d}#remove{font-size:.8rem}#quote-panel input:focus-visible{outline:3px solid #ba5827}
 #availability{min-width:0;border:0;margin:14px 0;padding:0}#availability legend{font-weight:750;padding:0}#availability .actions{margin-top:8px}#availability button[aria-pressed=true]{background:#075344;color:white}#availability button[data-availability=no][aria-pressed=true]{background:#983621}#availability button[data-availability=check][aria-pressed=true]{background:#ffbc75;color:#162b24}@media(max-width:500px){#availability .actions{display:grid;grid-template-columns:1fr 1fr}#availability button:last-child{grid-column:1/-1}}
 #schedule .prices{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}#schedule label{font-size:.85rem;min-width:0}#schedule input{font:inherit;font-weight:500;font-size:1rem;display:block;min-width:0;width:100%;box-sizing:border-box;background:white;color:#14332b;border:1px solid #9bb6a7;border-radius:8px;padding:8px;margin-top:5px;min-height:44px}#agenda{margin:8px;font-size:.85rem}#agenda button{padding:4px 8px;font-size:.76rem}#proposal:before{content:'Included in reply · ';font-weight:750}#proposal[hidden]{display:none}#calendar-add:not(:disabled){background:#075344;color:white}@media(max-width:540px){#schedule .prices{grid-template-columns:minmax(0,1fr)}}
+#email-preview{width:min(92vw,620px);max-height:88dvh;border:none;border-radius:18px;padding:clamp(16px,4vw,30px);color:#103930;background:#fffdf8;overflow-wrap:anywhere;box-shadow:0 24px 80px #001f1955}
+#email-preview::backdrop{background:#032923ba}body:has(#email-preview[open]){overflow:hidden}
+#preview-body{white-space:pre-wrap;padding:18px 0;border-block:1px solid #cfded4;margin:16px 0;line-height:1.6}#preview{color:#075344;border-color:#227360}
 </style></head><body><header><div class="wrap"><nav aria-label="Demo controls"><div class="brand"><img src="data:image/webp;base64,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" alt="" width="40" height="40">AiVic <small>Email &amp; Admin Assistant</small></div><button id="inbox">Inbox · 20</button><button id="reset">↺ Replay</button></nav><div class="top"><div><div class="label">Langford, BC · Sample inbox</div><h1>Westshore <span>Snow &amp; Yard</span></h1></div><div class="stages" aria-label="Walkthrough"><button data-go="SNOW-01">1. Coach</button><button data-go="SNOW-20">2. Draft</button><button data-go="SNOW-09">3. Review</button></div></div><p>Fictional messages. Send and quotes are simulated. No email, call or booking leaves this demo.</p></div></header>
 <main class="wrap"><aside aria-label="Message worklist"><div class="filters"><div class="row"><h2>Inbox</h2><span id="count"></span></div><label class="sr" for="filter">Filter inbox</label><select id="filter"></select></div><div class="box" id="agenda" hidden></div><div id="rows"></div></aside><article id="reader" tabindex="-1"></article></main><footer class="wrap">The guided onboarding call targets 15–30 representative emails in about 15 minutes. Complex threads may take longer.</footer><div class="sr" role="status" id="live"></div>
+<dialog id="email-preview" aria-labelledby="preview-title">
+  <div class="row"><strong class="label">Email preview</strong><span class="badge">Simulation only</span></div>
+  <h2 id="preview-title"></h2>
+  <p class="by"><b>From:</b> Westshore Snow &amp; Yard · <span id="preview-from"></span><br><b>To:</b> <span id="preview-to"></span></p>
+  <div id="preview-body"></div>
+  <p class="hint" id="preview-note"></p>
+  <div class="actions"><button id="back-edit" autofocus>Back to editing</button><button id="preview-send" class="primary">Send</button></div>
+</dialog>
 <script type="application/json" id="messages">[
   {
     "id": "SNOW-01",
@@ -319,7 +330,7 @@ function toggleQuote(open){
 }
 function refreshButtons(){
   const n=num(current),t=times[n],incomplete=availability[n]==='yes'&&t&&!!t.day!==!!t.time,blocked=incomplete||!$('draft').value.trim()||$('quote-panel')?.hidden===false;
-  $('save').disabled=blocked;$('send').disabled=blocked||!!pending(n)||!!($('day')&&stamp(n)&&!holds[n]&&$('calendar-add').disabled);
+  $('preview').disabled=blocked;$('save').disabled=blocked;$('send').disabled=blocked||!!pending(n)||!!($('day')&&stamp(n)&&!holds[n]&&$('calendar-add').disabled);
   if($('attachment')){
     $('attachment').hidden=!quotes[n];$('details').textContent=quotes[n]?formatQuote(quotes[n]):'';
     $('quote').textContent=quotes[n]?'Edit quote':'Generate quote';
@@ -330,15 +341,28 @@ function attachQuote(q){
   toggleQuote(false);$('state').textContent=state(n);rows();
   $('draft-status').textContent=q?'Sample quote attached · Not sent':'Quote removed · Not sent';
 }
+function compose(n){
+  return [$('draft').value.trim(),proposal(n),quotes[n]?formatQuote(quotes[n]):''].filter(Boolean).join('\n\n');
+}
+function showPreview(n){
+  $('preview-title').textContent='Re: '+current.subject;
+  $('preview-from').textContent=current.to;
+  $('preview-to').textContent=current.sender+' · '+current.from;
+  $('preview-body').textContent=compose(n);
+  $('preview-send').disabled=$('send').disabled;
+  $('preview-note').textContent=pending(n)?'Add owner guidance before sending.':$('send').disabled?'Choose a time without a calendar conflict.':'Send updates this demo only. No real email will be delivered.';
+  $('email-preview').showModal();
+  $('email-preview').scrollTop=0;
+}
 function sendDemo(n){
   if(sent[n]||pending(n)||!$('draft')||!$('draft').value.trim()||$('send').disabled)return;
-  sent[n]=$('draft').value.trim()+(proposal(n)?'\n\n'+proposal(n):'')+(quotes[n]?'\n\n'+formatQuote(quotes[n]):'');
+  sent[n]=compose(n);
   render();$('receipt').focus();$('live').textContent='Simulated send complete. No email left the demo.';
 }
 function work(m){const n=num(m);
 if(sent[n])return `<section class="box" id="receipt" tabindex="-1"><h3>Sent to ${m.sender} · Simulation</h3><p class="hint">No email was delivered. ${availability[n]==='no'?'Request declined.':'Follow up in two business days if there’s no reply.'}</p><div class="paper" id="sent-copy"></div>${n===20?'<button id="next" data-go="SNOW-09">Review Alex’s exception →</button>':''}</section>`+question(n);
 if(m.category==='spam')return '<div class="box warn"><h3>Suspected spam</h3>No reply draft. No links opened.</div>';if(m.category==='bill')return `<div class="box ${n===13?'warn':''}"><h3>Bookkeeping · ${n===13?'Independent verification required':'Verify invoice'}</h3>${n===13?'CFS-883 · CAD $312.40 · January 20. Call the supplier using a number already on file. Do not use payment details from this message.':'HES-1048 · CAD $486.70 · January 15. Match against purchase records.'}<p>No payment or reply initiated.</p></div>`;
-return `<section class="box"><div class="label">${n===20?(approved?'Approved rule applied':'No rule applied · General reply'):questions[n]?'Preliminary acknowledgment':'Review before sending'}</div>${n===20?`<p class="hint">${approved?rules[approved]:'No feedback has been applied. Check the missing details yourself.'}</p>`:''}${service[n]?options(n):''}${availability[n]==='yes'?calendarFields():''}<label for="draft">Gmail draft · Simulation</label><textarea rows="5" id="draft" maxlength="1500"></textarea><p class="paper" id="proposal" hidden></p><p class="hint" id="draft-status" role="status">${state(n)} · Not sent</p><div class="actions"><button class="primary" id="send" aria-describedby="send-info">Send</button><button id="save">Save draft</button>${sampleRates[n]&&availability[n]!=='no'?'<button id="quote" aria-expanded="false" aria-controls="quote-panel">Generate quote</button>':''}</div>
+return `<section class="box"><div class="label">${n===20?(approved?'Approved rule applied':'No rule applied · General reply'):questions[n]?'Preliminary acknowledgment':'Review before sending'}</div>${n===20?`<p class="hint">${approved?rules[approved]:'No feedback has been applied. Check the missing details yourself.'}</p>`:''}${service[n]?options(n):''}${availability[n]==='yes'?calendarFields():''}<label for="draft">Gmail draft · Simulation</label><textarea rows="5" id="draft" maxlength="1500"></textarea><p class="paper" id="proposal" hidden></p><p class="hint" id="draft-status" role="status">${state(n)} · Not sent</p><div class="actions"><button id="preview" aria-haspopup="dialog" aria-controls="email-preview">Preview email</button><button class="primary" id="send" aria-describedby="send-info">Send</button><button id="save">Save draft</button>${sampleRates[n]&&availability[n]!=='no'?'<button id="quote" aria-expanded="false" aria-controls="quote-panel">Generate quote</button>':''}</div>
 <p id="send-info" class="hint">${pending(n)?'Add owner guidance below to unlock Send. ':''}Demo only · No real email is sent.</p>
 ${sampleRates[n]&&availability[n]!=='no'?quotePanel():''}<div class="actions">${n===20?'<button id="next" data-go="SNOW-09">Review Alex’s exception →</button>':''}</div></section>`+question(n)}
 function render(){const m=current,n=num(m);rows();agenda();document.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===m.id?'step':'false'));
@@ -371,6 +395,9 @@ case 'quote':toggleQuote($('quote-panel').hidden);break;
 case 'cancel-quote':toggleQuote(false);break;
 case 'attach':{const q=calculation();if(q)attachQuote(q);break}
 case 'remove':attachQuote(null);break;
+case 'preview':showPreview(n);break;
+case 'back-edit':$('email-preview').close();break;
+case 'preview-send':$('email-preview').close();sendDemo(n);break;
 case 'send':sendDemo(n);break;
 case 'save':if(!$('draft').value.trim())return;saved[n]=edits[n]=$('draft').value;$('state').textContent=state(n);$('draft-status').textContent='Draft saved · Still open · Not sent';rows();break;
 case 'note':resolve(n,$('answer').value);break;
