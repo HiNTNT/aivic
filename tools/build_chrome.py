@@ -44,6 +44,7 @@ TOP_NAV = [
 EXPLORE = [
     ("/#receptionist", "AI Receptionist"),
     ("/ai-receptionist-demos/", "Receptionist demos"),
+    ("/email-admin-assistant/", "Email &amp; Admin Assistant"),
     ("/#how", "How it works"),
     ("/#offer", "The Assessment"),
     ("/ai-tools/", "AI Tools"),
@@ -81,6 +82,7 @@ SUBS = {
     ],
     "services": [
         ("/ai-receptionist-demos/", "Receptionist demos"),
+        ("/email-admin-assistant/", "Email &amp; Admin Assistant"),
         ("/#offer", "The Assessment"),
         ("/ai-consultant-victoria-bc/", "AI consulting"),
         ("/ai-implementation-vancouver-island/", "Implementation"),
@@ -117,7 +119,7 @@ PAGES = {
     "ai-tools-sidney-saanich-peninsula-businesses/index.html":
         ("local", "/ai-tools-sidney-saanich-peninsula-businesses/", "/local-ai-guides/"),
     "ai-consultant-victoria-bc/index.html": ("services", "/ai-consultant-victoria-bc/", None),
-    "email-admin-assistant/index.html": ("services", "/ai-consultant-victoria-bc/", None),
+    "email-admin-assistant/index.html": ("services", "/email-admin-assistant/", None),
     "ai-implementation-vancouver-island/index.html":
         ("services", "/ai-implementation-vancouver-island/", None),
     "contact/index.html": ("services", "/contact/", "/contact/"),
