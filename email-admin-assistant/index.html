@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Preview AiVic’s Email & Admin Assistant for local service businesses. See how it flags enquiries, prepares replies and keeps follow-ups in view.">
+<title>Email &amp; Admin Assistant | AiVic</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #14332b;
+    --muted: #485d54;
+    --paper: #f8f8f1;
+    --white: #fffefa;
+    --line: #d7ddd3;
+    --soft: #ebf1e8;
+    --accent: #fbc185;
+    --accent-text: #41270e;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.55 system-ui, sans-serif; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.02; letter-spacing: -.06em; text-wrap: balance; }
+  h1 { font-size: clamp(3.35rem, 5.6vw, 6.35rem); }
+  h2 { font-size: clamp(2.5rem, 4.8vw, 4.3rem); }
+  h3 { font-size: 1.14rem; line-height: 1.25; }
+  a { color: inherit; }
+  button { font: inherit; }
+  a, button, summary { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid #a95021; outline-offset: 4px; }
+  .wrap { max-width: 1260px; margin: auto; padding-inline: clamp(20px, 5.2vw, 72px); }
+  .skip { position: absolute; left: 1rem; top: 1rem; transform: translateY(-220%); z-index: 3; background: var(--white); padding: .75rem; }
+  .skip:focus { transform: none; }
+
+
+
+
+
+
+
+  .eyebrow { font-weight: 730; text-transform: uppercase; letter-spacing: .115em; font-size: .72rem; }
+  .button { display: inline-flex; gap: 14px; justify-content: center; align-items: center; padding: .74rem 1.16rem; min-height: 47px; border: 1px solid transparent; border-radius: 9px; background: var(--accent); color: var(--accent-text); font-weight: 760; text-decoration: none; cursor: pointer; }
+  .button:hover { background: #ffd4a7; }
+  .button.dark { background: var(--ink); color: var(--white); }
+  .button.dark:hover { background: #285145; }
+  .button.outline { background: transparent; border-color: var(--line); color: var(--ink); }
+  .button.outline:hover { background: var(--soft); }
+  .mail-hero { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(26px, 4.5vw, 72px); padding-block: clamp(58px, 8vw, 106px); }
+  .mail-hero .eyebrow { margin-bottom: 15px; }
+  .mail-hero h1 { text-wrap: initial; }
+  .mail-hero h1 em { color: #416652; font-weight: 400; }
+  .lede { font-size: clamp(1.04rem, 1.5vw, 1.24rem); max-width: 39ch; margin: 22px 0 26px; color: var(--muted); }
+  .local { margin-top: 18px; color: var(--muted); font-size: .85rem; }
+  .demo { background: #15392f; color: var(--white); border-radius: var(--radius); padding: clamp(14px, 2.6vw, 28px); box-shadow: 0 18px 55px #14332b16; scroll-margin: 24px; min-width: 0; }
+  .demo-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .demo-top .eyebrow { letter-spacing: .09em; }
+  .sample { font-size: .76rem; color: #d5e6dc; }
+  .controls { display: flex; gap: 6px; margin-bottom: 12px; }
+  .controls button { cursor: pointer; color: #edf7ef; background: transparent; min-height: 44px; padding: 5px 9px; border: 1px solid #739488; border-radius: 7px; font-size: .82rem; flex: 1; }
+  .controls button:hover { background: #285748; }
+  .controls button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 750; }
+  .demo :focus-visible { outline-color: #ffce9d; }
+  .example { background: var(--white); color: var(--ink); border-radius: 13px; padding: clamp(14px, 2.3vw, 24px); min-height: 300px; }
+  .controls[hidden], .example[hidden] { display: none; }
+  .example-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
+  .example-head h3 { margin-top: 5px; font-size: clamp(1rem, 2.1vw, 1.36rem); }
+  .tag { background: #f5e7d7; color: #643e1d; font-size: .71rem; font-weight: 760; border-radius: 100px; padding: 4px 8px; white-space: nowrap; }
+  .sender { font-size: .77rem; color: var(--muted); }
+  .note { padding: 11px 0; border-top: 1px solid var(--line); font-size: .89rem; }
+  .note strong { display: block; margin-bottom: 3px; font-size: .78rem; }
+  .next-action { padding: 10px 12px; background: var(--soft); border-radius: 8px; font-size: .82rem; margin-top: 4px; }
+  .demo-status { display: block; margin-top: 10px; min-height: 1.5em; font-size: .78rem; color: #d5e6dc; }
+  .band { background: var(--soft); border-block: 1px solid var(--line); }
+  .section { padding-block: clamp(55px, 8vw, 102px); }
+  .section-head { margin-bottom: clamp(25px, 4vw, 45px); }
+  .section-head > p { margin-top: 12px; color: var(--muted); max-width: 53ch; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .feature { background: var(--white); padding: clamp(21px, 3vw, 35px); }
+  .feature h3 { margin-bottom: 10px; }
+  .feature p, .steps p { color: var(--muted); }
+  .workflow { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 90px); }
+  .workflow .section-head { margin-bottom: 0; }
+  .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+  .steps li { position: relative; counter-increment: step; border-top: 1px solid var(--line); padding: 17px 0 17px 49px; }
+  .steps li:last-child { border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 16px; width: 33px; height: 33px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-weight: 750; }
+  .steps h3 { margin-bottom: 6px; }
+  .faq { max-width: 840px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 720; }
+  details p { color: var(--muted); padding: 0 0 17px 17px; }
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; gap: 20px; justify-content: space-between; align-items: center; padding-block: 23px; }
+  footer p { color: var(--muted); font-size: .85rem; }
+  @media (max-width: 850px) {
+    .mail-hero, .workflow { grid-template-columns: 1fr; }
+    .mail-hero { gap: 32px; }
+    .demo { max-width: 630px; width: 100%; }
+  }
+  @media (max-width: 630px) {
+
+
+
+    .features { grid-template-columns: 1fr; }
+    .example { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  .skip{z-index:100}.site-header a,.hub a{text-decoration:none}
+  .mail-cover{background:radial-gradient(ellipse at 85% 22%,#195b4c,transparent 58%),#032620;color:#fffbf1;border-bottom:5px solid #ef704d}
+  .mail-hero{padding-block:clamp(38px,5vw,74px);max-width:1216px;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr)}
+  .mail-hero>div>.eyebrow{color:#ffbc77;display:flex;align-items:center;gap:10px;font-size:.8rem}
+  .mail-hero h1{font-size:clamp(3rem,5.1vw,4.65rem);font-weight:800;line-height:1.02;letter-spacing:-.055em}
+  .mail-hero h1 em{display:block;color:#ffb266;font-weight:800;font-style:normal}
+  .mail-hero .lede{color:#f0f6ee;line-height:1.48;font-size:clamp(1rem,1.4vw,1.15rem)}.mail-hero .local{color:#c5ddd4;max-width:47ch}
+  .mail-hero .button.dark{background:#ff825e;color:#142a24;font-weight:800;text-decoration:none;padding:14px 25px}.mail-hero .button.dark:hover{background:#ffb266}
+  .mail-cover :focus-visible{outline-color:#ffcd8d}.mail-hero .demo{border:1px solid #ffffff42;background:#0d4037;box-shadow:0 25px 54px #00151061,0 -6px 0 -2px #fcb975;min-width:0}
+  .demo .eyebrow{margin:0;font-size:.78rem}.demo .sample{color:#fff1d4}.controls button{flex:1;line-height:1.25;font-size:.86rem}
+  .demo .example-head{flex-wrap:wrap}.demo .note{font-size:.942rem}.demo .next-action{font-weight:700}.demo .demo-status{color:#e0f3e9}
+  .mail-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:23px;font-size:.86rem;font-weight:700}.mail-links a{text-underline-offset:5px}
+  .band{background:#f7f0e4}.band .features article{border-top:3px solid #e26947}.workflow h2,.band h2{font-size:clamp(2.2rem,4vw,3.5rem)}
+  .foot-inner{max-width:1120px}.foot-brand{display:flex;align-items:center;font-weight:800;font-size:1.4rem;gap:10px}.foot-brand-logo{width:54px}.foot-meta{font-size:.84rem;max-width:650px}.foot-meta a{text-underline-offset:3px}
+  @media(max-width:900px){.mail-hero{grid-template-columns:1fr}.mail-hero .demo{max-width:none}.mail-hero h1{font-size:clamp(2.55rem,8vw,4rem)}.mail-hero .lede{max-width:52ch}.foot-inner{flex-wrap:wrap}}
+  @media(max-width:520px){.mail-hero{padding-inline:16px}.mail-hero .demo{padding:12px}.controls button{font-size:.78rem;padding:4px}.mail-hero .mail-links{gap:14px;font-size:.79rem}.mail-hero .sample{font-size:.71rem}.demo .eyebrow{font-size:.7rem}.mail-hero h1{font-size:clamp(2.32rem,10vw,3.3rem)}.demo-top{flex-wrap:wrap}.demo .tag{font-size:.68rem}}
+</style>
+<link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4fe2050ea4a6">
+<link rel="manifest" href="/site.webmanifest?v=4fe2050ea4a6">
+<style id="aivic-chrome">
+/* ===== AiVic shared chrome + type layer (generated by tools/build_chrome.py) ===== */
+:root{--c-sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--c-mono:'Space Mono','Courier New',monospace;--c-night:#071f1d;--c-pine:#123f39;--c-coral-ink:#b83f22}
+html{scroll-padding-top:96px}
+html.sh-lock{overflow:hidden}
+body{font-family:var(--c-sans)}
+
+/* type: Manrope headings, Space Mono labels */
+h1,h2,h3{font-family:var(--c-sans);font-weight:760;letter-spacing:-.04em;line-height:1.06}
+h3{font-weight:740;letter-spacing:-.022em;line-height:1.2}
+.hero h1{font-size:clamp(2rem,4.2vw,3.3rem);max-width:21ch}
+.tools-hero .hero h1{max-width:24ch}
+.article-hero h1{font-size:clamp(1.9rem,3.9vw,3.05rem);max-width:24ch}
+.contact-hero h1{font-size:clamp(2rem,4.2vw,3.2rem)}
+h2.title{font-size:clamp(1.7rem,2.95vw,2.5rem)}
+.final h2,.cta h2{font-size:clamp(1.8rem,3.3vw,2.7rem)}
+.final h2{max-width:20ch}
+.prob-card h3,.step h3{font-size:1.08rem}
+.rung h3{font-size:1.18rem}
+.card h3{font-size:1.2rem}
+.guarantee h3{font-size:1.28rem}
+.contact-card h3{font-size:1.1rem}
+.tool-card h3{font-size:clamp(1.25rem,1.9vw,1.6rem)}
+.ps-text{font-size:1.1rem;line-height:1.18;letter-spacing:-.02em}
+.winner strong{font-size:1.12rem;line-height:1.18;letter-spacing:-.02em}
+.price-tag .amt{letter-spacing:-.05em;font-weight:760}
+.island .stat .n{font-size:1.9rem;letter-spacing:-.04em;font-weight:760}
+.stat-card .n{font-size:2.2rem;letter-spacing:-.04em;font-weight:760}
+.rung .price{font-size:1rem;letter-spacing:-.01em}
+.eyebrow,.hero-kicker,.rung .tag,.tool-category,.ps-label,.step .tm{font-family:var(--c-mono);letter-spacing:.1em}
+.eyebrow{font-size:.7rem;font-weight:700}
+.hero-kicker{font-size:.7rem;font-weight:700;text-transform:uppercase}
+.step .tm{font-size:.68rem;letter-spacing:.04em}
+.step .num,.tool-rank{font-family:var(--c-mono)}
+.tool-rank{font-size:1.05rem}
+
+/* the header no longer overlays the hero, so heroes need less top padding */
+.hero{min-height:clamp(480px,70vh,760px)}
+.hero-content{padding-top:52px;padding-bottom:72px}
+.hero .lead{font-size:clamp(1.02rem,1.35vw,1.16rem);max-width:56ch;margin:1.3rem 0 1.8rem}
+.hero-badge{margin-bottom:1.3rem}
+/* .hero-content sits on the same element as .wrap and used to zero its side padding,
+   leaving hero text flush against the screen edge below ~1170px */
+.hero-content.wrap{padding-left:24px;padding-right:24px}
+.article-hero{min-height:clamp(420px,58vh,680px)}
+.article-hero .hero-content{padding-top:80px;padding-bottom:70px}
+.contact-hero{padding:88px 0 80px}
+
+/* homepage "Local AI help" cards (classes existed in markup with no styles) */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.p-card{display:flex;flex-direction:column;border:1px solid var(--line,#e6ddcd);border-radius:var(--radius,22px);padding:1.9rem;box-shadow:var(--shadow-sm)}
+.p-card h3{font-size:1.18rem;margin-bottom:.6rem}
+.p-card p{font-size:.98rem;flex:1}
+.p-card a{display:inline-block;margin-top:1.1rem}
+@media(max-width:820px){.problem-grid{grid-template-columns:1fr}}
+
+/* ---- header ---- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(248,244,236,.95);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(18,33,29,.14);color:var(--ink,#12211d);font-family:var(--c-sans)}
+.sh-inner{position:relative;max-width:1120px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;gap:1.1rem}
+.sh-brand{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.22rem;letter-spacing:-.03em;color:var(--ink,#12211d)}
+.sh-tile{display:flex;align-items:center;height:46px}
+.sh-tile img{display:block;width:58px;height:auto}
+footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-box;padding:5px;background:#fff;border-radius:8px}
+.sh-nav{display:flex;align-items:stretch;gap:1.1rem;margin-left:auto;height:100%}
+.sh-nav>a,.sh-explore>button{position:relative;display:flex;align-items:center;gap:.35rem;height:100%;font:650 .875rem/1 var(--c-sans);color:var(--ink,#12211d);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.sh-nav>a::after,.sh-explore>button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--coral,#ec6a4b);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.sh-nav>a:hover::after,.sh-nav>a.is-active::after,.sh-explore>button:hover::after,.sh-explore>button[aria-expanded="true"]::after{transform:scaleX(1)}
+.sh-nav>a.is-active,.sh-explore>button[aria-expanded="true"]{color:var(--c-coral-ink)}
+.sh-explore{display:flex;height:100%}
+.sh-chev{width:10px;height:6px;color:var(--c-coral-ink);transition:transform .2s ease}
+.sh-explore>button[aria-expanded="true"] .sh-chev{transform:rotate(180deg)}
+.sh-actions{display:flex;align-items:center;gap:.6rem}
+.sh-call,.sh-book{display:inline-flex;align-items:center;gap:.55rem;height:46px;padding:0 .8rem;border-radius:8px;border:1.5px solid var(--deep,#0b2f2c);font:800 .86rem/1 var(--c-sans);white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.sh-call{color:var(--deep,#0b2f2c)}
+.sh-call:hover{background:var(--deep,#0b2f2c);color:#fff}
+.sh-book{background:var(--deep,#0b2f2c);color:#fff}
+.sh-book svg{width:13px;height:13px;color:var(--amber,#f2a65a)}
+.sh-book:hover{background:var(--c-coral-ink);border-color:var(--c-coral-ink)}
+.sh-book:hover svg{color:#fff}
+.site-header a:focus-visible,.site-header button:focus-visible,.hub a:focus-visible{outline:2px solid var(--coral,#ec6a4b);outline-offset:3px}
+.hub a:focus-visible{outline-color:var(--amber,#f2a65a);outline-offset:-3px}
+
+/* ---- explore mega menu ---- */
+.sh-mega{position:absolute;top:100%;right:24px;width:min(940px,calc(100vw - 48px));display:grid;grid-template-columns:.78fr 1.6fr;gap:26px;padding:26px;background:var(--c-night);color:#fff;border-top:3px solid var(--coral,#ec6a4b);border-radius:0 0 14px 14px;box-shadow:0 30px 60px -24px rgba(4,20,18,.65)}
+.sh-mega[hidden],.sh-mobile[hidden]{display:none}
+.sh-mega-intro small{display:block;font:700 .64rem/1.5 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a)}
+.sh-mega-intro strong{display:block;margin:.9rem 0 .7rem;font:760 1.55rem/1.08 var(--c-sans);letter-spacing:-.035em}
+.sh-mega-intro p{font-size:.92rem;line-height:1.55;color:rgba(255,255,255,.72)}
+.sh-mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);align-self:start}
+.sh-mega-grid a{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n n" "t a";gap:.6rem .8rem;padding:1rem 1.1rem 1.05rem;background:#0b2a27;transition:background .15s ease}
+.sh-mega-grid a:hover{background:var(--c-pine)}
+.sh-mega-grid small{grid-area:n;font:700 .62rem/1 var(--c-mono);letter-spacing:.08em;color:var(--amber,#f2a65a)}
+.sh-mega-grid span{grid-area:t;font:740 .96rem/1.2 var(--c-sans);letter-spacing:-.01em}
+.sh-mega-grid svg{grid-area:a;width:14px;height:14px;align-self:center;color:var(--coral,#ec6a4b)}
+
+/* ---- mobile menu ---- */
+.sh-burger{display:none;margin-left:auto;align-items:center;gap:.7rem;height:46px;padding:0 .95rem;border:0;border-radius:8px;background:var(--deep,#0b2f2c);color:#fff;font:800 .82rem/1 var(--c-sans);cursor:pointer}
+.sh-burger i{display:block;width:20px;height:2px;margin-top:-6px;background:var(--amber,#f2a65a);box-shadow:0 6px 0 var(--amber,#f2a65a)}
+.sh-mobile{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);overflow:auto;padding:18px 24px 30px;background:var(--c-night);color:#fff;border-top:3px solid var(--coral,#ec6a4b)}
+.shm-top{display:flex;justify-content:space-between;font:700 .62rem/1 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a);padding:.3rem 0 1rem}
+.shm-actions{display:grid;gap:10px;margin-bottom:12px}
+.shm-actions a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:66px;padding:.8rem 1.1rem;border-radius:10px}
+.shm-actions small{display:block;margin-bottom:.3rem;font:700 .6rem/1 var(--c-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.shm-actions strong{font:800 1.2rem/1.1 var(--c-sans);letter-spacing:-.02em}
+.shm-actions svg{width:18px;height:18px;flex:none}
+.shm-call{background:#bfe9df;color:var(--deep,#0b2f2c)}
+.shm-book{background:var(--coral,#ec6a4b);color:#fff}
+.shm-nav a{display:grid;grid-template-columns:2.3rem 1fr auto;align-items:center;min-height:56px;border-top:1px solid rgba(255,255,255,.12)}
+.shm-nav small{font:700 .62rem/1 var(--c-mono);color:var(--amber,#f2a65a)}
+.shm-nav span{font:740 1.12rem/1.2 var(--c-sans);letter-spacing:-.02em}
+.shm-nav svg{width:15px;height:15px;color:var(--coral,#ec6a4b)}
+
+/* ---- hub strip ---- */
+.hub{position:relative;z-index:5;font-family:var(--c-sans);color:#fff}
+.hub-top{background:var(--c-night)}
+.hub-sub{background:var(--c-pine);border-top:1px solid rgba(255,255,255,.08)}
+.hub-inner{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.hub-inner::-webkit-scrollbar{display:none}
+.hub-label{flex:0 0 210px;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:1.05rem 1.2rem 1.05rem 0}
+.hub-label small{font:700 .6rem/1 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a)}
+.hub-label strong{font:740 1.02rem/1.15 var(--c-sans);letter-spacing:-.02em}
+.hub-tab{flex:1 1 0;min-width:138px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n n" "t a";align-content:center;gap:.55rem;padding:1.05rem 1.1rem .9rem;border-left:1px solid rgba(255,255,255,.1);border-bottom:3px solid transparent;color:rgba(255,255,255,.72);transition:background .15s ease,color .15s ease}
+.hub-tab:last-child{border-right:1px solid rgba(255,255,255,.1)}
+.hub-tab small{grid-area:n;font:700 .6rem/1 var(--c-mono);letter-spacing:.06em;color:var(--amber,#f2a65a)}
+.hub-tab span{grid-area:t;font:720 .98rem/1.15 var(--c-sans);letter-spacing:-.015em}
+.hub-tab svg{grid-area:a;width:14px;height:14px;align-self:center;color:var(--amber,#f2a65a)}
+.hub-tab:hover{background:rgba(255,255,255,.05);color:#fff}
+.hub-tab.is-active{background:rgba(255,255,255,.08);color:#fff;border-bottom-color:var(--amber,#f2a65a)}
+.hub-subtab{flex:1 1 0;min-width:132px;display:flex;flex-direction:column;justify-content:center;gap:.45rem;padding:.85rem 1rem .9rem;border-left:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.8);transition:background .15s ease,color .15s ease}
+.hub-subtab:last-child{border-right:1px solid rgba(255,255,255,.09)}
+.hub-subtab small{font:700 .58rem/1 var(--c-mono);letter-spacing:.08em;text-transform:uppercase;color:#a6ddd2}
+.hub-subtab span{font:700 .84rem/1.3 var(--c-sans)}
+.hub-subtab:hover{background:rgba(255,255,255,.06);color:#fff}
+.hub-subtab.is-active{background:rgba(255,255,255,.11);color:#fff}
+.hub-promise{flex:1 1 0;min-width:0}
+.hub-promise small{text-transform:none}
+.hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:normal}
+
+@media(max-width:1180px){
+  .sh-nav,.sh-actions{display:none}
+  .sh-burger{display:flex}
+  .hub-label{flex-basis:168px}
+}
+@media(max-width:640px){
+  .sh-inner{height:68px;padding:0 18px}
+  .sh-tile{height:42px}
+  .sh-tile img{width:46px}
+  .sh-mobile{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);padding:16px 18px 28px}
+  .hub-inner{padding:0 18px}
+  .hub-label{flex-basis:138px;padding-right:.9rem}
+  .hub-label strong{font-size:.92rem}
+  .hub-tab{min-width:128px;padding:1rem .9rem .9rem}
+  .hub-subtab{min-width:150px}
+  .hub-promise{flex:0 0 220px;min-width:220px}
+  .hero-content,.article-hero .hero-content{padding-top:56px;padding-bottom:64px}
+  .contact-hero{padding:60px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header *,.hub *{transition:none!important}
+}
+
+/* Winter campaign: photos cropped from AiVic's own creative, never rasterized copy. */
+:is(section.hero,section.article-hero,section.contact-hero){
+  --photo:url('/ai-consultant-victoria-bc/break.webp');
+  background:#032620;position:relative;isolation:isolate;overflow:hidden;color:#fff8ec
+}
+section.hero:before{display:none}
+section.hero:has(.consult-title,.phone-title){min-height:clamp(460px,42vw,620px)}
+section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-title){--photo:url('/ai-consultant-victoria-bc/line.webp')}
+:is(section.hero,section.article-hero,section.contact-hero)::after{
+  content:"";position:absolute;inset:0 0 0 auto;width:min(57%,940px);z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#032620,transparent 36%),var(--photo) right bottom/100% auto no-repeat;
+}
+:is(section.hero,section.article-hero,section.contact-hero)>.wrap{width:100%;box-sizing:border-box;padding-right:min(45vw,510px)}
+.hero .hero-actions .btn-primary,.hero>.wrap>.btn-primary{background:#ffb54f;color:#082c24;box-shadow:none;border:none}
+.hero .hero-actions .btn-primary:hover,.hero>.wrap>.btn-primary:hover{background:#ffdb99;color:#032620}
+.hero .hero-badge,.hero .hero-kicker{color:#ffc26c;background:none;backdrop-filter:none;border:0;padding:0;letter-spacing:.08em;text-transform:uppercase;font:700 .74rem/1.5 var(--c-mono)}
+.hero .hero-trust{font-size:.83rem;gap:.4rem 1rem}
+@media(max-width:800px){
+  :is(section.hero,section.article-hero,section.contact-hero)>.wrap{padding:38px 22px 42vw}
+  :is(section.hero,section.article-hero,section.contact-hero)::after{width:100%;background-size:100% auto,87% auto;background-image:linear-gradient(90deg,#032620 13%,transparent 32%),var(--photo);background-position:right bottom}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<!-- AIVIC-CHROME:START — generated by tools/build_chrome.py; edit there, not here -->
+<header class="site-header" data-site-header>
+  <div class="sh-inner">
+    <a class="sh-brand" href="/" aria-label="AiVic home"><span class="sh-tile"><img src="/aivic-icon.png?v=4fe2050ea4a6" alt=""></span><span>AiVic</span></a>
+    <nav class="sh-nav" aria-label="Main navigation">
+      <a href="/#receptionist">AI Receptionist</a>
+      <a href="/#offer">Assessment</a>
+      <a href="/ai-tools/">AI Tools</a>
+      <a href="/local-ai-guides/">Local Guides</a>
+      <a href="/contact/">Contact</a>
+      <div class="sh-explore">
+        <button type="button" aria-expanded="false" aria-controls="sh-mega" data-explore-toggle>Explore <svg class="sh-chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="sh-mega" id="sh-mega" data-explore-menu hidden>
+          <div class="sh-mega-intro">
+            <small>Fast · Easy · Local · Affordable</small>
+            <strong>Start where the work piles up.</strong>
+            <p>Plain-language AI help for Vancouver Island small businesses. Pick a starting point.</p>
+          </div>
+          <nav class="sh-mega-grid" aria-label="Explore pages">
+          <a href="/#receptionist"><small>00</small><span>AI Receptionist</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-receptionist-demos/"><small>01</small><span>Receptionist demos</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#how"><small>02</small><span>How it works</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#offer"><small>03</small><span>The Assessment</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-tools/"><small>04</small><span>AI Tools</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/local-ai-guides/"><small>05</small><span>Local AI Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-lead-leak/"><small>06</small><span>The Lead Leak</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-busy-tax/"><small>07</small><span>The Busy Tax</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-consultant-victoria-bc/"><small>08</small><span>AI consulting</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-implementation-vancouver-island/"><small>09</small><span>Implementation</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#island"><small>10</small><span>Why AiVic</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/contact/"><small>11</small><span>Contact</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          </nav>
+        </div>
+      </div>
+    </nav>
+    <div class="sh-actions">
+      <a class="sh-call" href="tel:+17784035597">Call 778-403-5597</a>
+      <a class="sh-book" href="/#book">Request assessment <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+    <button class="sh-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sh-mobile" data-mobile-toggle><span>Menu</span><i aria-hidden="true"></i></button>
+    <div class="sh-mobile" id="sh-mobile" data-mobile-menu hidden>
+      <div class="shm-top"><span>Explore AiVic</span><span>Victoria, BC</span></div>
+      <div class="shm-actions">
+        <a class="shm-call" href="tel:+17784035597"><span><small>Call us</small><strong>778-403-5597</strong></span></a>
+        <a class="shm-book" href="/#book"><span><small>Founding client program</small><strong>Request assessment</strong></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </div>
+      <nav class="shm-nav" aria-label="Mobile navigation">
+          <a href="/"><small>00</small><span>Home</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#receptionist"><small>01</small><span>AI Receptionist</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-receptionist-demos/"><small>02</small><span>Receptionist demos</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#how"><small>03</small><span>How it works</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#offer"><small>04</small><span>The Assessment</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-tools/"><small>05</small><span>AI Tools</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/local-ai-guides/"><small>06</small><span>Local AI Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-lead-leak/"><small>07</small><span>The Lead Leak</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/the-busy-tax/"><small>08</small><span>The Busy Tax</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-consultant-victoria-bc/"><small>09</small><span>AI consulting</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/ai-implementation-vancouver-island/"><small>10</small><span>Implementation</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/#island"><small>11</small><span>Why AiVic</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="/contact/"><small>12</small><span>Contact</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      </nav>
+    </div>
+  </div>
+</header>
+<nav class="hub" aria-label="Explore AiVic">
+  <div class="hub-top">
+    <div class="hub-inner">
+      <div class="hub-label"><small>Explore AiVic</small><strong>Small business AI hub</strong></div>
+      <a class="hub-tab" href="/"><small>00</small><span>Overview</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="hub-tab" href="/ai-tools/"><small>01</small><span>Guides</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="hub-tab" href="/local-ai-guides/"><small>02</small><span>Local</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="hub-tab is-active" aria-current="true" href="/ai-consultant-victoria-bc/"><small>03</small><span>Services</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+  <div class="hub-sub">
+    <div class="hub-inner">
+      <a class="hub-subtab" href="/ai-receptionist-demos/"><small>01</small><span>Receptionist demos</span></a>
+      <a class="hub-subtab" href="/#offer"><small>02</small><span>The Assessment</span></a>
+      <a class="hub-subtab is-active" aria-current="page" href="/ai-consultant-victoria-bc/"><small>03</small><span>AI consulting</span></a>
+      <a class="hub-subtab" href="/ai-implementation-vancouver-island/"><small>04</small><span>Implementation</span></a>
+      <a class="hub-subtab" href="/contact/"><small>05</small><span>Contact</span></a>
+    </div>
+  </div>
+</nav>
+<!-- AIVIC-CHROME:END -->
+<main id="main">
+  <div class="mail-cover"><section class="mail-hero wrap" aria-labelledby="title">
+    <div>
+      <p class="eyebrow"><svg width="27" height="23" viewBox="0 0 27 23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="25" height="18" rx="3"/><path d="m2 5 11.5 9L25 5"/></svg>Email &amp; Admin Assistant</p>
+      <h1 id="title">See what needs a reply. <em>Start with a draft.</em></h1>
+      <p class="lede">Spot new enquiries, review a draft in your business’s voice and see who needs a follow-up. You send the reply from Gmail.</p>
+      <a class="button dark" href="#demo">Try the demo <span aria-hidden="true">↗</span></a>
+      <p class="local">Proposed pilot for service businesses in Greater Victoria and on Vancouver Island. One Google Workspace inbox. Optional Google Calendar availability.</p>
+      <nav class="mail-links" aria-label="On this page"><a href="#work">What it handles</a><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav>
+    </div>
+    <section class="demo" id="demo" aria-labelledby="demo-title" tabindex="-1">
+      <div class="demo-top">
+        <h2 id="demo-title" class="eyebrow" style="font-family: inherit">Try a quote enquiry</h2>
+        <span class="sample">Fictional example</span>
+      </div>
+      <div class="controls" aria-label="Walkthrough stages" hidden>
+        <button type="button" aria-pressed="true" aria-controls="enquiry">1. Enquiry</button>
+        <button type="button" aria-pressed="false" aria-controls="reply">2. Draft reply</button>
+        <button type="button" aria-pressed="false" aria-controls="reminder">3. Follow-up</button>
+      </div>
+      <div class="example" id="enquiry">
+        <div class="example-head">
+          <div><p class="sender">Morgan Chen · 8:42 am</p><h3>Fence repair estimate</h3></div>
+          <span class="tag">Quote request</span>
+        </div>
+        <p class="note"><strong>Incoming email</strong>Hi, a section of our backyard fence came down. We’re in Saanich. Could you give us an estimate?</p>
+        <p class="note"><strong>What AiVic picked up</strong>Saanich is in your service area. The crew needs photos and the approximate length to scope the repair.</p>
+        <p class="next-action">Suggested next step · Ask for the missing details</p>
+      </div>
+      <div class="example" id="reply" hidden>
+        <div class="example-head">
+          <div><p class="sender">To Morgan Chen · In the original thread</p><h3>Re: Fence repair estimate</h3></div>
+          <span class="tag">Draft ready</span>
+        </div>
+        <div class="note"><strong>Draft for your review</strong><p>Hi Morgan, thanks for reaching out. Could you send a couple of photos and the approximate length of the damaged section? That’ll help us figure out what’s involved and get back to you about an estimate.</p><p style="margin-top: 8px">Thanks,<br>The Fence Crew</p></div>
+        <p class="next-action">Next step · Review the draft and send it from Gmail</p>
+      </div>
+      <div class="example" id="reminder" hidden>
+        <div class="example-head">
+          <div><p class="sender">Morgan Chen · Fence repair estimate</p><h3>Waiting for photos</h3></div>
+          <span class="tag">Follow-up set</span>
+        </div>
+        <p class="note"><strong>After you send the reply</strong>AiVic tracks the thread and puts the next step on your worklist.</p>
+        <p class="note"><strong>Reminder rule</strong>Remind the office reviewer in two business days if Morgan hasn’t replied.</p>
+        <p class="next-action">If Morgan replies · Bring the thread back for review</p>
+      </div>
+      <p class="demo-status" id="demo-status" aria-live="polite">Step 1 of 3 · AiVic flags the new quote request.</p>
+    </section>
+  </section>
+  </div>
+  <section class="band" id="work">
+    <div class="section wrap">
+      <div class="section-head">
+        <h2>From inbox to next step.</h2>
+        <p>For the admin that piles up while you’re on a job or with a customer.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><h3>Find the emails that need you</h3><p>See quote requests, scheduling questions and urgent issues in one worklist. Open the original email for context.</p></article>
+        <article class="feature"><h3>Review a reply that’s ready to edit</h3><p>Start with a draft based on the conversation and your approved business details. Save it to the right Gmail thread when you’re ready.</p></article>
+        <article class="feature"><h3>Keep follow-ups in view</h3><p>Set reminders for outstanding replies. Connect Google Calendar to check open times before you suggest a visit.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap workflow" id="setup" aria-labelledby="setup-title">
+    <div class="section-head">
+      <h2 id="setup-title">Set up around the way you work.</h2>
+      <p>Start with one business inbox and the messages you handle every week.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Connect your business inbox</h3><p>Start with Google Workspace. Add Google Calendar if you want help finding available times.</p></li>
+      <li><h3>Show AiVic how you handle enquiries</h3><p>We’ll set up your service area, tone and reply rules with you. Preview the work on a small sample before switching it on.</p></li>
+      <li><h3>Review the queue and send from Gmail</h3><p>Open the worklist to see new enquiries and due follow-ups. Edit a reply, save it to Gmail and send when you’re ready.</p></li>
+    </ol>
+  </section>
+  <section class="band" id="questions" aria-labelledby="faq-title">
+    <div class="section wrap faq">
+      <div class="section-head"><h2 id="faq-title">Questions before you start?</h2></div>
+      <details><summary>Who sends emails to my customers?</summary><p>You or your team send customer email from Gmail. AiVic prepares drafts for you to review.</p></details>
+      <details><summary>Which inbox can I use?</summary><p>The proposed pilot starts with one Google Workspace business inbox. A Google Calendar connection is optional.</p></details>
+      <details><summary>Can it book appointments?</summary><p>No. If you connect Google Calendar, the assistant can suggest available times. You confirm the details and make the booking.</p></details>
+      <details><summary>Can I pause the assistant?</summary><p>The proposed pilot lets you pause the assistant or disconnect the inbox. Drafts already saved in Gmail stay there.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand"><img src="/aivic-icon.png?v=4fe2050ea4a6" alt="AiVic" class="foot-brand-logo">AiVic</div>
+    <div class="foot-meta">
+      Island owned &amp; operated · Victoria, BC<br>
+      <a href="mailto:sean@aivic.ca" class="email-link">sean@aivic.ca</a> · <a href="tel:+17784035597">778-403-5597</a> · <a href="/contact/">Contact</a> · aivic.ca<br>
+      Please do not send sensitive personal information in your first email. Privacy policy, service agreement, and data-handling terms should be reviewed before full commercial data handling.
+    </div>
+  </div>
+</footer>
+<script>
+  const demo = document.querySelector('#demo');
+  const controls = demo.querySelector('.controls');
+  const buttons = Array.from(controls.querySelectorAll('button'));
+  const status = demo.querySelector('#demo-status');
+  const messages = [
+    'Step 1 of 3 · AiVic flags the new quote request.',
+    'Step 2 of 3 · AiVic prepares a draft for your review.',
+    'Step 3 of 3 · Your reminder tracks the follow-up.'
+  ];
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((stageButton) => {
+        const active = stageButton === button;
+        stageButton.setAttribute('aria-pressed', String(active));
+        document.getElementById(stageButton.getAttribute('aria-controls')).hidden = !active;
+      });
+      status.textContent = messages[index];
+    });
+  });
+  controls.hidden = false;
+  controls.addEventListener('keydown', event => {
+    const i = buttons.indexOf(event.target);
+    if (i < 0 || !['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (i + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+    buttons[next].focus(); buttons[next].click();
+  });
+</script>
+<script id="aivic-chrome-js">
+(function(){
+  var d=document,hdr=d.querySelector('[data-site-header]');if(!hdr)return;
+  var exBtn=hdr.querySelector('[data-explore-toggle]'),mega=hdr.querySelector('[data-explore-menu]');
+  var mBtn=hdr.querySelector('[data-mobile-toggle]'),mob=hdr.querySelector('[data-mobile-menu]');
+  function set(btn,panel,open){if(!btn||!panel)return;btn.setAttribute('aria-expanded',open?'true':'false');panel.hidden=!open;}
+  function closeAll(){set(exBtn,mega,false);set(mBtn,mob,false);if(mBtn)mBtn.setAttribute('aria-label','Open navigation menu');d.documentElement.classList.remove('sh-lock');}
+  if(exBtn)exBtn.addEventListener('click',function(){var open=exBtn.getAttribute('aria-expanded')!=='true';closeAll();set(exBtn,mega,open);});
+  if(mBtn)mBtn.addEventListener('click',function(){var open=mBtn.getAttribute('aria-expanded')!=='true';closeAll();set(mBtn,mob,open);mBtn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');d.documentElement.classList.toggle('sh-lock',open);});
+  d.addEventListener('click',function(e){var t=e.target;if(!hdr.contains(t)){closeAll();return;}if(t.closest&&t.closest('.sh-mega a,.sh-mobile a'))closeAll();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+  window.addEventListener('resize',function(){if(window.innerWidth>1180&&mBtn&&mBtn.getAttribute('aria-expanded')==='true')closeAll();});
+})();
+</script>
+</body>
+</html>

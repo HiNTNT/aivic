@@ -117,6 +117,7 @@ PAGES = {
     "ai-tools-sidney-saanich-peninsula-businesses/index.html":
         ("local", "/ai-tools-sidney-saanich-peninsula-businesses/", "/local-ai-guides/"),
     "ai-consultant-victoria-bc/index.html": ("services", "/ai-consultant-victoria-bc/", None),
+    "email-admin-assistant/index.html": ("services", "/ai-consultant-victoria-bc/", None),
     "ai-implementation-vancouver-island/index.html":
         ("services", "/ai-implementation-vancouver-island/", None),
     "contact/index.html": ("services", "/contact/", "/contact/"),
