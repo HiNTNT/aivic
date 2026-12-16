@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Preview AiVic’s Email & Admin Assistant for local service businesses. See how it flags enquiries, prepares replies and keeps follow-ups in view.">
+<meta name="description" content="Try AiVic’s Email &amp; Admin Assistant for Victoria service businesses. See a Gmail draft, train a reply rule and handle a warranty question.">
 <title>Email &amp; Admin Assistant | AiVic</title>
-<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://aivic.ca/email-admin-assistant/">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -129,6 +129,33 @@
   .foot-inner{max-width:1120px}.foot-brand{display:flex;align-items:center;font-weight:800;font-size:1.4rem;gap:10px}.foot-brand-logo{width:54px}.foot-meta{font-size:.84rem;max-width:650px}.foot-meta a{text-underline-offset:3px}
   @media(max-width:900px){.mail-hero{grid-template-columns:1fr}.mail-hero .demo{max-width:none}.mail-hero h1{font-size:clamp(2.55rem,8vw,4rem)}.mail-hero .lede{max-width:52ch}.foot-inner{flex-wrap:wrap}}
   @media(max-width:520px){.mail-hero{padding-inline:16px}.mail-hero .demo{padding:12px}.controls button{font-size:.78rem;padding:4px}.mail-hero .mail-links{gap:14px;font-size:.79rem}.mail-hero .sample{font-size:.71rem}.demo .eyebrow{font-size:.7rem}.mail-hero h1{font-size:clamp(2.32rem,10vw,3.3rem)}.demo-top{flex-wrap:wrap}.demo .tag{font-size:.68rem}}
+  .training-demo { padding: clamp(17px, 3vw, 32px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+  .training-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .training-demo fieldset { border: 0; padding: 0; margin: 3px 0 13px; }
+  .training-demo legend { margin-bottom: 6px; font-size: .82rem; font-weight: 750; }
+  .training-demo .button { margin: 0 5px 5px 0; padding: .5rem .75rem; font-size: .82rem; min-height: 44px; }
+  .training-demo .button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .training-output { background: var(--soft); border-radius: 8px; padding: 11px 12px; margin-bottom: 11px; font-size: .89rem; }
+  #training{background:#07342e;color:#fffaf1;border:0}
+  #training .section-head p{color:#e1eee9;line-height:1.65;margin-top:18px}
+  #training .section-head .intro{color:#ffb768;margin:0 0 15px}
+  #training .workflow{align-items:start;grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr)}
+  .training-demo{color:#12362c;box-shadow:0 -6px 0 -2px #ffaf60;min-width:0}
+  .training-demo fieldset{min-width:0}.training-demo [hidden]{display:none}
+  .training-demo .simulation{font-size:.86rem;color:#48685d;margin-bottom:15px}
+  .training-demo .note{font-size:.96rem}.training-demo .note strong{color:#316352}
+  .training-demo .button{font-weight:750;cursor:pointer;border:1px solid #789687}
+  .training-demo .button[aria-pressed=true]{background:#064538;color:white}
+  .training-output{padding:16px;border-left:4px solid #19735c}
+  #training-rule{margin-top:5px}#approve-rule{background:#ff875e;border-color:#ff875e;color:#1e271f}
+  .exception-case{background:#fff0dd;border-radius:13px;padding:18px;margin:6px 0 16px}
+  .exception-case>strong,.pending{font-size:.83rem;color:#84391c;font-weight:800}
+  #exception-title{margin:9px 0 15px;line-height:1.3;scroll-margin-top:14px}
+  .mail-next{background:#07342e;color:#fffaf1;text-align:center;padding:60px 16px}
+  .mail-next h2{font-size:clamp(2rem,4vw,3.4rem)}.mail-next p{margin:16px auto;max-width:55ch}
+  .mail-next a.button{background:#ff895f;color:#132e25;font-weight:800;text-decoration:none;margin:6px 0 16px}
+  .mail-next a:focus-visible{outline-color:white}.mail-next small{display:block}
+  @media(max-width:850px){#training .workflow{grid-template-columns:1fr}.training-demo .button{white-space:normal;text-align:center}}
 </style>
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
@@ -413,8 +440,8 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <h1 id="title">See what needs a reply. <em>Start with a draft.</em></h1>
       <p class="lede">Spot new enquiries, review a draft in your business’s voice and see who needs a follow-up. You send the reply from Gmail.</p>
       <a class="button dark" href="#demo">Try the demo <span aria-hidden="true">↗</span></a>
-      <p class="local">Proposed pilot for service businesses in Greater Victoria and on Vancouver Island. One Google Workspace inbox. Optional Google Calendar availability.</p>
-      <nav class="mail-links" aria-label="On this page"><a href="#work">What it handles</a><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav>
+      <p class="local">Pilot scope for service businesses in Greater Victoria and on Vancouver Island. One Google Workspace inbox. Optional Google Calendar availability.</p>
+      <nav class="mail-links" aria-label="On this page"><a href="#training">Try training</a><a href="#work">What it handles</a><a href="#setup">How it works</a><a href="#questions">FAQ</a></nav>
     </div>
     <section class="demo" id="demo" aria-labelledby="demo-title" tabindex="-1">
       <div class="demo-top">
@@ -469,6 +496,47 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       </div>
     </div>
   </section>
+  <section class="band" id="training" aria-labelledby="training-title">
+    <div class="section wrap workflow">
+      <div class="section-head">
+        <p class="eyebrow intro">Guided training call</p>
+        <h2 id="training-title">Teach AiVic how you reply.</h2>
+        <p>On an AI-led call, you review emails on screen and tell AiVic what you’d change. You decide which suggestions become reusable rules.</p>
+        <p>We aim to cover 15–30 emails in about 15 minutes. Complex threads may take longer.</p><p>If unfamiliar requests pile up, AiVic can offer a review call. Until you answer, those drafts stay in your queue.</p>
+      </div>
+      <div class="training-demo">
+        <div class="training-heading">
+          <h3>Coach AiVic</h3>
+          <span class="tag">Interactive example</span>
+        </div>
+        <p class="simulation">Fictional emails only. This example doesn’t call you or connect to your inbox.</p>
+        <p class="note"><strong>Incoming email · Fence repair estimate</strong>A homeowner in Saanich asks for an estimate after part of their fence came down.</p>
+        <p class="note"><strong>AiVic’s suggested reply</strong>“Could you send a couple of photos so we can see what needs repairing?”</p>
+        <fieldset id="training-options" hidden>
+          <legend>What would you tell AiVic?</legend>
+          <button class="button outline" type="button" data-feedback="photos" aria-pressed="false">Ask for photos</button>
+          <button class="button outline" type="button" data-feedback="length" aria-pressed="false">Ask for photos and length</button>
+        </fieldset>
+        <div class="training-output" id="training-feedback" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="training-rule-label">Your approval comes first</strong>
+          <p id="training-rule">Choose a response to see the rule AiVic would propose. Nothing is saved to your account.</p>
+        </div>
+        <button class="button dark" type="button" id="approve-rule" hidden>Approve this rule</button>
+        <div id="training-exception" hidden>
+          <p class="note"><strong>Next estimate request · Draft for your review</strong><span id="applied-reply" style="display:block"></span></p>
+          <div class="exception-case">
+            <strong>Outside the rule · Warranty enquiry</strong>
+            <h3 tabindex="-1" id="exception-title">“Is my repair covered by warranty?”</h3>
+            <p class="note"><strong>Preliminary draft</strong>Hi Morgan, thanks for checking. We’ll review the repair details before confirming whether the warranty applies.</p>
+            <p class="note"><strong>Private question for the owner</strong>Does your workmanship warranty cover storm damage, or should the crew inspect the fence first?</p>
+            <p class="pending">Waiting for your review · Nothing sent</p>
+          </div>
+        </div>
+        <button class="button outline" type="button" id="reset-training" hidden>Start over</button>
+        <noscript>For example, you can approve a rule to request photos for estimates. A warranty question still needs your guidance. Enable JavaScript to try both decisions.</noscript>
+      </div>
+    </div>
+  </section>
   <section class="section wrap workflow" id="setup" aria-labelledby="setup-title">
     <div class="section-head">
       <h2 id="setup-title">Set up around the way you work.</h2>
@@ -476,7 +544,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
     </div>
     <ol class="steps">
       <li><h3>Connect your business inbox</h3><p>Start with Google Workspace. Add Google Calendar if you want help finding available times.</p></li>
-      <li><h3>Show AiVic how you handle enquiries</h3><p>We’ll set up your service area, tone and reply rules with you. Preview the work on a small sample before switching it on.</p></li>
+      <li><h3>Take a short training call</h3><p>Work through real examples with an AiVic agent and approve the reply rules it learns from your feedback.</p></li>
       <li><h3>Review the queue and send from Gmail</h3><p>Open the worklist to see new enquiries and due follow-ups. Edit a reply, save it to Gmail and send when you’re ready.</p></li>
     </ol>
   </section>
@@ -485,9 +553,16 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <div class="section-head"><h2 id="faq-title">Questions before you start?</h2></div>
       <details><summary>Who sends emails to my customers?</summary><p>You or your team send customer email from Gmail. AiVic prepares drafts for you to review.</p></details>
       <details><summary>Which inbox can I use?</summary><p>The proposed pilot starts with one Google Workspace business inbox. A Google Calendar connection is optional.</p></details>
+      <details><summary>What happens if AiVic needs guidance?</summary><p>You’ll see a preliminary draft and any open question in your worklist. Answer there or schedule a short review call when several questions stack up.</p></details>
       <details><summary>Can it book appointments?</summary><p>No. If you connect Google Calendar, the assistant can suggest available times. You confirm the details and make the booking.</p></details>
       <details><summary>Can I pause the assistant?</summary><p>The proposed pilot lets you pause the assistant or disconnect the inbox. Drafts already saved in Gmail stay there.</p></details>
     </div>
+  </section>
+  <section class="mail-next" aria-labelledby="mail-next-title">
+    <h2 id="mail-next-title">What’s waiting in your inbox?</h2>
+    <p>Tell us which enquiries take the most time. We’ll walk through an example for your business. Please leave out customer details.</p>
+    <a class="button" href="mailto:sean@aivic.ca?subject=Email%20%26%20Admin%20Assistant%20workflow%20demo">Request a workflow demo →</a>
+    <small>Prefer another way to reach us? <a href="/contact/">Contact AiVic</a></small>
   </section>
 </main>
 <footer>
@@ -522,6 +597,46 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
     });
   });
   controls.hidden = false;
+  const trainingOptions = document.querySelector('#training-options');
+  const trainingButtons = Array.from(trainingOptions.querySelectorAll('button'));
+  const trainingRule = document.querySelector('#training-rule');
+  const trainingRuleLabel = document.querySelector('#training-rule-label');
+  const trainingException = document.querySelector('#training-exception');
+  const proposedRules = {
+    photos: 'For fence repairs in the service area, ask for photos before preparing an estimate.',
+    length: 'For fence repairs in the service area, ask for photos and the approximate length of the damaged section before preparing an estimate.'
+  };
+
+  const approve = document.querySelector('#approve-rule');
+  const reset = document.querySelector('#reset-training');
+  const applied = document.querySelector('#applied-reply');
+  const initial = [trainingRuleLabel.textContent, trainingRule.textContent];
+  let choice = null;
+  function choose(button) {
+    choice = button?.dataset.feedback || null;
+    trainingButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    trainingRuleLabel.textContent = choice ? 'Proposed rule · Needs your approval' : initial[0];
+    trainingRule.textContent = choice ? proposedRules[choice] : initial[1];
+    trainingException.hidden = true;
+    applied.textContent = '';
+    approve.hidden = reset.hidden = !choice;
+  }
+  trainingButtons.forEach(button => button.addEventListener('click', () => choose(button)));
+  approve.addEventListener('click', () => {
+    if (!choice) return;
+    trainingRuleLabel.textContent = 'Rule approved for this example';
+    applied.textContent = choice === 'photos'
+      ? 'Thanks for reaching out. Could you send a couple of photos of the damaged fence?'
+      : 'Thanks for reaching out. Could you send a couple of photos and the approximate length of the damaged section?';
+    approve.hidden = true;
+    trainingException.hidden = false;
+    applied.setAttribute('tabindex', '-1');
+    applied.focus({preventScroll:true});
+    trainingException.scrollIntoView({block:'start'});
+  });
+  reset.addEventListener('click', () => { choose(null); trainingButtons[0].focus(); });
+  trainingOptions.hidden = false;
+
   controls.addEventListener('keydown', event => {
     const i = buttons.indexOf(event.target);
     if (i < 0 || !['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
