@@ -47,6 +47,47 @@ try {
  for(const w of [320,390,768,1024,1440]){await size(w);await fit()}
  console.log('PASS: homepage, desktop Explore, mobile drawer, services, FAQ, five widths');
  if(!process.env.LANDING_ONLY){
+ // All communication examples are synthetic. Exercise every filter against the actual rows.
+ await nav(demo);await wait(`document.querySelector('#inbox:not([hidden])')!==null`);
+ assert.equal(await js(`$('inbox').querySelector('.label').textContent`),'Inbox');
+ assert.equal(await js(`$('inbox').querySelector('h2').textContent`),'Communications');
+ assert.equal(await js(`$('inbox').querySelector('p').textContent`),'Your latest incoming emails');
+ const choose=async(id,value)=>js(`(()=>{const el=$(${JSON.stringify(id)});el.value=${JSON.stringify(value)};el.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+ const rows=async()=>js(`[...document.querySelectorAll('#threads details:not([hidden])')].map(d=>({...d.dataset}))`);
+ for(const [kind,n] of Object.entries({Email:20,Phone:5,Text:15,Social:4})){
+   await choose('commType',kind);const r=await rows();assert.equal(r.length,n);assert(r.every(x=>x.type===kind));
+ }
+ await click('#clearComm');const all=await rows();assert.equal(all.length,44);
+ assert.equal(new Set(all.map(x=>x.mid)).size,44);
+ assert(all.every((x,j)=>!j||Number(x.at)<Number(all[j-1].at)));
+ for(const status of ['Missed','Needs review'])assert(all.filter(x=>x.type==='Email'&&x.status===status&&Number(x.at)<-1440).length>=2);
+ const hit=all.find(x=>x.type==='Email'&&x.status==='Missed');
+ await choose('commSource',hit.source);await choose('commUrgency',hit.urgency);await choose('commType',hit.type);await choose('commStatus',hit.status);
+ assert.deepEqual(await rows(),all.filter(x=>['source','urgency','type','status'].every(k=>x[k]===hit[k])));
+ await click('#threads details:not([hidden]) summary');await click('#threads details[open] button');
+ assert.equal((await rows()).length,all.filter(x=>['source','urgency','type','status'].every(k=>x[k]===hit[k])).length-1);
+ await choose('commStatus','Reviewed');assert.equal((await rows()).length,1);await click('#clearComm');
+ await choose('commType','Phone');await choose('commSource','Partner');await choose('commStatus','Reviewed');
+ assert(await js(`!$('noMatches').hidden`));await click('#clearComm');
+ console.log('PASS: Communications · 44 new records, older mail, filters, review and clear');
+ assert(await js(`$('inbox').nextElementSibling?.id==='schedule'&&$('schedule').nextElementSibling?.id==='accounts'`),'Calendar and accounting must immediately follow Communications');
+ assert(await js(`$('calendarDays').children.length===7&&$('agendaList').innerText.includes('Fence')&&$('agendaList').innerText.includes('Cedar Lane')`));
+ assert(await js(`$('bankClose').innerText.includes('31,500')&&$('accounts').innerText.includes('14,000')`));
+ await click('#calendarDays button:nth-child(2)');assert(await js(`$('calendarDays').children[1].getAttribute('aria-pressed')==='true'`));
+ await click('#nextWeek');assert(await js(`$('calendarAction').disabled`));await click('#prevWeek');
+ await click('#calendarAction');await click('#refreshDay');await wait(`$('agendaList').innerText.includes('Supplier pickup')`);
+ assert(await js(`Number($('holdDay').value)===state.clock.morning-465`),'Hold must default to the day selected on Calendar');await click('#dismissWork');
+ await click('#calToday');assert(await js(`$('agendaList').innerText.includes('Supplier pickup')`));
+ await click('#payrollAction');await wait(`$('task').open&&$('task').innerText.includes('31,500')`);await click('#dismissWork');
+ for(const w of [320,390,768,1024,1440]){
+   await size(w);await fit();
+   for(const id of ['inbox','schedule','accounts']){
+     await js(`$('${id}').scrollIntoView({block:'start'})`);assert(await js(`$('${id}').scrollWidth<=$('${id}').clientWidth`),id+' overflow '+w);
+     if([390,1440].includes(w))await snap(id+'-'+w);
+   }
+ }
+ console.log('PASS: Calendar, refreshed schedule, accounting, payroll, section order and responsive widths');
+ await nav(pagePath);
  await click('.ac-lead .ac-action');await wait(`location.hash==='#briefing' && document.querySelector('#guide')?.innerText.includes('Good morning')`);
  await click('#guide [data-op=take]');await click('#cancel');assert(await js(`record('fence').owner==='Unassigned'`));
  await click('#guide [data-op=take]');await click('#confirm');await click('#guide [data-op=delegate]');await click('#confirm');
@@ -70,6 +111,7 @@ try {
  await click('[data-email=snow]');await click('[data-email=snow]');assert.equal(await js(`state.unread`),1);
  await click('[data-email=bill]');await click('#launcher');await wait(`selected==='bill' && state.unread===1`);
  await ask('What if $7,250 arrives late?','24,250');await click('#panel [data-op=slip]');await click('#confirm');await wait(`document.querySelector('#selected').innerText.includes('26,500')`);
+ assert(await js(`$('bankClose').innerText.includes('26,500')`));
  await click('#close');await click('#launcher');await ask('What if clearing takes 23 minutes?','3 min short');await click('#panel [data-op=queue]');await click('#confirm');await click('#panel [data-op=reroute]');await click('#confirm');await wait(`record('snow').status==='Blocked'`);
  await click('#close');await click('[data-email=lunch]');await click('#launcher');await click('#panel [data-op=reserve]');await click('#cancel');assert(await js(`record('lunch').actions.includes('reserve')`));await click('#panel [data-op=reserve]');await click('#confirm');await wait(`record('lunch').detail.includes('No invitation')`);await ask('Was Alex invited?','invitation');
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});await wait(`document.activeElement.id==='launcher'`);
@@ -115,6 +157,7 @@ try {
  assert(await js(`!!document.querySelector('#guide .promptBox [data-work=calendar]')`),'Calendar missing');
  await tool('calendar');await click('#refreshDay');await wait(`$('holdTime')`);await setField('holdTime','10:00');assert(await js(`$('addHold').disabled`));
  await setField('holdTime','09:00');await fitsTask();await click('#addHold');await wait(`state.history[0]?.op==='hold'&&state.history[0].start===540`);
+ assert(await js(`$('agendaList').innerText.includes('9:00 AM')`));
  await click('#doneWork');await tool('calendar');assert(await js(`$('task').innerText.includes('9:00 AM')`));await click('#dismissWork');
  await tool('payroll');await fitsTask();assert(await js(`$('task').innerText.includes('14,000')&&$('task').innerText.includes('31,500')&&!record('bill')`));await click('#dismissWork');
  await tool('staff');await setField('teamBody','Bring samples');await click('#sendTeam');await wait(`state.history[0]?.body==='Bring samples'&&state.history[0]?.to==='Jordan'`);await click('#doneWork');

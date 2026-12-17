@@ -33,6 +33,13 @@
   #task .quoteLine button{grid-column:3;margin-bottom:5px;min-height:36px;padding:4px 6px}
 }
 
+.hub{scroll-margin-top:14px;min-width:0}.hub .actions a{font-size:14px;font-weight:700;color:var(--ink);padding:9px 12px;border-radius:12px;background:var(--soft);text-decoration:none}.hub h3{font-size:17px;margin:0}.hub a:hover{text-decoration:underline}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;margin:20px 0 12px;align-items:end}.filters label{font-size:13px;font-weight:700;color:var(--quiet)}.filters select{display:block;width:100%;font:inherit;font-size:15px;color:var(--ink);border:1px solid #c5d5cb;background:#fff;border-radius:10px;padding:8px;margin-top:4px;height:44px}.filters button{min-height:44px}.tally{padding:8px 0 12px;font-size:14px}
+#threads{overflow:auto;max-height:min(56dvh,480px);border-block:1px solid var(--line);scroll-padding:8px}#threads details+details{border-top:1px solid var(--line)}#threads summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto 12px;gap:16px;align-items:center;list-style:none;padding:14px 10px;cursor:pointer;font:inherit;font-size:15px;overflow-wrap:anywhere}#threads summary::-webkit-details-marker{display:none}#threads summary:after{content:'+';font-weight:700}#threads [open] summary:after{content:'−'}#threads summary:is(:hover,:focus-visible),#threads details[open]{background:#eef5ee}#threads summary:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}#threads small{display:block;color:var(--quiet);font-size:13px}.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tags span{padding:4px 9px;border-radius:14px;font-size:12px;font-weight:700;background:#e6eee9}.tags .flag{background:#faf1da;color:#654819}#threads [data-urgency="Urgent"] .urgency,#threads [data-status="Missed"] .flag{background:#ffe2d1;color:#872508}#threads [data-status="Reviewed"] .flag{background:#d3eadb;color:var(--ink)}.letter{padding:4px 14px 18px}.letter p{color:var(--ink);font-size:16px;max-width:72ch;margin:7px 0 12px}.hub #scenarios{margin-top:20px}.hub #emails{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}
+@media(max-width:780px){.filters{grid-template-columns:1fr 1fr;gap:8px}.filters select{font-size:16px;padding-inline:5px}.filters button{grid-column:1/-1}.hub #emails{display:block}#threads summary{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:12px 5px}#threads summary:after{grid-area:1/2}.subject,.tags{grid-column:1/-1}.hub .actions{gap:6px}.hub .actions a{padding:9px;font-size:13px}}
+.calNav{margin:16px 0 10px}#calendarDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:18px}#calendarDays button{display:grid;justify-items:center;gap:2px;padding:10px 0 6px;border-radius:12px}#calendarDays button[aria-current]{border:2px solid var(--ink)}#calendarDays [aria-pressed=true],.balance{background:var(--ink);color:#fff}#calendarDays button[aria-pressed=true] small{color:white}.hub #clearComm{height:44px;padding:6px 12px}#calendarDays button:after{content:'';width:6px;height:6px;border-radius:50%}#calendarDays .hasItems:after{background:var(--orange)}#calendarDays strong{font-size:19px}.agendaItem{display:grid;grid-template-columns:130px minmax(0,1fr) auto;align-items:center;padding:10px 0;gap:8px;margin-top:8px;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}.agendaItem button{min-height:38px}.cashLayout{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;margin:20px 0 12px}.balance{padding:22px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}.balance small{color:#ffda9e;font-size:15px}.balance strong{letter-spacing:-.05em;font-size:clamp(32px,4vw,46px);line-height:1.1}.balance span{font-size:14px}#cashRows{margin:0;display:grid;grid-template-columns:1fr auto;font-size:15px}#cashRows>*{padding:7px 0;border-bottom:1px solid var(--line)}#cashRows dd{text-align:right;margin:0;font-weight:720;font-variant-numeric:tabular-nums}#cashRows :is(dt,dd):nth-of-type(4){font-weight:800;border-bottom:2px solid #749188}
+@media(max-width:680px){#calendarDays{gap:3px}#calendarDays button{border-radius:8px;min-width:0}#calendarDays small{font-size:11px}.agendaItem{grid-template-columns:1fr auto}.agendaItem span{grid-area:2/1/3/3}.cashLayout{grid-template-columns:minmax(0,1fr);gap:10px}#cashRows{font-size:14px}.balance{padding:16px}}
+
 .demoActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:730;font-size:14px}
 .demoActions a{color:inherit}.demoActions button{background:#fff1dc}.demoActions small{display:none}
 @media(max-width:650px){header .wrap{gap:4px}.demoActions{width:100%;justify-content:space-between}.intro{margin:16px 0}.demo{line-height:1.4}}
@@ -52,7 +59,32 @@
 </div><div>
 <section class="box"><div class="line"><h2>Morning priorities</h2><small>Up to three</small></div><div id="brief"></div></section>
 <section class="box"><h2>Activity</h2><p>Decisions and source updates · in this tab only</p><div id="history"></div></section>
-<section class="box" id="inbox" hidden><div class="label">Practice inbox</div><h2>Simulate an email</h2><p>These fictional messages use separate dated records. Open Coach to see what changed.</p><div id="emails"></div><button id="backlog" hidden>Load two older estimates</button></section></div></div>
+</div></div>
+<section class="box hub" id="inbox" hidden aria-labelledby="inboxTitle">
+  <div class="line"><div><div class="label">Inbox</div><h2 id="inboxTitle">Communications</h2><p>Your latest incoming emails</p></div><div class="actions"><a href="#schedule">Calendar ↓</a><a href="#accounts">Accounting ↓</a></div></div>
+  <div class="filters">
+    <label>Type<select id="commType"><option value="">All types</option></select></label>
+    <label>Urgency<select id="commUrgency"><option value="">All priorities</option></select></label>
+    <label>Source<select id="commSource"><option value="">All sources</option></select></label>
+    <label>Status<select id="commStatus"><option value="">All statuses</option></select></label>
+    <button id="clearComm">Clear filters</button>
+  </div>
+  <div class="line tally"><strong role="status" id="commCount"></strong><small>Newest first · Pacific time</small></div>
+  <div id="threads" tabindex="0" role="region" aria-label="Incoming communications"></div>
+  <p id="noMatches" hidden>No messages match these filters. Clear filters to see the full inbox.</p>
+  <div id="scenarios"><h3>Simulate an email</h3><small>Add a sample to Coach’s workday</small><div id="emails"></div><button id="backlog" hidden>Load two older estimates</button></div>
+</section>
+<section class="box hub" id="schedule" aria-labelledby="calendarHeading" hidden>
+  <div class="line"><div><div class="label">Workweek · Pacific time</div><h2 id="calendarHeading">Calendar</h2></div><button id="calendarAction" class="primary">Check schedule</button></div>
+  <div class="line calNav"><h3 id="range"></h3><div class="actions"><button id="prevWeek" aria-label="Previous week">←</button><button id="calToday">Today</button><button id="nextWeek" aria-label="Next week">→</button></div></div>
+  <div id="calendarDays" aria-label="Select a day"></div>
+  <div class="line"><strong id="dayTitle"></strong><small id="syncInfo"></small></div><div id="agendaList" aria-live="polite"></div>
+</section>
+<section class="box hub" id="accounts" aria-labelledby="accountTitle" hidden>
+  <div class="line"><div><div class="label">Cash flow · CAD</div><h2 id="accountTitle">Accounting dashboard</h2></div><button id="payrollAction">Check payroll</button></div>
+  <div class="cashLayout"><div class="balance"><small>Projected cash · Dec 31, 2026</small><strong id="bankClose"></strong><span id="cashNote"></span></div><dl id="cashRows"></dl></div>
+  <p id="invoiceInfo"></p><p>Sample forecast only. Estimates are not revenue. No payments are made here.</p>
+</section>
 <nav class="rail" aria-label="Workspace"><a href="#today">Today</a><a href="#highlights">Insights</a><a href="#work">Work</a><a href="#inbox" id="toInbox">Inbox</a></nav>
 </main>
 <div id="dock"><aside id="panel" hidden aria-label="Daytime Coach"><div class="line"><h2>AiVic Coach</h2><button id="close" aria-label="Close Coach">×</button></div><nav id="topics" aria-label="Work items"></nav><form id="ask"><label for="question">Ask across records · Rule-based demo</label><div class="row"><input id="question" placeholder="What’s the evidence?" maxlength="240" required autocomplete="off"><button class="primary">Ask</button></div><div id="prompts"></div><small id="asking" role="status"></small></form>
@@ -430,6 +462,7 @@ function render(){
     b.dataset.email=id;return b;
   }));
   $('toInbox').hidden=role!=='owner';
+  if(role==='owner')window.dayHub?.update();
   const fence=record('fence');
   if(fence?.actions.includes('followup')){
     const b=entry('Fence customer · F-17','New availability for the existing callback','+',()=>review(fence,'followup'));
@@ -778,10 +811,10 @@ window.workDesk=(()=>{
   const showList=(title,rows)=>{const box=node('div','','slip');box.append(heading(title));rows.forEach(t=>box.append(para(t)));return box};
   const paths={phone:call,quote:buildQuote,reply:compose,calendar,payroll,staff,video};
   const labels={phone:'Make a call',quote:'Build quote',reply:'Reply to email',calendar:'Add to calendar',payroll:'Check payroll',staff:'Message staff',video:'Video huddle'};
-  function open(k,id){
+  function open(k,id,preferredDay){
     if(busy)return;restore=document.activeElement;
     activeId=id||briefing?.ids[briefing.step]||state.brief[0]||'calendar';
-    paths[k](activeId);
+    if(k==='calendar')calendar(activeId,preferredDay);else paths[k](activeId);
   }
   function launch(k,id,label,primary=false){const b=button(label||labels[k],()=>open(k,id),primary?'primary':'');b.dataset.work=k;return b}
   function toolbar(){
@@ -923,13 +956,14 @@ window.workDesk=(()=>{
       ...(hasQuote?[action('detach','Remove attachment',()=>{m.attached=false;compose(id)})]:[])));
     view('Reply to email',...fields,preview,...outbox());
   }
-  function calendar(id){
+  function calendar(id,preferredDay){
     if(record('calendar').status!=='Resolved')return view('Check your calendar',para(record('calendar').detail),
-      action('refreshDay','Refresh sample schedule',async()=>{if(await commit(command('calendar','sync')))calendar(id)},true));
+      action('refreshDay','Refresh sample schedule',async()=>{if(await commit(command('calendar','sync')))calendar(id,preferredDay)},true));
     const base=Math.floor(state.clock.now/1440)*1440,next=state.clock.morning-465;
-    const when=[base,next].flatMap(d=>Array.from({length:35},(_,n)=>d+480+n*15)).find(t=>available(state,t,30));
+    const days=[base,next].includes(preferredDay)?[preferredDay]:[base,next];
+    const when=days.flatMap(d=>Array.from({length:35},(_,n)=>d+480+n*15)).find(t=>available(state,t,30));
     const plan={title:id==='calendar'?'Review site work':'Follow up · '+record(id).title,start:when,duration:30};
-    let day=when>=next?next:base,minutes=(when??480)%1440;
+    let day=when===undefined?days[0]:when>=next?next:base,minutes=(when??480)%1440;
     const help=para('');help.setAttribute('aria-live','polite');
     const save=action('addHold','Add private hold in demo',async()=>{
       update();if(save.disabled||!await commit(command('calendar','hold',plan)))return;
@@ -988,6 +1022,558 @@ window.workDesk=(()=>{
     return letters.has(id)?quoteTotal(parseLines(letters.get(id))):sampleQuotes[id]*100;
   }
   return {toolbar,buttons,suggest,tools,quoteCents,open,active:()=>activeId};
+})();
+</script>
+<script>coachFixtures.communications=[
+  {
+    "sender": "Derek Holloway",
+    "subject": "Driveway ice buildup",
+    "body": "Our driveway has turned into a skating rink overnight. Can someone come scrape and salt it before the kids walk to the bus stop?",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "New",
+    "type": "Email",
+    "at": 463
+  },
+  {
+    "sender": "Jamie Loft",
+    "subject": "Driveway pls today",
+    "body": "hey can u guys do our driveway today its super icy thx",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "New",
+    "type": "Text",
+    "at": 460
+  },
+  {
+    "sender": "Ron Teasdale",
+    "subject": "Icy stairs",
+    "body": "Caller reported the exterior stairs at his rental property are glazed with ice and a tenant nearly fell. Asked for same day service.",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "New",
+    "type": "Phone",
+    "at": 456
+  },
+  {
+    "sender": "Morgan Bell",
+    "subject": "Access for the loader",
+    "body": "The west gate is unlocked. Can the operator use that entrance and leave the east lane clear for the school bus?",
+    "source": "Customer",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Text",
+    "at": 452
+  },
+  {
+    "sender": "Stacy Munroe",
+    "subject": "Winter plan",
+    "body": "Hi, do you offer a full winter package that covers both snow clearing and salting for a townhouse driveway.",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Social",
+    "at": 449,
+    "platform": "Facebook"
+  },
+  {
+    "sender": "Cody",
+    "subject": "Truck 2 stuck",
+    "body": "truck 2 is stuck in the ditch off Sooke rd need a tow",
+    "source": "Team",
+    "urgency": "Urgent",
+    "status": "New",
+    "type": "Text",
+    "at": 445
+  },
+  {
+    "sender": "Priya Nandan",
+    "subject": "Quote for fence repair",
+    "body": "Few boards on our back fence snapped in the last windstorm. Could you send someone out to look and give a rough quote?",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Email",
+    "at": 428
+  },
+  {
+    "sender": "Nadia Chow",
+    "subject": "Quote?",
+    "body": "hi do you do retaining wall repairs too or just snow",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Text",
+    "at": 409
+  },
+  {
+    "sender": "Walter Combs",
+    "subject": "Thanks for the quick plow",
+    "body": "Just wanted to say the driveway looked great this morning after your crew came through. Will book you again next snowfall.",
+    "source": "Customer",
+    "urgency": "Low",
+    "status": "Read",
+    "type": "Email",
+    "at": 397
+  },
+  {
+    "sender": "Dwayne Korsak",
+    "subject": "Retaining wall photos",
+    "body": "Saw your retaining wall repair photos on your page, wondering if you can take a look at a similar lean on my property.",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "Needs review",
+    "type": "Social",
+    "at": 393,
+    "platform": "Instagram"
+  },
+  {
+    "sender": "Shauna Ferris",
+    "subject": "Salt supply running low",
+    "body": "We're down to two pallets of ice melt at the yard. Want me to call the usual supplier or wait for the next delivery window?",
+    "source": "Team",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Email",
+    "at": 386
+  },
+  {
+    "sender": "Harper at Dockside",
+    "subject": "Missed call · loading bay",
+    "body": "Voicemail: We need to clear the loading bay before the morning delivery. Could you call back to confirm whether a truck is available?",
+    "source": "Prospect",
+    "urgency": "Low",
+    "status": "Missed",
+    "type": "Phone",
+    "at": 384
+  },
+  {
+    "sender": "Barb Ellison",
+    "subject": "Thanks",
+    "body": "crew did a great job this morning thank you so much",
+    "source": "Customer",
+    "urgency": "Low",
+    "status": "Read",
+    "type": "Text",
+    "at": 380
+  },
+  {
+    "sender": "Rick Donnelly",
+    "subject": "Bulk rock salt restock",
+    "body": "Your last order of bulk rock salt is ready for pickup at our depot. Let us know your preferred pickup slot this week.",
+    "source": "Supplier",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Email",
+    "at": -234
+  },
+  {
+    "sender": "Tina Marchetti",
+    "subject": "Retaining wall crumbling",
+    "body": "Part of the retaining wall along our side yard is leaning and some blocks have shifted. Worried it could collapse with more snow weight.",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Read",
+    "type": "Email",
+    "at": -329
+  },
+  {
+    "sender": "Trevor Pike",
+    "subject": "Reschedule",
+    "body": "can we move our yard cleanup to next week instead",
+    "source": "Customer",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Text",
+    "at": -345
+  },
+  {
+    "sender": "Denise Okafor",
+    "subject": "Contract renewal",
+    "body": "Caller asked about renewing her seasonal snow contract for the same terms as last year and wanted confirmation of start date.",
+    "source": "Customer",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Phone",
+    "at": -388
+  },
+  {
+    "sender": "Owen Blackwell",
+    "subject": "Partnership for referrals",
+    "body": "We run a landscaping outfit nearby and get calls for snow clearing we can't handle. Want to set up a referral arrangement both ways?",
+    "source": "Partner",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Email",
+    "at": -455
+  },
+  {
+    "sender": "NorthGrit",
+    "subject": "Order ready",
+    "body": "your salt order is ready for pickup whenever works",
+    "source": "Supplier",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Text",
+    "at": -457
+  },
+  {
+    "sender": "Marla Suntz",
+    "subject": "Gravel path washed out",
+    "body": "The gravel path to our shed washed out after the rain and now it's just mud and ruts. Can you fix it before it freezes solid?",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Email",
+    "at": -521
+  },
+  {
+    "sender": "Gus Pemberton",
+    "subject": "Broken sprinkler line",
+    "body": "Caller said the crew doing yard cleanup accidentally cut a sprinkler line and water is pooling near the garden bed.",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Needs review",
+    "type": "Phone",
+    "at": -536
+  },
+  {
+    "sender": "Lena Fontaine",
+    "subject": "Sidewalk missed",
+    "body": "you guys skipped our sidewalk this morning can someone come back",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Needs review",
+    "type": "Text",
+    "at": -540
+  },
+  {
+    "sender": "Russ Varty",
+    "subject": "Price check",
+    "body": "what would a one time gravel path fix cost roughly",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Text",
+    "at": -631
+  },
+  {
+    "sender": "Greg Pelletier",
+    "subject": "Crew truck needs brakes",
+    "body": "The service truck is grinding when braking on hills. I don't feel safe doing the Bear Mountain route until it's looked at.",
+    "source": "Team",
+    "urgency": "Urgent",
+    "status": "Read",
+    "type": "Email",
+    "at": -638
+  },
+  {
+    "sender": "Noreen Fiske",
+    "subject": "Happy with sidewalk clearing",
+    "body": "Sidewalk in front of our shop has been clear every morning this week. Appreciate the early start times.",
+    "source": "Customer",
+    "urgency": "Low",
+    "status": "Read",
+    "type": "Email",
+    "at": -705
+  },
+  {
+    "sender": "Priya",
+    "subject": "Running late",
+    "body": "running 30 min behind on the Colwood route sorry",
+    "source": "Team",
+    "urgency": "Low",
+    "status": "Read",
+    "type": "Text",
+    "at": -761
+  },
+  {
+    "sender": "Brent Ashworth",
+    "subject": "Hiring",
+    "body": "Are you guys hiring extra hands for the winter season, I have experience with plows and yard equipment.",
+    "source": "Prospect",
+    "urgency": "Low",
+    "status": "New",
+    "type": "Social",
+    "at": -767,
+    "platform": "Instagram"
+  },
+  {
+    "sender": "Colton Reyes",
+    "subject": "New client package pricing",
+    "body": "Saw your sign on Peatt Road and wondering what a seasonal snow clearing package looks like for a small driveway and walkway.",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Email",
+    "at": -873
+  },
+  {
+    "sender": "Holly Redmond",
+    "subject": "Fence gate stuck",
+    "body": "our gate is frozen shut can you free it up next visit",
+    "source": "Customer",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Text",
+    "at": -920
+  },
+  {
+    "sender": "Ollie Fenwick",
+    "subject": "No show",
+    "body": "nobody came for our scheduled clearing this morning",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Missed",
+    "type": "Text",
+    "at": -1509
+  },
+  {
+    "sender": "Beatrice Wynn",
+    "subject": "Steps iced over again",
+    "body": "Front steps iced over again this morning even though you salted yesterday. My elderly mother almost fell going out.",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Needs review",
+    "type": "Email",
+    "at": -1582
+  },
+  {
+    "sender": "Deb Sanderson",
+    "subject": "Yard waste pickup",
+    "body": "can you also haul away the branches you trimmed last visit",
+    "source": "Customer",
+    "urgency": "Low",
+    "status": "Read",
+    "type": "Text",
+    "at": -1875
+  },
+  {
+    "sender": "Hank Olmstead",
+    "subject": "Yard drainage still pooling",
+    "body": "Water is still pooling by the back corner of the yard after the regrading job. Not sure if it needs more slope or a drain.",
+    "source": "Customer",
+    "urgency": "Normal",
+    "status": "Needs review",
+    "type": "Email",
+    "at": -1973
+  },
+  {
+    "sender": "Marco",
+    "subject": "Blower broke",
+    "body": "the leaf blower died mid job need a spare dropped off",
+    "source": "Team",
+    "urgency": "Urgent",
+    "status": "New",
+    "type": "Text",
+    "at": -2192
+  },
+  {
+    "sender": "Felicity Granger",
+    "subject": "Missed call about fallen tree",
+    "body": "A tree branch came down across our driveway blocking the car in. We tried calling but no one answered.",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Missed",
+    "type": "Email",
+    "at": -2280
+  },
+  {
+    "sender": "Ash Carriveau",
+    "subject": "Quote reminder",
+    "body": "just checking in on the quote for our new fence",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Text",
+    "at": -2760
+  },
+  {
+    "sender": "Dale Hutchins",
+    "subject": "Equipment trailer unlocked",
+    "body": "Noticed the trailer at the Millstream lot was left unlocked overnight with the blower still inside. Might want to check the gear.",
+    "source": "Team",
+    "urgency": "Urgent",
+    "status": "Needs review",
+    "type": "Email",
+    "at": -3439
+  },
+  {
+    "sender": "Vera Holt",
+    "subject": "Quote request",
+    "body": "Caller wanted a quote for clearing a long rural driveway and asked whether the crew could come before sunrise on storm days.",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "New",
+    "type": "Phone",
+    "at": -3523
+  },
+  {
+    "sender": "Ingrid Caswell",
+    "subject": "Quote follow up",
+    "body": "Following up on the quote for clearing our strata parking lot this winter. Haven't heard back and want to confirm before the next storm.",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "Needs review",
+    "type": "Email",
+    "at": -3651
+  },
+  {
+    "sender": "Yolanda Price",
+    "subject": "Complaint about no-show",
+    "body": "You were supposed to clear our lot this morning and no one showed up, we called the number listed but got no answer.",
+    "source": "Customer",
+    "urgency": "Urgent",
+    "status": "Missed",
+    "type": "Social",
+    "at": -4550,
+    "platform": "Facebook"
+  },
+  {
+    "sender": "Marcus Oduya",
+    "subject": "Invoice question",
+    "body": "Got the invoice for last week's clearing but the address listed is wrong, it should be the unit on Jacklin Road not Kelly Road.",
+    "source": "Customer",
+    "urgency": "Normal",
+    "status": "Read",
+    "type": "Email",
+    "at": -4675
+  },
+  {
+    "sender": "Sherry Vantassel",
+    "subject": "Unreturned call about patio stones",
+    "body": "Called twice this week about resetting the sunken patio stones before the frost sets in further. No callback yet.",
+    "source": "Prospect",
+    "urgency": "Normal",
+    "status": "Missed",
+    "type": "Email",
+    "at": -5141
+  },
+  {
+    "sender": "Pete Underhill",
+    "subject": "Supplier delivery delay",
+    "body": "Heads up, the de-icer shipment is delayed a few days because of a carrier issue. Will update once it's back on schedule.",
+    "source": "Supplier",
+    "urgency": "Normal",
+    "status": "Needs review",
+    "type": "Email",
+    "at": -6820
+  },
+  {
+    "sender": "Lorna Abernathy",
+    "subject": "Fence quote still pending",
+    "body": "Reaching out again about the fence quote from last month. We'd like to get it scheduled before winter gets worse.",
+    "source": "Prospect",
+    "urgency": "Low",
+    "status": "Missed",
+    "type": "Email",
+    "at": -9237
+  }
+];</script>
+<script>// Incoming sample history is read-only; review flags only affect this tab.
+window.dayHub=(()=>{
+  const data=coachFixtures.communications;
+  const knobs={type:$('commType'),urgency:$('commUrgency'),source:$('commSource'),status:$('commStatus')};
+  const filters=Object.entries(knobs);
+  const rows=[];
+  const sourceNames={Email:'Email',Phone:'Phone call',Text:'Text message',Social:'Social message'};
+  const options={type:Object.keys(sourceNames),urgency:['Urgent','Normal','Low'],source:[...new Set(data.map(m=>m.source))].sort(),status:['New','Missed','Needs review','Read','Reviewed']};
+  for(const [key,el] of filters){
+    for(const value of options[key])el.add(new Option(key==='type'?sourceNames[value]:value,value));
+    el.onchange=()=>filter();
+  }
+  function filter(reset=true){
+    let count=0;
+    for(const row of rows){
+      row.hidden=filters.some(([k,el])=>el.value&&row.dataset[k]!==el.value);
+      if(row.hidden)row.open=false;else count++;
+    }
+    $('commCount').textContent=`${count} of ${rows.length} communications`;
+    $('noMatches').hidden=count!==0;
+    $('threads').hidden=!count;
+    if(reset)$('threads').scrollTop=0;
+    $('scenarios').hidden=filters.some(([,el])=>el.value);
+  }
+  $('clearComm').onclick=()=>{for(const [,el] of filters)el.value='';filter()};
+  for(const [i,m] of data.entries()){
+    const {sender,source,urgency,type,at,status}=m;
+    const row=node('details','');Object.assign(row.dataset,{mid:'msg-'+i,source,urgency,type,at,status});
+    const summary=node('summary',''),identity=node('span','','identity'),subject=node('span','','subject'),meta=node('span','','tags');
+    const channel=type==='Social'?m.platform:sourceNames[type];
+    identity.append(node('strong',sender),node('small',channel+' · '+source));
+    subject.append(node('strong',m.subject),node('small',workFixtures.stamp(at)));
+    const label=node('span',status,'flag');meta.append(node('span',urgency,'urgency'),label);
+    summary.append(identity,subject,meta);
+    const detail=node('div','','letter');
+    const toggle=button('Mark reviewed',()=>{
+      const reviewed=row.dataset.status!=='Reviewed';
+      label.textContent=row.dataset.status=reviewed?'Reviewed':status;
+      toggle.textContent=reviewed?'Undo review':'Mark reviewed';
+      filter(false);if(row.hidden)knobs.status.focus();
+    });
+    detail.append(node('small',type==='Phone'?'Call notes · '+status:channel+' · '+sender),node('p',m.body),toggle);
+    row.append(summary,detail);rows.push(row);$('threads').append(row);
+  }
+  filter();
+  const day=1440;
+  const date=(n,options)=>new Date(Date.UTC(2026,11,14)+n*60000).toLocaleDateString('en-CA',{...options,timeZone:'UTC'});
+  const midnight=n=>Math.floor(n/day)*day;
+  const longDate=n=>date(n,{weekday:'long',month:'short',day:'numeric'});
+  let selectedDay,lastDay;
+  function showDay(n,focus=false){
+    selectedDay=n;
+    const stamp=workFixtures.stamp;
+    const today=midnight(state.clock.now),first=Math.floor(n/(7*day))*7*day;
+    const synced=record('calendar').status==='Resolved';
+    const appointments=state.history.filter(h=>h.op==='hold');
+    if(synced)appointments.push(...workFixtures.agenda(state).filter(h=>h.op!=='hold'));
+    const events=appointments.map(h=>({at:h.start,title:h.title,kind:(h.op==='hold'?'Private hold':'Scheduled')+' · '+h.duration+' min'}));
+    for(const x of state.items){
+      if(x.status==='Resolved')continue;
+      for(const [at,label] of [[x.dueAt,'Deadline'],[x.reviewAt,'Review'],[x.windowAt,'Callback window ends']]){
+        if(Number.isInteger(at))events.push({at,title:x.title,kind:label+(at<state.clock.now?' · Past':''),id:x.id});
+      }
+    }
+    events.sort((a,b)=>a.at-b.at);
+    $('range').textContent=[first,first+6*day].map(t=>date(t,{month:'short',day:'numeric',year:'numeric'})).join(' – ');
+    $('calendarDays').replaceChildren(...Array.from({length:7},(_,i)=>{
+      const t=first+i*day,count=events.filter(e=>midnight(e.at)===t).length;
+      const b=button('',()=>showDay(t,true));
+      b.append(node('small',date(t,{weekday:'short'})),node('strong',date(t,{day:'numeric'})));
+      b.setAttribute('aria-label',longDate(t)+' · '+count+' items');b.setAttribute('aria-pressed',String(t===n));
+      if(t===today)b.setAttribute('aria-current','date');if(count)b.classList.add('hasItems');return b;
+    }));
+    if(focus)$('calendarDays').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    $('dayTitle').textContent=longDate(n);
+    const inScope=n===today||n===state.clock.morning-465;
+    $('syncInfo').textContent=!inScope?'Outside the two-day schedule · Availability unknown':synced?'Sample schedule refreshed':'Schedule needs a refresh · Availability unknown';
+    $('calendarAction').disabled=!inScope;
+    $('calendarAction').textContent=!inScope?'Outside schedule':synced?'Add a private hold':'Refresh schedule';
+    $('agendaList').replaceChildren(...events.filter(e=>midnight(e.at)===n).map(e=>{
+      const item=node('div','','agendaItem');item.append(node('strong',stamp(e.at).split(' · ')[1]),node('span',e.title));
+      item.append(e.id?button(e.kind,()=>openCoach(e.id)):node('small',e.kind));return item;
+    }));
+    if(!$('agendaList').children.length)$('agendaList').append(node('p','No recorded items for this date.'));
+  }
+  $('prevWeek').onclick=()=>showDay(selectedDay-7*day);
+  $('nextWeek').onclick=()=>showDay(selectedDay+7*day);
+  $('calToday').onclick=()=>showDay(midnight(state.clock.now));
+  $('calendarAction').onclick=()=>workDesk.open('calendar','calendar',selectedDay);
+  $('payrollAction').onclick=()=>workDesk.open('payroll','bill');
+  const cad=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(n);
+  function finances(){
+    const bill=record('bill'),base=coachFixtures.variants.bill[''].forecast,f=bill?.forecast||base;
+    $('bankClose').textContent=cad(f.after);
+    $('cashNote').textContent=f.receipts<base.receipts?cad(base.receipts-f.receipts)+' in collections deferred.':'Assumes expected receipts arrive on time.';
+    const lines=[['Opening cash',f.opening],['Expected receipts',f.receipts],['Operating costs',-f.operating],['Before payroll & bills',f.before],['Payroll',-f.payroll],['Scheduled bills',-f.bills]];
+    $('cashRows').replaceChildren(...lines.flatMap(([name,value])=>[node('dt',name),node('dd',cad(value))]));
+    $('invoiceInfo').textContent=bill?'Evergreen Supply · DE-1208 · $1,240 already included in scheduled bills. Counted once.':'';
+  }
+  return {update(){
+    const today=midnight(state.clock.now);
+    $('schedule').hidden=$('accounts').hidden=false;
+    showDay(today===lastDay?selectedDay:today);lastDay=today;finances();
+  }};
 })();
 </script>
 <script>
