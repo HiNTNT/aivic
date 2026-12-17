@@ -20,6 +20,19 @@
 @media(max-width:390px){.reviewTiles{grid-template-columns:1fr}}
 
 
+#workTools{margin:12px 0 18px;padding:16px;border:1px solid #ccdad0;border-radius:18px;box-shadow:none;background:#fffefa}#guide #workTools{margin:16px 0 0;background:#f1f6ed}.toolRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:8px;margin-top:12px}.toolRow button{line-height:1.25;text-align:left;font-weight:650;padding:12px;color:#0e4436}.toolRow button:hover{background:#deeddf}.promptBox,.slip{background:#fff0db;color:#593315;padding:16px;border-radius:14px;margin-top:14px}#guide .promptBox p,.slip p{color:inherit}.promptBox .actions{margin-top:10px}#task{width:min(560px,95vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,26px);overflow-wrap:anywhere}#task h2{font-size:1.55rem;line-height:1.18;margin:12px 0;outline:none}#task h3{font-size:1rem}#task p{white-space:pre-wrap;margin:8px 0}#task .actions{gap:8px}#task .primary{margin-top:8px}#task .actions .primary{margin:0}#task button{max-width:100%;overflow-wrap:anywhere}#task .slip{background:var(--soft);color:var(--ink)}body:has(#task[open]){overflow:hidden}
+#task label{display:block;margin:10px 0;color:var(--quiet);font-weight:650;font-size:.86rem;min-width:0}#task :is(input,select,textarea){display:block;width:100%;min-width:0;max-width:100%;border:1px solid #9cb5ac;border-radius:10px;padding:10px;font:400 16px/1.3 system-ui;color:var(--ink);background:white;margin-top:4px}#task .quoteLine{display:grid;grid-template-columns:minmax(0,1fr) 60px 98px;align-items:end;gap:7px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}#task .quoteLine button{grid-column:1/-1;justify-self:start;padding:3px 8px;min-height:34px;font-size:14px}#task .quoteLine label{margin:4px 0}#task h3{margin:10px 0}#task summary{cursor:pointer;margin:12px 0}#task .slip .slip{padding:0;border-top:1px solid #abcbbb;border-radius:0}#task .line{flex-wrap:wrap}#task .actions{margin-block:14px}@media(max-width:540px){#task .quoteLine{grid-template-columns:1fr 2fr}#task .quoteLine label:first-child{grid-column:1/-1}}
+#task .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#task .tiles div{border-radius:12px;text-align:center;background:#114e40;color:white;padding:25px 0}#task .tiles div::before{content:'●';display:block;font-size:38px;color:var(--orange)}
+@media(max-width:540px){
+  #task:has(#job){padding:12px;max-height:94dvh}
+  #task>.line{gap:4px 8px}#task>.line small{flex:1 1 80px;line-height:1.2}
+  #task:has(#job) h2{font-size:1.25rem;margin:6px 0}
+  #task:has(#job) h3,#task:has(#job) p,#task:has(#job) label,#task:has(#job) .actions{margin:5px 0}
+  #task:has(#job) :is(input,select){padding:7px;margin-top:2px}
+  #task .quoteLine{grid-template-columns:52px minmax(0,1fr) auto;gap:0 6px;padding-bottom:4px;margin-bottom:4px}
+  #task .quoteLine button{grid-column:3;margin-bottom:5px;min-height:36px;padding:4px 6px}
+}
+
 .demoActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:730;font-size:14px}
 .demoActions a{color:inherit}.demoActions button{background:#fff1dc}.demoActions small{display:none}
 @media(max-width:650px){header .wrap{gap:4px}.demoActions{width:100%;justify-content:space-between}.intro{margin:16px 0}.demo{line-height:1.4}}
@@ -76,6 +89,16 @@ function project(id){
   const timed=Object.hasOwn(due,id),open=x.status!=='Resolved';
   Object.assign(x,{version:history.length+(mail.includes(id)||['pine','oak'].includes(id)?0:1)+(timed?now-start:0),arrival,unread:open&&arrival>0&&!seen.has(id)});
   if(id==='calendar'&&now>=day)x.detail='Last successful sync Sunday at 4:15 pm PT. Availability is unknown.';
+  for(const h of history)if(h.receipt)x.evidence.push(h.simulation+' · '+h.text);
+  if(id==='calendar'&&has('sync')){
+    const last=history.findLast(h=>h.op==='sync');
+    const fresh=last.minute===now;
+    x.title=fresh?'Sample calendar refreshed':'Calendar needs a refresh';
+    x.status=fresh?'Resolved':'Blocked';
+    x.detail='Sample sync: '+last.simulation+(fresh?'. Check the agenda before adding a hold.':'. Refresh to check availability.');
+    x.evidence.push(x.detail);
+    if(!fresh)x.version+=now-start;
+  }
   if(!timed)return x;
   const plans=history.filter(h=>h.op==='reschedule'),original=due[id],target=plans.at(-1)?.target??original;
   const reviewAt=has('remind')&&!plans.length?690:null,windowAt=has('followup')?555:null;
@@ -87,7 +110,11 @@ function project(id){
   if(has('accept')){x.owner='Jordan';x.evidence.push('Jordan accepted the simulated handoff. Deadline unchanged.')}
   if(windowAt)x.evidence.push('Email & Admin · F-17 · Monday 7:45 am PT · Available only until 9:15 am.');
   x.evidence.push(...plans.map(p=>p.text));
-  if(!open)return x;
+  if(!open){
+    const finish=history.find(h=>h.op==='sent'||h.op==='outcome');
+    if(finish?.receipt)x.detail=finish.text;
+    return x;
+  }
   if(id==='fence'){
     if(!windowAt&&now<555)x.actions.push('followup');
     if(windowAt)x.detail=now<555?'Call before 9:15 am PT. Original 10 am deadline retained.':'The 9:15 am contact window passed. Recheck availability.';
@@ -121,6 +148,31 @@ function snapshot(){
   const stale=recap&&JSON.stringify(recap.versions)!==JSON.stringify(versions({items}));
   return {items,clock,role:'owner',feed,brief:open.slice(0,3).map(x=>x.id),history:[...events].reverse(),unread:items.filter(x=>x.unread).length,recap:recap?{...recap,stale}:null};
 }
+const validText=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
+const contacts={draft:'cedar@example.com',pine:'pine@example.com',oak:'oak@example.com',fence:'samira@example.com'};
+function quoteTotal(lines){
+  if(!Array.isArray(lines)||!lines.length||lines.length>8)return null;
+  let sum=0;
+  for(const l of lines){
+    if(!l||!validText(l.name,80)||!Number.isInteger(l.qty)||l.qty<1||l.qty>999||
+       !Number.isInteger(l.cents)||l.cents<1||l.cents>99999999)return null;
+    sum+=l.qty*l.cents;
+  }
+  return sum;
+}
+const dollars=n=>'CAD $'+(n/100).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function agenda(s){
+  return [Math.floor(s.clock.now/day)*day,s.clock.morning-start].flatMap(base=>[
+    {title:'Supplier pickup',start:base+600,duration:30},...s.history.filter(h=>h.op==='hold'&&h.start>=base&&h.start<base+day)
+  ]).sort((a,b)=>a.start-b.start);
+}
+function available(s,t,len){
+  const base=Math.floor(t/day)*day;
+  return Number.isSafeInteger(t)&&[15,30,45,60].includes(len)&&t>s.clock.now&&
+    [Math.floor(s.clock.now/day)*day,s.clock.morning-start].includes(base)&&
+    t>=base+480&&t+len<=base+1020&&!agenda(s).some(h=>h.start<t+len&&t<h.start+h.duration);
+}
+globalThis.workFixtures={contacts,quoteTotal,dollars,agenda,available,stamp};
 function action(c,s){
   const {id,op,key,version,target,reason}=c,x=s.items.find(x=>x.id===id),body=JSON.stringify(c);
   if(!key||c.confirmed!==true)return false;
@@ -146,6 +198,36 @@ function action(c,s){
   }else if(op==='receive'&&mail.includes(id)&&version===0){if(!x){active.add(id);log(id,op)}}
   else if(!x||version!==x.version)return false;
   else if(op==='read')seen.add(id);
+  else if(op==='phone'){
+    if(id!=='fence'||x.status==='Resolved'||!['reached','missed'].includes(c.result))return false;
+    if(c.result==='missed')log(id,'attempt','F-17 · No answer. Callback still open.',{receipt:true});
+    else log(id,'outcome','F-17 · Customer reached in the sample call. Gate access confirmed. No visit booked.',{receipt:true});
+  }
+  else if(op==='mail'){
+    if(!Object.hasOwn(contacts,id)||!validText(c.subject,120)||!validText(c.body,1600))return false;
+    const total=quoteTotal(c.quote);
+    if(c.quote!==null&&(!total||x.status!=='Draft'))return false;
+    const text=`Reply to ${contacts[id]} · ${c.subject} · `+(total?`Quote sent in demo: ${dollars(total)} before tax.`:'Message only. No quote attached.');
+    log(id,total?'sent':'reply',text,{receipt:true,body:c.body,subject:c.subject,to:contacts[id],quote:copy(c.quote),total});
+  }
+  else if(op==='sync'){
+    if(id!=='calendar'||x.status==='Resolved')return false;
+    log(id,op,'Practice calendar refreshed. No account connected.');
+  }else if(op==='hold'){
+    if(id!=='calendar'||x.status!=='Resolved'||!validText(c.title,90)||!available(s,c.start,c.duration))return false;
+    log(id,op,`Private hold · ${c.title} · ${stamp(c.start)} · ${c.duration} min. No invitation sent.`,
+        {receipt:true,title:c.title,start:c.start,duration:c.duration});
+  }
+  else if(op==='message'){
+    if(!['Jordan','Casey'].includes(c.to)||!validText(c.body,700))return false;
+    log(id,op,`Team message to ${c.to} · ${c.body}`,{receipt:true,to:c.to,body:c.body});
+  }else if(op==='join'||op==='leave'){
+    const joined=events.findLast(e=>['join','leave'].includes(e.op))?.op==='join';
+    if(id!=='calendar'||(op==='leave')!==joined)return false;
+    if(joined&&(typeof c.note!=='string'||c.note.length>500))return false;
+    if(joined)log(id,op,'Left team huddle.'+(c.note?' Private note: '+c.note:''),{note:c.note});
+    else log(id,op,'Joined sample video huddle · camera and microphone off.');
+  }
   else if(!x.actions.includes(op))return false;
   else if(op==='reschedule'){
     if(typeof reason!=='string'||reason.trim().length<3||reason.length>160||!x.options.some(p=>p.value===target))return false;
@@ -160,6 +242,18 @@ function answer(c,s){
   const find=id=>s.items.find(x=>x.id===id);
   const report=(list,empty='No matching open items in the sample records.')=>result(list.map(x=>x.id),list.map(x=>`${x.title} · ${x.owner} · ${x.due}. ${x.detail} ${list.length===1?x.evidence.join(' '):''}`).join('\n\n')||empty);
   if(/^(please |can you |could you )?(send|book|invite|assign|pay|call|move|confirm|cancel|delete|reserve)\b/.test(q))return result([],'No action taken. Chat is read-only. Review the record to make a change.');
+  if(/^(hi|hello|hey|help|what can you do)( coach)?[?!.]*$/.test(q))return result([],'I can help you decide what to do first, check payroll, look up the schedule, or get a reply or quote ready for review. Try “What’s still open?”');
+  if(/what (have i|did i|have we|did we) (do|finish|accomplish)|what got done|my progress/.test(q)){
+    const yesterday=/\byesterday\b/.test(q);
+    const targetDay=Math.floor(now/day)-(yesterday?1:0);
+    const done=s.history.filter(e=>['outcome','sent','reply','message','hold','leave'].includes(e.op)&&Math.floor(e.minute/day)===targetDay);
+    const empty=yesterday?'No completed actions yesterday.':'No completed actions today yet. Ask me what to do first.';
+    return result([...new Set(done.map(e=>e.id))],done.map(h=>h.text).join('\n')||empty);
+  }
+  if(/\b(schedule|agenda|calendar)\b/.test(q)&&!/sync|stale|lunch|alex|reserve|invitation/.test(q)){
+    if(find('calendar').status!=='Resolved')return result(['calendar'],'The sample calendar is stale. Refresh it before choosing a time.');
+    return result(['calendar'],agenda(s).map(h=>`${stamp(h.start)} · ${h.title} · ${h.duration} min`).join('\n'));
+  }
   if(/changed|catch me up/.test(q))return result([...new Set(s.history.slice(0,5).map(h=>h.id))],s.history.slice(0,5).map(h=>find(h.id).title+': '+h.text).join('\n')||'No recorded changes yet.');
   if(/keeps? slipping|missed twice|repeat/.test(q))return report(open.filter(x=>x.misses>1));
   if(/yesterday/.test(q))return report(open.filter(x=>[x.originalAt,...s.history.filter(h=>h.id===x.id&&h.op==='reschedule').map(h=>h.target)].some(n=>Math.floor(n/day)===Math.floor(now/day)-1)));
@@ -180,6 +274,10 @@ function answer(c,s){
     if(!Number.isInteger(n)||n<=0||n>bill.forecast.receipts||/\d\.|\d[km]|-\$/.test(q))return result(['bill'],'Specify one positive whole CAD amount within expected receipts.');
     return result(['bill'],`If CAD $${n.toLocaleString('en-CA')} arrives late, projected cash after payroll and bills falls to CAD $${(bill.forecast.after-n).toLocaleString('en-CA')}. The invoice is included once. No forecast changed.`);
   }
+  if(/\b(payroll|cash flow)\b/.test(q)&&!/slip|late|delay|january|\$|what if/.test(q)){
+    const f=bill?.forecast||variants.bill[''].forecast;
+    return result(bill?['bill']:[],`Dec 31 sample forecast: ${dollars(100*f.before)} before payroll and bills. After ${dollars(100*f.payroll)} payroll and ${dollars(100*f.bills)} in scheduled bills, ${dollars(100*f.after)} remains if collections arrive. No payment has been made.`);
+  }
   const minutes=q.match(/(\d+)\s*min/);
   if(minutes&&snow&&(ctx.includes('snow')||/snow|truck|clearing/.test(q))){
     if(!snow.route)return report([snow]);
@@ -192,7 +290,7 @@ function answer(c,s){
   if(ids.includes('lunch'))ids=ids.filter(k=>k!=='calendar');
   if(ids.includes('oak')||ids.includes('pine'))ids=ids.filter(k=>k!=='draft');
   if(!ids.length&&/\b(it|these|those|why|that|this|evidence|source|then)\b/.test(q))ids=ctx;
-  if(!ids.length||!ids.every(find))return result([],'I can’t verify that from the available records.');
+  if(!ids.length||!ids.every(find))return result([],'I can’t verify that from the available records. This demo uses sample data and rules, not a general AI model. Try “What changed?” or “Check payroll”.');
   return report(ids.map(find));
 }
 globalThis.demoRequest=async(url,opt={})=>{
@@ -302,11 +400,13 @@ function card(i,full){
   box.append(head,node('small',`${i.owner} · ${i.due}`),node('p',i.detail));
   if(full){
     const evidence=node('ul','');
-    if(sampleQuotes[i.id])evidence.append(node('li',`Sample estimate · ${money(sampleQuotes[i.id])} face value. Not booked revenue.`));
+    if(sampleQuotes[i.id]&&!state.history.some(h=>h.id===i.id&&h.quote))evidence.append(node('li',`Sample estimate · ${money(sampleQuotes[i.id])} face value. Not booked revenue.`));
     i.evidence.forEach(t=>evidence.append(node('li',t)));box.append(evidence);
   }
   const row=node('div','','actions');
+  window.workDesk?.buttons(row,i);
   for(const op of i.actions){
+    if(window.workDesk&&['sent','outcome'].includes(op))continue;
     if(op==='followup' || (!full && ['delegate','accept','remind'].includes(op)) || !decisions[op] || (!full && ['slip','reroute','conflict'].includes(op)))continue;
     const b=button(decisions[op][0],()=>review(i,op),row.children.length?'':'primary');b.dataset.op=op;row.append(b);
   }
@@ -355,8 +455,9 @@ function renderPanel(){
   if(current?.forecast)prompts.unshift('What if $7,250 arrives late?');
   if(current?.id==='lunch')prompts.unshift('Was Alex invited?');
   $('prompts').replaceChildren(...prompts.map(q=>button(q,()=>{
-    if(!asking){$('question').value=q;$('ask').requestSubmit()}
+    if(!asking){$('question').value=q;if(window.coachChat)$('question').focus();else $('ask').requestSubmit()}
   })));
+  if(window.coachChat){window.coachChat.render();return}
   $('chat').replaceChildren(...(conversations.get(selected)||[]).map(({q,answer})=>{
     const fresh=isCurrent(answer), el=node('div','','answer');
     el.append(node('strong',q),node('p',fresh?answer.text:'Records changed. Ask again for the latest answer.'));
@@ -376,8 +477,8 @@ function renderPanel(){
 function openCoach(id){
   if(!state||busy)return;
   const newest=state.items.filter(i=>i.unread).sort((a,b)=>b.arrival-a.arrival)[0];
-  const next=id||newest?.id||selected||state.items[0]?.id;
-  if(next!==selected)$('question').value='';selected=next;
+  const next=id||(window.coachChat&&briefing?.ids[briefing.step])||newest?.id||selected||state.items[0]?.id;
+  if(next!==selected&&!window.coachChat)$('question').value='';selected=next;
   $('panel').hidden=false;$('launcher').setAttribute('aria-expanded','true');renderPanel();$('panel').scrollTop=0;$('close').focus();
   const i=record(selected);if(i?.unread)send({id:i.id,op:'read',version:i.version,key:crypto.randomUUID(),confirmed:true});
 }
@@ -447,6 +548,7 @@ async function send(cmd){
     if(cmd.id==='clock')briefing=null;
     render();
     if(cmd.op==='evening'){$('dayReview').focus();$('dayReview').scrollIntoView({block:'start'})}
+    if(cmd.work)return true;
     if(cmd.op==='receive')announce(replay?'Already received. No duplicate.':'New insight in Coach.');
     else if(cmd.op!=='read')announce('Updated in this tab. No external action.');
   }catch{announce('Result unknown. Check Activity before retrying.')}
@@ -588,13 +690,16 @@ function briefDialogue(g,i,ops){
       /^(ask jordan|ask jordan to take it)$/.test(q)?'delegate':
       /^(remind me at 11:30|review at 11:30)$/.test(q)?'remind':
       /^(set new target|reschedule)$/.test(q)?'reschedule':'';
+    if(!op&&q&&window.coachChat){openCoach(i.id);$('question').value=field.value.trim();$('question').focus();return}
     if(!ops.includes(op)){output.textContent=`Nothing changed. Try “${hint}”, “Why this one?” or “Next”.`;return}
     review(i,op);
   };
   g.append(reply);
 }
 function renderGuide(){
-  const g=$('guide');g.hidden=!briefing;if(!briefing)return;
+  const g=$('guide');g.hidden=!briefing;
+  window.workDesk?.toolbar();
+  if(!briefing)return;
   const {step,ids}=briefing;
   const bar=node('div','','line');
   bar.append(node('div',`Morning brief · ${step<ids.length?`${step+1} of ${ids.length}`:'Recap'} · Text only`,'label'),
@@ -611,19 +716,21 @@ function renderGuide(){
     const i=record(ids[step]);
     g.append(node('h2',i.title),node('small',`${i.owner} · ${i.due} · ${i.status}`));
     if(!i.overdue&&['fence','draft','calendar'].includes(i.id))g.append(node('p',i.detail));
-    const ops=i.actions.filter(op=>['take','delegate','remind','review','queue','reschedule'].includes(op)||(i.overdue&&['sent','outcome','accept'].includes(op)));
+    const ops=i.actions.filter(op=>!window.workDesk||!['sent','outcome'].includes(op)).filter(op=>['take','delegate','remind','review','queue','reschedule'].includes(op)||(i.overdue&&['sent','outcome','accept'].includes(op)));
+    window.workDesk?.suggest(g,i);
     briefDialogue(g,i,ops);
     if(i.carry)g.append(node('p','Carried forward · Original deadline: '+i.originalDue,'carry'));
     if(ops.length){
       g.append(node('p',i.overdue?(i.owner==='Unassigned'?'Who will take responsibility for following up?':i.id==='fence'?'Did you reach the customer, or do you need a new target?':'Was the estimate sent, or do you need a new target?'):briefQuestions[i.id]||'Review the next step.'));const choices=node('div','','actions');
       for(const op of ops){const b=button(decisions[op][0],()=>review(i,op),'primary');b.dataset.op=op;choices.append(b)}
       g.append(choices);
-    }else if(i.status!=='Resolved')g.append(node('p','This stays open. Review the source or continue.'));
+    }else if(i.status!=='Resolved'&&!window.workDesk)g.append(node('p','This stays open. Review the source or continue.'));
     nav.append(button('Evidence',()=>openCoach(i.id)));
     const next=button(step===ids.length-1?'Review recap':'Next',()=>{briefing.step++;showStep()});
     next.id='nextBrief';nav.append(next);
   }
   g.append(nav);
+  if(window.workDesk)(g.querySelector('.promptBox')||nav).after(window.workDesk.tools);
 }
 async function saveBrief(ids,versions){
   if(busy)return;busy=true;++generation;$('saveRecap').disabled=true;
@@ -646,7 +753,244 @@ async function boot(){
   await refresh();setInterval(()=>{if(!document.hidden)refresh()},3500);
 }
 
-
+</script>
+<script>// Public exercise only. All commands go through demoRequest and die with the tab.
+window.workDesk=(()=>{
+  'use strict';
+  const {contacts,quoteTotal,dollars,agenda,available,stamp}=workFixtures;
+  const tools=node('section','','box');tools.id='workTools';
+  const modal=node('dialog','');modal.id='task';modal.setAttribute('aria-labelledby','taskName');document.body.append(modal);
+  const action=(id,label,fn,primary=false)=>{const b=button(label,fn,primary?'primary':'');b.id=id;return b};
+  const para=t=>node('p',t),heading=t=>node('h3',t);
+  function group(...children){const row=node('div','','actions');row.append(...children);return row}
+  let activeId,restore;
+  const view=(title,...content)=>{
+    const h=node('h2',title);h.id='taskName';h.tabIndex=-1;
+    const line=node('div','','line');line.append(node('small','Practice only · No external actions'),action('dismissWork','Close',()=>modal.close()));
+    modal.replaceChildren(line,h,...content);
+    if(!modal.open)modal.showModal();h.focus();modal.scrollTop=0;
+  };
+  modal.addEventListener('close',()=>{
+    if(modal.open)return;
+    for(const p of document.querySelectorAll('[data-quote-draft]'))p.textContent=quotePrompt(p.dataset.quoteDraft);
+    if(!restore?.isConnected)(briefing?$('guide'):$('toolsTitle')).focus({preventScroll:true});
+  });
+  const showList=(title,rows)=>{const box=node('div','','slip');box.append(heading(title));rows.forEach(t=>box.append(para(t)));return box};
+  const paths={phone:call,quote:buildQuote,reply:compose,calendar,payroll,staff,video};
+  const labels={phone:'Make a call',quote:'Build quote',reply:'Reply to email',calendar:'Add to calendar',payroll:'Check payroll',staff:'Message staff',video:'Video huddle'};
+  function open(k,id){
+    if(busy)return;restore=document.activeElement;
+    activeId=id||briefing?.ids[briefing.step]||state.brief[0]||'calendar';
+    paths[k](activeId);
+  }
+  function launch(k,id,label,primary=false){const b=button(label||labels[k],()=>open(k,id),primary?'primary':'');b.dataset.work=k;return b}
+  function toolbar(){
+    const title=heading('Get it done');title.id='toolsTitle';title.tabIndex=-1;
+    const band=node('div','','line');band.append(title,node('small','Fictional workspace · This tab only'));
+    const row=node('div','','toolRow');for(const k of Object.keys(labels))row.append(launch(k));
+    tools.replaceChildren(band,row);
+    if(!briefing)$('guide').after(tools);
+  }
+  function buttons(row,i){
+    if(i.status==='Resolved')return;
+    if(i.id==='calendar')row.append(launch('calendar',i.id,'Check schedule & add time',true));
+    if(i.id==='bill')row.append(launch('payroll',i.id,'Check payroll',true));
+    if(i.id==='fence')row.append(launch('phone',i.id,'Call Samira now',true));
+    if(i.status==='Draft'&&sampleQuotes[i.id])row.append(launch('quote',i.id,'Build & send quote',true));
+    if(contacts[i.id])row.append(launch('reply',i.id,'Reply by email'));
+  }
+  const quoteValidation='Enter a description, whole quantity and positive rate (up to two decimals).';
+  function quotePrompt(id){
+    const total=quoteCents(id);
+    return total?`I’ve priced the work at ${dollars(total)} before tax. Review the line items and send it now.`:quoteValidation;
+  }
+  function suggest(g,i){
+    if(i.status==='Resolved')return;
+    const wrap=node('div','','promptBox');
+    const choices=group();buttons(choices,i);
+    if(i.id==='calendar')wrap.append(para('Let’s check for conflicts and block time for the work.'));
+    if(i.id==='fence')wrap.append(para('Samira · “Can someone call about the broken fence gate?”'));
+    if(i.status==='Draft'&&sampleQuotes[i.id]){
+      const p=para(quotePrompt(i.id));p.dataset.quoteDraft=i.id;wrap.append(p);
+    }
+    if(choices.children.length){wrap.append(choices);g.append(wrap)}
+  }
+  function command(id,op,fields={}){
+    const v=record(id);return {id,op,version:v.version,key:crypto.randomUUID(),confirmed:true,work:true,...fields};
+  }
+  async function commit(cmd){
+    if(busy)return false;
+    const applied=await send(cmd);
+    if(!applied)view('Nothing confirmed',para('Check the latest record before trying again.'));
+    return !!applied;
+  }
+  function receipt(title,text,...links){
+    if(briefing&&briefing.step<briefing.ids.length){
+      const next=briefing.ids[briefing.step+1];
+      links.push(action('doNext',next?'Next: '+record(next).title:'Review recap',()=>{modal.close();$('nextBrief').click()},true));
+    }
+    view(title,showList('Demo receipt · '+state.clock.label,[text]),group(...links,action('doneWork','Done',()=>modal.close())));
+  }
+  function call(){
+    const x=record('fence');if(x.status==='Resolved')return view('Callback completed',para(x.detail));
+    const done=async result=>{
+      if(!await commit(command('fence','phone',{result})))return;
+      const reached=result==='reached';
+      receipt(reached?'Callback completed':'No answer · still open',state.history[0].text,...(reached?[launch('calendar','fence','Add to calendar'),launch('staff','fence','Tell the team')]:[launch('phone','fence','Try again')]));
+    };
+    view('Call Samira',showList('F-17 · Fence repair',['Samira Hart · 250-555-0142','“The gate has come off its hinges. Can you check the side entrance?”',x.detail]),
+      para('Practice a customer call. No phone or microphone access.'),
+      action('placeCall','Start simulated call',()=>view('Samira Hart · sample call',
+        para('You: “I’m calling about the gate. Can we reach it from the driveway?”'),
+        showList('Choose the outcome',['Reached: “Yes, the side gate is unlocked. Please check the hinges.”','No answer: keep the callback open.']),
+        group(action('reached','Reached · finish callback',()=>done('reached'),true),action('noAnswer','No answer',()=>done('missed')))),true));
+  }
+  function input(id,label,value,max,fn,area=false){
+    const box=node('label',label),el=node(area?'textarea':'input','');el.id=id;el.value=value;el.maxLength=max;
+    if(area)el.rows=4;
+    el.autocomplete='off';el.oninput=()=>fn(el.value);box.append(el);return box;
+  }
+  function select(id,label,options,value,fn){
+    const box=node('label',label),el=node('select','');el.id=id;
+    for(const [k,name] of options)el.add(new Option(name,k));
+    el.value=value;el.onchange=()=>fn(el.value);box.append(el);return box;
+  }
+  const letters=new Map();
+  const queries={draft:'Could you send your price for the cedar fence, including installation?',pine:'Can you quote the new deck repairs?',oak:'Can you send your estimate for the patio work?',fence:'Could you call about the broken gate?'};
+  const scopes={draft:'Cedar fence',pine:'Deck repairs',oak:'Patio work'};
+  const threads=()=>state.items.filter(i=>contacts[i.id]);
+  function startLetter(id){
+    if(!letters.has(id))letters.set(id,{subject:'Re: '+record(id).title,
+      body:id==='fence'?'Hi Samira, thanks for getting in touch. What time works best for a call about the gate?':'Thanks for your enquiry. Please let me know if you have any questions about the scope or timing.',
+      attached:false,lines:scopes[id]?[{name:scopes[id]+' · materials',qty:'1',price:String(sampleQuotes[id]-800)},{name:'Labour · hours',qty:'8',price:'100'}]:[]});
+    return letters.get(id);
+  }
+  const parseLines=m=>m.lines.map(l=>({name:l.name.trim(),qty:/^\d+$/.test(l.qty)?Number(l.qty):0,
+    cents:/^\d+(\.\d{1,2})?$/.test(l.price)?Math.round(Number(l.price)*100):0}));
+  const quoteSlip=q=>showList('Quote · '+dollars(quoteTotal(q))+' before tax',q.map(l=>`${l.name} · ${l.qty} × ${dollars(l.cents)} = ${dollars(l.qty*l.cents)}`));
+  function buildQuote(id){
+    const open=threads().filter(i=>i.status==='Draft'&&scopes[i.id]);
+    if(!open.length)return view('All estimates sent',para('No open quote requests. Review the sent copies below.'),...outbox());
+    if(!open.some(i=>i.id===id))id=open[0].id;
+    const m=startLetter(id),sum=heading('');sum.setAttribute('aria-live','polite');
+    const attach=action('attach','Attach to reply',()=>{m.attached=true;compose(id)},true);
+    const update=()=>{const total=quoteTotal(parseLines(m));attach.disabled=!total;
+      sum.textContent=total?dollars(total)+' before tax':quoteValidation};
+    const rows=m.lines.map((l,n)=>{
+      const el=node('div','','quoteLine');
+      const cell=(k,label,len)=>input(k+n,label,l[k],len,v=>{l[k]=v;update()});
+      const qty=cell('qty','Qty',3),price=cell('price','Unit CAD',9);
+      qty.lastChild.inputMode='numeric';price.lastChild.inputMode='decimal';
+      el.append(cell('name','Item',80),qty,price);
+      if(m.lines.length>1)el.append(action('remove'+n,'Remove',()=>{m.lines.splice(n,1);buildQuote(id)}));
+      return el;
+    });
+    update();
+    view('Build a quote',select('job','Request',open.map(i=>[i.id,i.title]),id,buildQuote),para(queries[id]),...rows,
+      ...(rows.length<8?[action('addLine','+ Add item',()=>{m.lines.push({name:'',qty:'1',price:''});buildQuote(id)})]:[]),sum,
+      group(attach,action('plainMail','Reply without quote',()=>{m.attached=false;compose(id)})),node('small','Sample rates · Edits stay in this tab. Only sending closes the estimate.'));
+  }
+  function envelope(to,subject,body,quote){
+    const box=showList('From: office@example.com',['To: '+to,'Subject: '+subject,body]);
+    if(quote)box.append(quoteSlip(quote));return box;
+  }
+  function outbox(){return state.history.filter(h=>h.op==='sent'&&h.quote||h.op==='reply').map(h=>{
+    const entry=node('details','');entry.append(node('summary','Sent · '+h.simulation+' · '+h.to),envelope(h.to,h.subject,h.body,h.quote));return entry;
+  })}
+  function compose(id){
+    const choices=threads();if(!contacts[id])id=choices.find(i=>i.status!=='Resolved')?.id||'draft';
+    const m=startLetter(id),hasQuote=m.attached&&record(id).status==='Draft';
+    const quote=hasQuote?parseLines(m):null,canQuote=scopes[id]&&record(id).status==='Draft';
+    const valid=()=>m.subject.trim()&&m.body.trim()&&(!hasQuote||quoteTotal(quote));
+    const preview=action('previewMail','Preview email',()=>{
+      if(!valid())return;
+      const cmd=command(id,'mail',{subject:m.subject,body:m.body,quote});
+      view('Review before sending',envelope(contacts[id],cmd.subject,cmd.body,quote),
+        para(quote?'This closes the estimate, not a sale.':'Message only. No work will be marked complete.'),
+        group(action('sendMail','Send in demo',async()=>{
+          if(!await commit(cmd))return;
+          if(quote)letters.delete(id);else m.body='';
+          const h=state.history[0];receipt(quote?'Quote sent · estimate closed':'Reply sent',h.text,launch('calendar',id,'Block follow-up time'));
+          modal.append(envelope(h.to,h.subject,h.body,h.quote));
+        },true),action('editMail','Back to editing',()=>compose(id))));
+    },true);
+    const change=k=>v=>{m[k]=v;preview.disabled=!valid()};preview.disabled=!valid();
+    const fields=[select('mailThread','Thread',choices.map(i=>[i.id,i.title]),id,compose),
+      showList(contacts[id],[queries[id]]),input('mailSubject','Subject',m.subject,120,change('subject')),
+      input('mailBody','Your reply',m.body,1600,change('body'),true)];
+    if(hasQuote)fields.push(quoteTotal(quote)?quoteSlip(quote):para('Fix the quote or remove it before sending.'));
+    if(canQuote)fields.push(group(action('editQuote',hasQuote?'Edit quote':'Build quote',()=>buildQuote(id)),
+      ...(hasQuote?[action('detach','Remove attachment',()=>{m.attached=false;compose(id)})]:[])));
+    view('Reply to email',...fields,preview,...outbox());
+  }
+  function calendar(id){
+    if(record('calendar').status!=='Resolved')return view('Check your calendar',para(record('calendar').detail),
+      action('refreshDay','Refresh sample schedule',async()=>{if(await commit(command('calendar','sync')))calendar(id)},true));
+    const base=Math.floor(state.clock.now/1440)*1440,next=state.clock.morning-465;
+    const when=[base,next].flatMap(d=>Array.from({length:35},(_,n)=>d+480+n*15)).find(t=>available(state,t,30));
+    const plan={title:id==='calendar'?'Review site work':'Follow up · '+record(id).title,start:when,duration:30};
+    let day=when>=next?next:base,minutes=(when??480)%1440;
+    const help=para('');help.setAttribute('aria-live','polite');
+    const save=action('addHold','Add private hold in demo',async()=>{
+      update();if(save.disabled||!await commit(command('calendar','hold',plan)))return;
+      receipt('Added to calendar',state.history[0].text,launch('calendar',id,'View schedule'));
+    },true);
+    function update(){
+      plan.start=day+minutes;
+      save.disabled=!plan.title.trim()||!available(state,plan.start,plan.duration);
+      help.textContent=save.disabled?'Check the title and choose a free future slot from 8 am to 5 pm PT.':stamp(plan.start)+' · Available · No invitations.';
+    }
+    const time=input('holdTime','Time · Pacific','',5,v=>{minutes=v?Number(v.slice(0,2))*60+Number(v.slice(3)):NaN;update()});
+    time.lastChild.type='time';time.lastChild.value=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
+    update();
+    view('Add to calendar',input('holdName','Private event',plan.title,90,v=>{plan.title=v;update()}),
+      select('holdDay','Date',[base,next].map(d=>[d,stamp(d).split(' · ')[0]]),day,v=>{day=Number(v);update()}),time,
+      select('holdLength','Length',[15,30,45,60].map(n=>[n,n+' min']),30,v=>{plan.duration=Number(v);update()}),help,save,
+      showList('On your schedule',agenda(state).map(h=>stamp(h.start)+' · '+h.duration+' min · '+h.title)));
+  }
+  function payroll(){
+    const f=record('bill')?.forecast||coachFixtures.variants.bill[''].forecast;
+    const rows=[['Opening cash',f.opening],['Expected receipts',f.receipts],['Operating costs',-f.operating],['Before payroll and bills',f.before],['Payroll',-f.payroll],['Scheduled bills',-f.bills]];
+    view('Check payroll',heading(money(f.payroll)+' projected payroll'),
+      showList('Dec 31 · Sample cash forecast',rows.map(([k,n])=>k+' · '+money(n))),
+      heading(money(f.after)+' left after payroll and bills'),
+      para('Includes Evergreen Supply once. This projection depends on collections. It does not verify timesheets or authorize payment.'),
+      action('closePay','Done',()=>modal.close(),true));
+  }
+  const notes=new Map();
+  function staff(id,to='Jordan'){
+    const context=record(id),key=id+':'+to;
+    const reached=id==='fence'&&state.history.some(e=>e.op==='outcome'&&e.receipt);
+    let body=notes.get(key)??(reached?'Gate access confirmed. Can you check the hinges and let me know your availability?':'Can you give me an update on '+context.title+'?');
+    const sendMsg=action('sendTeam','Send to '+to+' in demo',async()=>{
+      if(!body.trim()||!await commit(command(id,'message',{body,to})))return;
+      notes.delete(key);receipt('Team message sent',state.history[0].text,launch('video',id,'Open huddle'));
+    },true);sendMsg.disabled=!body.trim();
+    view('Message staff',para('About: '+context.title),select('recipient','To',[['Jordan','Jordan · Field lead'],['Casey','Casey · Office']],to,v=>staff(id,v)),
+      input('teamBody','Message',body,700,v=>{body=v;notes.set(key,v);sendMsg.disabled=!v.trim()},true),
+      para('Sending a message does not transfer ownership.'),sendMsg);
+  }
+  let note='';
+  function video(){
+    const joined=state.history.find(h=>h.op==='join'||h.op==='leave')?.op==='join';
+    if(!joined)return view('Team video huddle',showList('Westshore · Crew room',['Jordan and Casey · Sample participants','Discuss site access, quotes and the day’s schedule.']),
+      para('Simulated video room. No camera, microphone or meeting service.'),
+      action('joinRoom','Join demo room',async()=>{if(await commit(command('calendar','join')))video()},true));
+    const tiles=node('div','','tiles');for(const name of ['Jordan','Casey','You'])tiles.append(node('div',name));
+    view('In the demo huddle',tiles,para('Camera off · Mic off · Closing hides the room. Use Leave to end the exercise.'),
+      input('minutes','Private meeting note',note,500,v=>{note=v},true),
+      action('leaveRoom','Leave & save note',async()=>{
+        if(await commit(command('calendar','leave',{note}))){note='';receipt('Huddle ended',state.history[0].text)}
+      },true));
+  }
+  function quoteCents(id){
+    if(!sampleQuotes[id])return null;
+    return letters.has(id)?quoteTotal(parseLines(letters.get(id))):sampleQuotes[id]*100;
+  }
+  return {toolbar,buttons,suggest,tools,quoteCents,open,active:()=>activeId};
+})();
+</script>
+<script>
 $('resetDemo').onclick=()=>{$('resetConfirm').showModal();$('keepDemo').focus()};
 $('keepDemo').onclick=()=>$('resetConfirm').close();
 $('confirmReset').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
@@ -660,4 +1004,117 @@ boot().then(async()=>{
     openCoach(route);
   }
 });
-</script></body></html>
+</script><script>// Offline walkthrough only. Share one transcript across the workday, but keep follow-ups scoped.
+(()=>{
+  const panel=$('panel'),ask=$('ask'),question=$('question'),chat=$('chat');
+  const top=node('section','');top.id='chatTop';
+  const lower=node('section','');lower.id='coachRecords';
+  const header=panel.querySelector('.line'),disclosure=panel.querySelector(':scope > small');
+  header.querySelector('h2').textContent='Coach';
+  const expand=button('Expand',()=>{
+    const full=panel.classList.toggle('expanded');expand.textContent=full?'Collapse':'Expand';
+    expand.setAttribute('aria-expanded',String(full));
+  });expand.id='expandChat';expand.setAttribute('aria-expanded','false');
+  header.insertBefore(expand,$('close'));
+  question.placeholder='Ask about this sample day…';
+  ask.querySelector('label').hidden=true;
+  disclosure.textContent='Rule-based demo · Fictional records only · Chat can open work for review, not perform actions.';
+  lower.append(disclosure,$('topics'),$('prompts'),$('selected'));
+  top.append(header,chat,ask);panel.replaceChildren(top,lower);
+  const turns=[];
+  const draft=id=>record(id)?.status==='Draft' && !!sampleQuotes[id];
+  function fresh(a){
+    return isCurrent(a) && (!a.quoteId || (draft(a.quoteId) && a.cents===workDesk.quoteCents(a.quoteId)));
+  }
+  function render(){
+    chat.replaceChildren(...turns.map(({q,a})=>{
+      const card=node('div','','answer');
+      card.append(node('strong',q),node('p',fresh(a)?a.text:'Records changed. Ask again for the latest answer.'));
+      if(!fresh(a)||layer.open||task.open||$('review').open)return card;
+      const links=node('div','','actions');
+      if(a.builder){
+        const b=button('Build quote',()=>{
+          if(busy||!fresh(a))return;
+          closeCoach();workDesk.open('quote',a.quoteId);
+        });b.dataset.work='quote';links.append(b);
+      }
+      for(const id of a.ids){
+        if(!record(id))continue;
+        const b=button('View '+names[id],()=>{
+          if(busy)return;
+          if(panel.classList.contains('expanded'))expand.click();
+          openCoach(id);$('selected').focus();$('selected').scrollIntoView({block:'nearest'});
+        });b.dataset.source=id;links.append(b);
+      }
+      if(links.children.length)card.append(links);
+      return card;
+    }));
+    chat.scrollTop=chat.scrollHeight;
+  }
+  window.coachChat={render};
+  ask.onsubmit=async e=>{
+    e.preventDefault();const q=question.value.trim(),focus=selected;
+    if(!q||!record(focus)||asking)return;
+    const last=turns.at(-1),prior=last?.focus===focus&&fresh(last.a)?last.a.ids:[];
+    asking=true;ask.querySelector('button').disabled=true;$('asking').textContent='';
+    try{
+      const response=await demoRequest('/api/ask',{body:JSON.stringify({question:q,focus,prior})});
+      if(!response.ok)throw Error();
+      const a=await response.json();
+      const build=/^(?:please )?(?:build|prepare|create|draft|open|make) (?:a |an |the )?(?:quote|estimate)[.?!]*$/i.test(q);
+      const total=/\b(?:total|how much|price)\b/i.test(q)&&/\b(?:quote|estimate)\b/i.test(q)&&!/(?:send|pay|book|cancel|delete|assign|invite|confirm|reserve|move)\b/i.test(q);
+      if(build||total){
+        const named=Object.keys(sampleQuotes).filter(id=>q.toLowerCase().includes(({draft:'cedar lane',pine:'pine ridge',oak:'oak terrace'})[id]));
+        const possible=state.items.filter(i=>draft(i.id));
+        const id=named.length?named[0]:draft(focus)?focus:possible[0]?.id;
+        a.ids=[];
+        if(!draft(id)||named.length>1||(!build&&!named.length&&!draft(focus)&&possible.length>1)){
+          a.text='Select an open estimate to review its quote.';
+        }else{
+          const cents=workDesk.quoteCents(id);
+          Object.assign(a,{quoteId:id,cents,ids:[id],builder:true});
+          a.text=record(id).title+' · '+(cents?workFixtures.dollars(cents)+' before tax.':'Check the quantities and prices.')+' Open the quote builder to review. Nothing sent.';
+        }
+      }
+      turns.push({q,a,focus});if(turns.length>12)turns.shift();
+      if(question.value.trim()===q)question.value='';render();
+    }catch{$('asking').textContent='Could not verify the answer. Try again.'}
+    finally{asking=false;ask.querySelector('button').disabled=false}
+  };
+  const layer=node('dialog','');layer.id='talkLayer';layer.setAttribute('aria-label','Ask Coach');document.body.append(layer);
+  function back(){
+    if(!layer.open)return;
+    panel.hidden=true;$('launcher').setAttribute('aria-expanded','false');
+    $('dock').prepend(panel);layer.close();
+  }
+  function during(id){
+    if(!state||busy||layer.open)return;
+    selected=record(id)?id:state.items[0].id;
+    layer.append(panel);panel.hidden=false;layer.showModal();renderPanel();question.focus();
+  }
+  layer.oncancel=e=>{e.preventDefault();back()};
+  $('close').addEventListener('click',e=>{if(layer.open){e.stopImmediatePropagation();back()}},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.open){e.stopImmediatePropagation();e.preventDefault();back()}},true);
+  const review=button('Ask Coach',()=>during(pending?.id));review.id='chatReview';$('review').append(review);
+  const task=$('task');
+  task.addEventListener('close',()=>{if(!task.open&&!panel.hidden)render()});
+  new MutationObserver(()=>{
+    const line=task.querySelector(':scope > .line');if(!line||$('chatHere'))return;
+    const chatHere=button('Ask Coach',()=>during($('job')?.value||$('mailThread')?.value||workDesk.active()||briefing?.ids[briefing.step]));
+    chatHere.id='chatHere';line.insertBefore(chatHere,$('dismissWork'));
+  }).observe(task,{childList:true});
+  const css=node('style',`
+    #panel:not([hidden]){height:min(760px,calc(100dvh - 106px));display:grid;grid-template-rows:25% minmax(0,1fr);padding:0;overflow:hidden}
+    #panel.expanded:not([hidden]){grid-template-rows:minmax(0,1fr) 0}
+    #panel.expanded #coachRecords{visibility:hidden}#chatTop #chat p{white-space:pre-wrap;overflow-wrap:anywhere}#chatTop #asking{font-size:12px;max-height:40px;overflow:auto}#chatTop .answer button{height:auto;white-space:normal}
+    #chatTop{padding:3px 12px 9px;min-height:0;min-width:0;background:#eaf4ed;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-bottom:1px solid #a5c4b4}
+    #chatTop>.line{display:flex;gap:4px;flex-wrap:nowrap}#chatTop h2{font-size:17px;margin-right:auto}#chatTop>.line button{padding:4px 7px;font-size:13px;min-height:36px;background:none;border:none}
+    #panel #chat{overflow:auto;min-height:0;overscroll-behavior:contain;scroll-margin:0}#coachRecords>small{display:block;margin-bottom:12px}
+    #chatTop #chat .answer{padding:7px;margin:2px 0 5px;background:white;font-size:14px}#chatTop #chat p{background:transparent;margin:2px 0;line-height:1.3}
+    #coachRecords{overflow:auto;overscroll-behavior:contain;padding:12px;min-width:0;min-height:0}#coachRecords>.line{margin-bottom:8px}#chatTop #ask{margin:0}#chatTop .row{gap:5px}#chatTop #question{padding:8px}#chatTop #asking:empty{display:none}
+    #talkLayer{width:fit-content;max-width:100vw;padding:0;border:none;overflow:hidden}#talkLayer #panel{margin:0}#talkLayer :is(#topics,#selected,#chat .actions){display:none}
+    #chatTop .line h2{font-size:16px}#chatTop #chat{scrollbar-width:thin}#chatTop #chat .answer strong{font-size:13px;color:#517461}#chatTop #chat .answer{border:1px solid #d2e5d7}
+    #task>.line{position:sticky;top:0;background:#fffefa;z-index:2;padding-bottom:5px}#task>.line small{font-size:12px}#task>.line button{min-height:40px;padding:6px 10px}
+    @media(max-height:600px){#panel:not([hidden]){grid-template-rows:112px minmax(0,1fr)}#panel.expanded:not([hidden]){grid-template-rows:100% 0}}
+  `);document.head.append(css);
+})();</script></body></html>
