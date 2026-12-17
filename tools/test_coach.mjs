@@ -61,6 +61,8 @@ try {
  assert.equal(new Set(all.map(x=>x.mid)).size,44);
  assert(all.every((x,j)=>!j||Number(x.at)<Number(all[j-1].at)));
  for(const status of ['Missed','Needs review'])assert(all.filter(x=>x.type==='Email'&&x.status===status&&Number(x.at)<-1440).length>=2);
+ await click('#threads details summary');await click('#threads details[open] .primary');assert(await js(`$('task').open&&$('taskName').innerText.includes('Derek')`));await click('#dismissWork');
+ await click('#threads details[open] summary');
  const hit=all.find(x=>x.type==='Email'&&x.status==='Missed');
  await choose('commSource',hit.source);await choose('commUrgency',hit.urgency);await choose('commType',hit.type);await choose('commStatus',hit.status);
  assert.deepEqual(await rows(),all.filter(x=>['source','urgency','type','status'].every(k=>x[k]===hit[k])));
@@ -173,11 +175,97 @@ try {
  await ask('What is the quote total?', '875.51');await click('#close');
  console.log('PASS: retained edit invalidates an open transcript without nested chat');
  console.log('PASS: action desk, missed/reached calls, quote, email preview, calendar, payroll, staff, huddle, reset');
+ // Incoming work is independent of read receipts, and can be completed from any surface.
+ await nav(pagePath);await nav(demo+'#briefing');await wait(`document.querySelector('#guide h2')`);
+ assert(await js(`$('guide').innerText.includes('Cody')`),'Missing inbox priority in guided briefing');
+ await click('#inboxRound');await wait(`$('task').innerText.includes('Lorna Abernathy')&&$('task').innerText.includes('Marcus Oduya')`);
+ assert(await js(`(()=>{
+   const ids=[...$('task').querySelectorAll('[data-thread]')].map(b=>b.dataset.thread);
+   const open=state.inbox.filter(m=>m.open);
+   return ids.length===open.length&&open.every(m=>ids.includes(m.id))&&ids[0]===open[0].id;
+ })()`),'Review must link every open message once, priority first');
+ await choose('roundScope','Accounting');
+ assert(await js(`$('task').querySelectorAll('[data-thread]').length===1&&$('task').innerText.includes('Marcus Oduya')`));
+ await click('#dismissWork');
+ const rowFor=async sender=>await js(`state.inbox.find(m=>m.sender===${JSON.stringify(sender)})`);
+ const launchThread=async sender=>{const m=await rowFor(sender);await click(`#queue [data-thread="${m.id}"]`);await wait(`$('task').open`)};
+ const confirmSource=async()=>{await click('#previewSource');await click('#applySource');await wait(`$('sourceReceipt')!==null`);await click('#sourceDone')};
+ await click('#guide [data-thread]');await click('#act-callBack');await setField('sourceNote','Tried the driver');await confirmSource();
+ assert.equal((await rowFor('Cody')).status,'Action required');await click('#finishReview');
+ const followUp='What did she ask for?';
+ const followUpAnswer=async(q=followUp)=>{
+   await ask(q,q);
+   return js(`$('chat').lastElementChild.querySelector('p').textContent`);
+ };
+ await click('#launcher');
+ const urgentEmails=await followUpAnswer('Show urgent emails');
+ assert.match(urgentEmails,/\(6\)/);assert(!urgentEmails.includes('Cody'));
+ assert(await js(`(()=>{const ids=[...$('chat').lastElementChild.querySelectorAll('[data-thread]')].map(b=>b.dataset.thread);
+   return ids.length===6&&ids.every(id=>triage.find(id).type==='Email')})()`));
+ assert.match(await followUpAnswer('Which urgent messages are still open?'),/\(14\)/);
+ const pair=await followUpAnswer('Show me Cody and Lorna Abernathy');
+ await ask('Who is Lorna Abernathy?', 'fence quote');
+ const urgency=await followUpAnswer('Is her message urgent?');
+ assert.deepEqual({both:pair.includes('Cody')&&pair.includes('Lorna Abernathy'),
+   scoped:urgency.includes('Lorna Abernathy')&&/low/i.test(urgency)&&!urgency.includes('Cody')},
+   {both:true,scoped:true},'Sender selection and contextual urgency');
+ for(const ref of ['it','this','that'])assert.match(await followUpAnswer(`Is ${ref} urgent?`),/Urgency: Low/);
+ assert.match(await followUpAnswer(),/Lorna Abernathy/);
+ await click('#topics [aria-pressed=false]');
+ const switched=await followUpAnswer();
+ await ask('Who is Lorna Abernathy?', 'fence quote');await click('#chat .answer:last-child [data-thread]');
+ await click('#act-quoteMail');await setField('sourceAmount','-1');assert(await js(`$('previewSource').disabled`));
+ await setField('sourceAmount','890.35');await setField('sourceNote','<b>Fence repairs</b> · materials and labour');
+ await click('#chatHere');await ask('Who is Marcus Oduya?', 'Jacklin Road');
+ await ask(followUp,'fence quote');const threadFocus=await js('selected');await click('#close');
+ await click('#previewSource');assert(await js(`$('task').innerText.includes('890.35')&&!$('task').querySelector('b')`));
+ await click('#editSource');assert(await js(`$('sourceAmount').value==='890.35'`));await confirmSource();
+ assert.equal((await rowFor('Lorna Abernathy')).status,'Awaiting response');assert(await js(`$('bankClose').innerText.includes('31,500')`));
+ await click('#launcher');assert.equal(await js('selected'),threadFocus);
+ assert(await js(`$('chat').lastElementChild.innerText.includes('Records changed')`));
+ const stale=await followUpAnswer();await click('#close');
+ assert.deepEqual({switched:switched.includes('Lorna Abernathy'),stale:stale.includes('Lorna Abernathy')},
+   {switched:false,stale:false},'Pronoun reused an out-of-context inbox message');
+ console.log('PASS: inbox pronouns respect current thread, focus and record freshness');
+ await click('#accounts [data-thread]');await click('#act-respond');await setField('sourceNote','Please confirm the new billing address.');await confirmSource();
+ assert.equal((await rowFor('Marcus Oduya')).status,'Awaiting response');
+ await launchThread('Marcus Oduya');await click('#act-remember');await setField('sourceNote','Sample invoice needs a unit number.');await confirmSource();
+ assert(await js(`$('knowledge').textContent.includes('Sample invoice needs a unit number.')`));
+ await launchThread('Marcus Oduya');await click('#act-resolve');await setField('sourceNote','Checked and corrected the sample billing record.');await confirmSource();
+ assert.equal((await rowFor('Marcus Oduya')).status,'Resolved');assert(!await js(`$('accounts').querySelector('[data-thread]')!==null`));
+ await launchThread('Cody');await click('#act-assign');await setField('sourceNote','Check safety and return the call.');await confirmSource();
+ assert.equal((await rowFor('Cody')).owner,'Jordan');
+ await launchThread('Trevor Pike');await click('#linkSchedule');await click('#refreshDay');await wait(`$('holdTime')`);
+ assert(await js(`$('holdName').value.includes('Trevor Pike')`));await click('#addHold');await wait(`$('doneWork')`);await click('#doneWork');
+ assert.equal((await rowFor('Trevor Pike')).status,'Scheduled');assert(await js(`$('agendaList').innerText.includes('Trevor Pike')`));
+ await click('#evening');await click('#confirm');await wait(`$('dayReview').innerText.includes('Inbox outcomes')`);
+ assert(await js(`$('dayReview').innerText.includes('Marcus Oduya')`));
+ await click('#morning');await click('#confirm');await wait(`state.clock.now>1440`);
+ assert.equal((await rowFor('Cody')).owner,'Jordan');assert.equal((await rowFor('Trevor Pike')).status,'Action required');
+ await click('#resetDemo');await click('#confirmReset');await wait(`typeof state!=='undefined'&&state?.inbox?.length===44&&!state.history.length`);
+ assert(await js(`$('knowledge').textContent.indexOf('Sample invoice needs')===-1`));
+ console.log('PASS: inbox to Coach, briefing, safety callback, quote, billing, knowledge, handoff, scheduled follow-up, day review and reset');
+
+ await launchThread('Marcus Oduya');await click('#act-remember');await setField('sourceNote','Check the unit number.');await confirmSource();
+ await launchThread('Marcus Oduya');await click('#act-remember');
+ assert.equal(await js(`$('sourceNote').value`),'Check the unit number.');
+ await click('#task [data-thread]');await click('#act-forget');await confirmSource();
+ await launchThread('Marcus Oduya');await click('#act-remember');
+ assert.equal(await js(`$('sourceNote').value`),'','Forgotten note reappeared in the editor');await click('#dismissWork');
+ console.log('PASS: forgetting a note clears the reopened editor');
+
  for(const w of [320,390,768,1024,1440]){
    await size(w);await nav(pagePath);await click('.ac-lead .ac-action');
    await wait(`location.hash==='#briefing'&&!!document.querySelector('#guide .promptBox')`);
    await js(`$('guide').scrollIntoView({block:'start'})`);await fit();await snap('actions-'+w);
    assert(await js(`$('workTools').getBoundingClientRect().top<innerHeight-80`));
+   await click('#inboxRound');await fitsTask();await snap('review-'+w);
+   await click('#task [data-thread="msg-43"]');await fitsTask();
+   assert(await js(`$('taskName').innerText.includes('Lorna Abernathy')&&$('act-quoteMail')!==null`));
+   await click('#dismissWork');assert(await js(`briefing.step===0&&!state.history.length`));
+   await click('#guide [data-thread]');await fitsTask();await click('#act-respond');await fitsTask();
+   assert(await js(`$('sourceNote').value.includes('safe')`));await snap('safety-'+w);
+   await click('#dismissWork');await click('#guide [data-thread]');await fitsTask();await snap('thread-'+w);await click('#dismissWork');
    await click('#launcher');assert(await js(`Math.abs($('chatTop').offsetHeight/$('panel').clientHeight-.25)<.01`));
    await click('#expandChat');assert(await js(`$('chatTop').offsetHeight>$('panel').clientHeight*.9`));await click('#expandChat');
    await ask('Build a quote','review');await click('#chat .answer:last-child [data-work=quote]');await fitsTask();

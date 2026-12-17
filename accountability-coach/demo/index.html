@@ -40,6 +40,8 @@
 .calNav{margin:16px 0 10px}#calendarDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:18px}#calendarDays button{display:grid;justify-items:center;gap:2px;padding:10px 0 6px;border-radius:12px}#calendarDays button[aria-current]{border:2px solid var(--ink)}#calendarDays [aria-pressed=true],.balance{background:var(--ink);color:#fff}#calendarDays button[aria-pressed=true] small{color:white}.hub #clearComm{height:44px;padding:6px 12px}#calendarDays button:after{content:'';width:6px;height:6px;border-radius:50%}#calendarDays .hasItems:after{background:var(--orange)}#calendarDays strong{font-size:19px}.agendaItem{display:grid;grid-template-columns:130px minmax(0,1fr) auto;align-items:center;padding:10px 0;gap:8px;margin-top:8px;border-top:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}.agendaItem button{min-height:38px}.cashLayout{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;margin:20px 0 12px}.balance{padding:22px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}.balance small{color:#ffda9e;font-size:15px}.balance strong{letter-spacing:-.05em;font-size:clamp(32px,4vw,46px);line-height:1.1}.balance span{font-size:14px}#cashRows{margin:0;display:grid;grid-template-columns:1fr auto;font-size:15px}#cashRows>*{padding:7px 0;border-bottom:1px solid var(--line)}#cashRows dd{text-align:right;margin:0;font-weight:720;font-variant-numeric:tabular-nums}#cashRows :is(dt,dd):nth-of-type(4){font-weight:800;border-bottom:2px solid #749188}
 @media(max-width:680px){#calendarDays{gap:3px}#calendarDays button{border-radius:8px;min-width:0}#calendarDays small{font-size:11px}.agendaItem{grid-template-columns:1fr auto}.agendaItem span{grid-area:2/1/3/3}.cashLayout{grid-template-columns:minmax(0,1fr);gap:10px}#cashRows{font-size:14px}.balance{padding:16px}}
 
+.inboxWork{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.threadLink{display:block;text-align:left;white-space:pre-line;overflow-wrap:anywhere;line-height:1.36;max-width:100%;margin:7px 0;min-height:42px;font-weight:650}.inboxWork .threadLink,#feed .threadLink{width:100%;background:#eff6ee;color:var(--ink)}.inboxWork .threadLink:hover,#feed .threadLink:hover{background:#d6e9dc}.flowList{max-height:340px;overflow:auto;scroll-padding:6px}.flowAlert{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}.flowAlert:empty{display:none}.flowAlert .threadLink{background:#ffebcf;color:#692d12;border-color:#db9552;padding:8px 11px}.launch .flowAlert small{color:#fff}#guide .flowAlert .threadLink{font-size:14px;margin:5px 0}#queue label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:8px 0}#workScope{color:var(--ink);background:white;border:1px solid #bccdc1;border-radius:10px;padding:10px;max-width:80%;font-size:16px}.letter button{margin:4px}.letter .threadState{font-weight:700}.tags .workBadge{background:#dceae2;color:#194539}.hub .tags{max-width:220px}#chat .threadLink{width:auto}.agendaItem .threadLink{margin:0}
+
 .demoActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:730;font-size:14px}
 .demoActions a{color:inherit}.demoActions button{background:#fff1dc}.demoActions small{display:none}
 @media(max-width:650px){header .wrap{gap:4px}.demoActions{width:100%;justify-content:space-between}.intro{margin:16px 0}.demo{line-height:1.4}}
@@ -177,8 +179,9 @@ function snapshot(){
   const rank=x=>x.overdue?0:x.reviewDue?1:x.dueAt!=null?2:x.id==='calendar'?4:3;
   open.sort((a,b)=>rank(a)-rank(b)||(a.dueAt||0)-(b.dueAt||0));
   const feed=open.map(x=>({...x,kind:x.overdue?'Overdue':x.reviewDue?'Review due':x.revisions?'Recommitted':x.status==='Awaiting Jordan'?'Handoff pending':x.dueAt!=null?'Due today':x.status==='Possible fit'?'Opportunity':x.status}));
-  const stale=recap&&JSON.stringify(recap.versions)!==JSON.stringify(versions({items}));
-  return {items,clock,role:'owner',feed,brief:open.slice(0,3).map(x=>x.id),history:[...events].reverse(),unread:items.filter(x=>x.unread).length,recap:recap?{...recap,stale}:null};
+  const stale=recap&&(recap.inboxEvents!==events.filter(h=>h.mid).length||JSON.stringify(recap.versions)!==JSON.stringify(versions({items})));
+  const inbox=globalThis.inboxModel?.project(coachFixtures.communications,events,now)||[];
+  return {items,inbox,clock,role:'owner',feed,brief:open.slice(0,3).map(x=>x.id),history:[...events].reverse(),unread:items.filter(x=>x.unread).length,recap:recap?{...recap,stale}:null};
 }
 const validText=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
 const contacts={draft:'cedar@example.com',pine:'pine@example.com',oak:'oak@example.com',fence:'samira@example.com'};
@@ -209,7 +212,11 @@ function action(c,s){
   const {id,op,key,version,target,reason}=c,x=s.items.find(x=>x.id===id),body=JSON.stringify(c);
   if(!key||c.confirmed!==true)return false;
   if(receipts.has(key))return receipts.get(key)===body;
-  if(id==='clock'){
+  const msg=s.inbox.find(m=>m.id===id);
+  if(msg){
+    const receipt=inboxModel.receipt(c,msg);if(!receipt)return false;
+    log(id,op,receipt.text,receipt.data);
+  }else if(id==='clock'){
     if(version!==s.clock.version)return false;
     if(op==='backlog'&&s.clock.canImport){for(const k of ['pine','oak']){active.add(k);log(k,'imported')}}
     else{
@@ -247,8 +254,10 @@ function action(c,s){
     log(id,op,'Practice calendar refreshed. No account connected.');
   }else if(op==='hold'){
     if(id!=='calendar'||x.status!=='Resolved'||!validText(c.title,90)||!available(s,c.start,c.duration))return false;
+    const source=s.inbox.find(m=>m.id===c.mid);
+    if(c.mid!==undefined&&(!source?.open||c.sourceVersion!==source.version))return false;
     log(id,op,`Private hold · ${c.title} · ${stamp(c.start)} · ${c.duration} min. No invitation sent.`,
-        {receipt:true,title:c.title,start:c.start,duration:c.duration});
+        {receipt:true,title:c.title,start:c.start,duration:c.duration,...(source?{mid:source.id}:{})});
   }
   else if(op==='message'){
     if(!['Jordan','Casey'].includes(c.to)||!validText(c.body,700))return false;
@@ -271,6 +280,8 @@ function action(c,s){
 function answer(c,s){
   const q=c.question.toLowerCase().trim(),ctx=c.prior.length?c.prior:[c.focus],open=s.feed;
   const result=(ids,text)=>({ids,text,versions:versions(s),via:'Sample records'});
+  const response=globalThis.inboxModel?.answer(s,q,c.mid);
+  if(response)return {...result([],response.text),mids:response.mids,revision:s.clock.version};
   const find=id=>s.items.find(x=>x.id===id);
   const report=(list,empty='No matching open items in the sample records.')=>result(list.map(x=>x.id),list.map(x=>`${x.title} · ${x.owner} · ${x.due}. ${x.detail} ${list.length===1?x.evidence.join(' '):''}`).join('\n\n')||empty);
   if(/^(please |can you |could you )?(send|book|invite|assign|pay|call|move|confirm|cancel|delete|reserve)\b/.test(q))return result([],'No action taken. Chat is read-only. Review the record to make a change.');
@@ -278,9 +289,9 @@ function answer(c,s){
   if(/what (have i|did i|have we|did we) (do|finish|accomplish)|what got done|my progress/.test(q)){
     const yesterday=/\byesterday\b/.test(q);
     const targetDay=Math.floor(now/day)-(yesterday?1:0);
-    const done=s.history.filter(e=>['outcome','sent','reply','message','hold','leave'].includes(e.op)&&Math.floor(e.minute/day)===targetDay);
+    const done=s.history.filter(e=>['outcome','sent','reply','message','hold','leave','respond','quoteMail','callBack','assign','resolve','reopen'].includes(e.op)&&Math.floor(e.minute/day)===targetDay);
     const empty=yesterday?'No completed actions yesterday.':'No completed actions today yet. Ask me what to do first.';
-    return result([...new Set(done.map(e=>e.id))],done.map(h=>h.text).join('\n')||empty);
+    return {...result([...new Set(done.map(e=>e.id).filter(find))],done.map(h=>h.text).join('\n')||empty),revision:s.clock.version};
   }
   if(/\b(schedule|agenda|calendar)\b/.test(q)&&!/sync|stale|lunch|alex|reserve|invitation/.test(q)){
     if(find('calendar').status!=='Resolved')return result(['calendar'],'The sample calendar is stale. Refresh it before choosing a time.');
@@ -333,7 +344,7 @@ globalThis.demoRequest=async(url,opt={})=>{
   else if(url==='/api/conversations')data=[];
   else if(url==='/api/recap'){
     if(cmd.confirmed!==true||JSON.stringify(versions(s))!==JSON.stringify(cmd.versions))ok=false;
-    else{recap={versions:cmd.versions,simulation:stamp(now),at:date(now).toISOString(),items:cmd.ids.map(id=>s.items.find(x=>x.id===id))};data=snapshot()}
+    else{recap={versions:cmd.versions,inboxEvents:events.filter(h=>h.mid).length,inboxOpen:s.inbox.filter(m=>m.open).length,simulation:stamp(now),at:date(now).toISOString(),items:cmd.ids.map(id=>s.items.find(x=>x.id===id))};data=snapshot()}
   }else if(url!=='/api/state')ok=false;
   return {ok,json:async()=>copy(data)};
 };
@@ -468,7 +479,7 @@ function render(){
     const b=entry('Fence customer · F-17','New availability for the existing callback','+',()=>review(fence,'followup'));
     b.dataset.email='followup';$('emails').prepend(b);
   }
-  $('history').replaceChildren(...history.map(h=>{const p=node('p',h.text);p.prepend(node('small',names[h.id]+' · '+(h.simulation||new Date(h.at).toLocaleString('en-CA',{timeZone:'America/Vancouver'})+' PT')));return p}));
+  $('history').replaceChildren(...history.map(h=>{const p=node('p',h.text);p.prepend(node('small',(names[h.id]||'Inbox')+' · '+(h.simulation||new Date(h.at).toLocaleString('en-CA',{timeZone:'America/Vancouver'})+' PT')));return p}));
   if(!history.length)$('history').append(node('p','Confirmed changes will appear here.'));
   $('badge').textContent=unread;$('badge').hidden=!unread;
   $('launcher').setAttribute('aria-label',`Coach · ${unread} unread`);
@@ -676,12 +687,14 @@ function renderDay(){
     const details=node('details','');
     const time=new Date(recap.at).toLocaleString('en-CA',{timeZone:'America/Vancouver',dateStyle:'medium',timeStyle:'short'});
     details.append(node('summary','Morning recap · '+(recap.simulation??(time+' PT'))),...recapRows(recap.items));
+    if(Number.isInteger(recap.inboxOpen))details.append(node('p',`Inbox at recap · ${recap.inboxOpen} follow-ups open`));
     details.open=!recap.stale;
     $('recap').replaceChildren();
     if(recap.stale)$('recap').append(node('strong','Records changed since this recap. See current commitments.'));
     $('recap').append(details);
   }
   renderGuide();
+  window.triage?.summary();
 }
 function showStep(){renderGuide();$('guide').focus();$('guide').scrollIntoView({block:'start'})}
 $('startBrief').onclick=()=>{
@@ -739,6 +752,7 @@ function renderGuide(){
     button('End review',()=>{briefing=null;renderDay();$('startBrief').focus()}));
   bar.querySelector('button').id='finishReview';
   g.replaceChildren(bar);
+  window.triage?.brief(g,step===ids.length);
   const nav=node('div','','actions');
   if(step>0)nav.append(button('Back',()=>{briefing.step--;showStep()}));
   if(step===ids.length){
@@ -800,6 +814,7 @@ window.workDesk=(()=>{
   const view=(title,...content)=>{
     const h=node('h2',title);h.id='taskName';h.tabIndex=-1;
     const line=node('div','','line');line.append(node('small','Practice only · No external actions'),action('dismissWork','Close',()=>modal.close()));
+    delete modal.dataset.mid;
     modal.replaceChildren(line,h,...content);
     if(!modal.open)modal.showModal();h.focus();modal.scrollTop=0;
   };
@@ -956,13 +971,14 @@ window.workDesk=(()=>{
       ...(hasQuote?[action('detach','Remove attachment',()=>{m.attached=false;compose(id)})]:[])));
     view('Reply to email',...fields,preview,...outbox());
   }
-  function calendar(id,preferredDay){
+  function calendar(id,preferredDay,source){
     if(record('calendar').status!=='Resolved')return view('Check your calendar',para(record('calendar').detail),
-      action('refreshDay','Refresh sample schedule',async()=>{if(await commit(command('calendar','sync')))calendar(id,preferredDay)},true));
+      action('refreshDay','Refresh sample schedule',async()=>{if(await commit(command('calendar','sync')))calendar(id,preferredDay,source)},true));
     const base=Math.floor(state.clock.now/1440)*1440,next=state.clock.morning-465;
     const days=[base,next].includes(preferredDay)?[preferredDay]:[base,next];
     const when=days.flatMap(d=>Array.from({length:35},(_,n)=>d+480+n*15)).find(t=>available(state,t,30));
     const plan={title:id==='calendar'?'Review site work':'Follow up · '+record(id).title,start:when,duration:30};
+    if(source)Object.assign(plan,{title:('Follow up · '+source.sender+' · '+source.subject).slice(0,90),mid:source.id,sourceVersion:source.version});
     let day=when===undefined?days[0]:when>=next?next:base,minutes=(when??480)%1440;
     const help=para('');help.setAttribute('aria-live','polite');
     const save=action('addHold','Add private hold in demo',async()=>{
@@ -977,7 +993,7 @@ window.workDesk=(()=>{
     const time=input('holdTime','Time · Pacific','',5,v=>{minutes=v?Number(v.slice(0,2))*60+Number(v.slice(3)):NaN;update()});
     time.lastChild.type='time';time.lastChild.value=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
     update();
-    view('Add to calendar',input('holdName','Private event',plan.title,90,v=>{plan.title=v;update()}),
+    view('Add to calendar',...(source?[para('Linked to '+source.sender+' · Internal follow-up only. No invitation or resolution.')]:[]),input('holdName','Private event',plan.title,90,v=>{plan.title=v;update()}),
       select('holdDay','Date',[base,next].map(d=>[d,stamp(d).split(' · ')[0]]),day,v=>{day=Number(v);update()}),time,
       select('holdLength','Length',[15,30,45,60].map(n=>[n,n+' min']),30,v=>{plan.duration=Number(v);update()}),help,save,
       showList('On your schedule',agenda(state).map(h=>stamp(h.start)+' · '+h.duration+' min · '+h.title)));
@@ -1021,7 +1037,7 @@ window.workDesk=(()=>{
     if(!sampleQuotes[id])return null;
     return letters.has(id)?quoteTotal(parseLines(letters.get(id))):sampleQuotes[id]*100;
   }
-  return {toolbar,buttons,suggest,tools,quoteCents,open,active:()=>activeId};
+  return {toolbar,buttons,suggest,tools,quoteCents,open,active:()=>activeId,view,action,input,select,group,commit,calendar};
 })();
 </script>
 <script>coachFixtures.communications=[
@@ -1033,7 +1049,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "New",
     "type": "Email",
-    "at": 463
+    "at": 463,
+    "draft": "Is everyone clear of the icy driveway? Which entrance needs attention first, and when does the school bus arrive?"
   },
   {
     "sender": "Jamie Loft",
@@ -1043,7 +1060,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "New",
     "type": "Text",
-    "at": 460
+    "at": 460,
+    "draft": "What’s the nearest cross street, and is there a safe way to access the driveway?"
   },
   {
     "sender": "Ron Teasdale",
@@ -1053,7 +1071,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "New",
     "type": "Phone",
-    "at": 456
+    "at": 456,
+    "draft": "Is everyone safe and away from the stairs? Please let us know which entrance is affected and whether there is another way in."
   },
   {
     "sender": "Morgan Bell",
@@ -1063,7 +1082,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Text",
-    "at": 452
+    "at": 452,
+    "draft": "Thanks for flagging the school bus route. Is the west gate wide enough for the loader with the bucket attached?"
   },
   {
     "sender": "Stacy Munroe",
@@ -1074,7 +1094,8 @@ window.workDesk=(()=>{
     "status": "New",
     "type": "Social",
     "at": 449,
-    "platform": "Facebook"
+    "platform": "Facebook",
+    "draft": "We can look at a winter plan. How long is the driveway, and are you looking for salting as well as clearing?"
   },
   {
     "sender": "Cody",
@@ -1084,7 +1105,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "New",
     "type": "Text",
-    "at": 445
+    "at": 445,
+    "draft": "Are you safe and out of traffic? If anyone is hurt or in immediate danger, call emergency services. Where exactly on Sooke Road are you?"
   },
   {
     "sender": "Priya Nandan",
@@ -1094,7 +1116,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Email",
-    "at": 428
+    "at": 428,
+    "draft": "Can you send a photo of the damaged boards and an estimate of the fence length?"
   },
   {
     "sender": "Nadia Chow",
@@ -1104,7 +1127,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Text",
-    "at": 409
+    "at": 409,
+    "draft": "What kind of retaining wall do you have, and what needs repair?"
   },
   {
     "sender": "Walter Combs",
@@ -1114,7 +1138,8 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Read",
     "type": "Email",
-    "at": 397
+    "at": 397,
+    "draft": "Thanks for letting us know. Glad the driveway was clear when you needed it."
   },
   {
     "sender": "Dwayne Korsak",
@@ -1125,7 +1150,8 @@ window.workDesk=(()=>{
     "status": "Needs review",
     "type": "Social",
     "at": 393,
-    "platform": "Instagram"
+    "platform": "Instagram",
+    "draft": "Can you share a photo from a safe distance showing how far the wall is leaning?"
   },
   {
     "sender": "Shauna Ferris",
@@ -1135,7 +1161,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Email",
-    "at": 386
+    "at": 386,
+    "draft": "Thanks for the inventory update. How much ice melt is already allocated to the next routes?"
   },
   {
     "sender": "Harper at Dockside",
@@ -1145,7 +1172,8 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Missed",
     "type": "Phone",
-    "at": 384
+    "at": 384,
+    "draft": "I’m following up on your voicemail. What time is the delivery and which bay needs access?"
   },
   {
     "sender": "Barb Ellison",
@@ -1155,7 +1183,8 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Read",
     "type": "Text",
-    "at": 380
+    "at": 380,
+    "draft": "Thanks for taking the time to let us know. I’ll pass the feedback along to the crew."
   },
   {
     "sender": "Rick Donnelly",
@@ -1165,7 +1194,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Email",
-    "at": -234
+    "at": -234,
+    "draft": "What pickup windows are available for our bulk salt, and what reference should the driver bring?"
   },
   {
     "sender": "Tina Marchetti",
@@ -1175,7 +1205,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Read",
     "type": "Email",
-    "at": -329
+    "at": -329,
+    "draft": "Please keep people clear of the wall. Is anyone in danger or is the wall blocking an access route?"
   },
   {
     "sender": "Trevor Pike",
@@ -1185,7 +1216,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Text",
-    "at": -345
+    "at": -345,
+    "draft": "Which days next week work best for the cleanup? We’ll need to check availability before confirming a change."
   },
   {
     "sender": "Denise Okafor",
@@ -1195,7 +1227,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Phone",
-    "at": -388
+    "at": -388,
+    "draft": "Which start date and service coverage would you like us to check against the prior contract?"
   },
   {
     "sender": "Owen Blackwell",
@@ -1205,7 +1238,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Email",
-    "at": -455
+    "at": -455,
+    "draft": "Which neighbourhoods and types of snow clearing jobs do you most often need help with?"
   },
   {
     "sender": "NorthGrit",
@@ -1215,7 +1249,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Text",
-    "at": -457
+    "at": -457,
+    "draft": "Thanks. Which pickup window works for the salt order, and is a loading appointment required?"
   },
   {
     "sender": "Marla Suntz",
@@ -1225,7 +1260,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Email",
-    "at": -521
+    "at": -521,
+    "draft": "How long is the washed-out section, and can a small machine reach the path?"
   },
   {
     "sender": "Gus Pemberton",
@@ -1235,7 +1271,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Needs review",
     "type": "Phone",
-    "at": -536
+    "at": -536,
+    "draft": "Is anyone at risk from the water or nearby electrical equipment? Please tell us where the damaged line is, from a safe location."
   },
   {
     "sender": "Lena Fontaine",
@@ -1245,7 +1282,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Needs review",
     "type": "Text",
-    "at": -540
+    "at": -540,
+    "draft": "I’m sorry about the missed sidewalk. Is the entrance safe to use, and which section still needs attention?"
   },
   {
     "sender": "Russ Varty",
@@ -1255,7 +1293,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Text",
-    "at": -631
+    "at": -631,
+    "draft": "Do you have the approximate length and width of the gravel path so we can scope a one-time repair?"
   },
   {
     "sender": "Greg Pelletier",
@@ -1265,7 +1304,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Read",
     "type": "Email",
-    "at": -638
+    "at": -638,
+    "draft": "Please don’t drive the truck until it has been assessed. Are you parked safely, and where are you now?"
   },
   {
     "sender": "Noreen Fiske",
@@ -1275,7 +1315,8 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Read",
     "type": "Email",
-    "at": -705
+    "at": -705,
+    "draft": "Thanks for the feedback. Glad the early sidewalk clearing has worked well for the shop."
   },
   {
     "sender": "Priya",
@@ -1285,7 +1326,8 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Read",
     "type": "Text",
-    "at": -761
+    "at": -761,
+    "draft": "Thanks for the update. Which stop is affected by the Colwood delay, and do you need backup?"
   },
   {
     "sender": "Brent Ashworth",
@@ -1296,7 +1338,8 @@ window.workDesk=(()=>{
     "status": "New",
     "type": "Social",
     "at": -767,
-    "platform": "Instagram"
+    "platform": "Instagram",
+    "draft": "What yard equipment have you operated, and what days are you available for winter work?"
   },
   {
     "sender": "Colton Reyes",
@@ -1306,7 +1349,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Email",
-    "at": -873
+    "at": -873,
+    "draft": "Could you share the approximate driveway and walkway dimensions and whether you need salting?"
   },
   {
     "sender": "Holly Redmond",
@@ -1316,7 +1360,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Text",
-    "at": -920
+    "at": -920,
+    "draft": "Is this gate your only exit? Please let us know which gate it is so we can review the next visit."
   },
   {
     "sender": "Ollie Fenwick",
@@ -1326,7 +1371,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Missed",
     "type": "Text",
-    "at": -1509
+    "at": -1509,
+    "draft": "I’m sorry you were left waiting. Is there a safe route in and out, and which address was scheduled?"
   },
   {
     "sender": "Beatrice Wynn",
@@ -1336,7 +1382,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Needs review",
     "type": "Email",
-    "at": -1582
+    "at": -1582,
+    "draft": "Are you and your mother safe? Please avoid the icy steps and tell us which entrance needs checking."
   },
   {
     "sender": "Deb Sanderson",
@@ -1346,7 +1393,8 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Read",
     "type": "Text",
-    "at": -1875
+    "at": -1875,
+    "draft": "How many branches are left and where are they stacked? We can check the haul-away options."
   },
   {
     "sender": "Hank Olmstead",
@@ -1356,7 +1404,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Needs review",
     "type": "Email",
-    "at": -1973
+    "at": -1973,
+    "draft": "I’m sorry water is still collecting. Has the pooling reached the building, or is it confined to the yard?"
   },
   {
     "sender": "Marco",
@@ -1366,7 +1415,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "New",
     "type": "Text",
-    "at": -2192
+    "at": -2192,
+    "draft": "Is the equipment safely shut off? Where are you working, and which spare blower do you need?"
   },
   {
     "sender": "Felicity Granger",
@@ -1376,7 +1426,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Missed",
     "type": "Email",
-    "at": -2280
+    "at": -2280,
+    "draft": "Is everyone safe and clear of the branch? Please keep away from any downed wires. Where is access blocked?"
   },
   {
     "sender": "Ash Carriveau",
@@ -1386,7 +1437,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Text",
-    "at": -2760
+    "at": -2760,
+    "draft": "Thanks for following up. Has anything changed about the fence length or materials since the original request?"
   },
   {
     "sender": "Dale Hutchins",
@@ -1396,7 +1448,8 @@ window.workDesk=(()=>{
     "urgency": "Urgent",
     "status": "Needs review",
     "type": "Email",
-    "at": -3439
+    "at": -3439,
+    "draft": "Are you somewhere safe? Please don’t confront anyone. Which trailer is it, and when was it last secured?"
   },
   {
     "sender": "Vera Holt",
@@ -1406,7 +1459,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "New",
     "type": "Phone",
-    "at": -3523
+    "at": -3523,
+    "draft": "How long is the rural driveway and is there room for a truck to turn around safely?"
   },
   {
     "sender": "Ingrid Caswell",
@@ -1416,7 +1470,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Needs review",
     "type": "Email",
-    "at": -3651
+    "at": -3651,
+    "draft": "Thanks for following up. Are the parking area and access requirements still the same as in your original request?"
   },
   {
     "sender": "Yolanda Price",
@@ -1427,7 +1482,8 @@ window.workDesk=(()=>{
     "status": "Missed",
     "type": "Social",
     "at": -4550,
-    "platform": "Facebook"
+    "platform": "Facebook",
+    "draft": "I’m sorry about the missed visit. Is access to the lot safe right now, and which entrance is the priority?"
   },
   {
     "sender": "Marcus Oduya",
@@ -1437,7 +1493,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Read",
     "type": "Email",
-    "at": -4675
+    "at": -4675,
+    "draft": "Could you confirm the invoice reference and correct unit on Jacklin Road so we can check the billing address before making any change?"
   },
   {
     "sender": "Sherry Vantassel",
@@ -1447,7 +1504,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Missed",
     "type": "Email",
-    "at": -5141
+    "at": -5141,
+    "draft": "I’m sorry you had to call twice. Roughly how many patio stones have sunk, and is the area a trip hazard?"
   },
   {
     "sender": "Pete Underhill",
@@ -1457,7 +1515,8 @@ window.workDesk=(()=>{
     "urgency": "Normal",
     "status": "Needs review",
     "type": "Email",
-    "at": -6820
+    "at": -6820,
+    "draft": "What’s the revised delivery window for the de-icer, and is a partial shipment available sooner?"
   },
   {
     "sender": "Lorna Abernathy",
@@ -1467,9 +1526,289 @@ window.workDesk=(()=>{
     "urgency": "Low",
     "status": "Missed",
     "type": "Email",
-    "at": -9237
+    "at": -9237,
+    "draft": "Thanks for following up on the fence. Has the scope changed since the original quote, and what dates would suit you?"
   }
 ];</script>
+<script>// Local, deterministic triage. Message history, not the read badge, drives the work.
+globalThis.inboxModel=(()=>{
+  const rules=[
+    ['Informational',/thanks|happy with|great job/, 'No follow-up required.'],
+    ['Safety',/truck 2 stuck|brakes|trailer unlocked|crumbling|icy stairs|steps iced|broken sprinkler|fallen tree|ice buildup/, 'Check safety and location first. Confirm the response before assigning a crew.'],
+    ['Accounting',/invoice|billing|payment/, 'Match the invoice and confirm the billing address. Do not change the forecast.'],
+    ['Opportunity',/quote|price|pricing|winter plan|photos|contract renewal|referrals|retaining wall repairs|yard waste|gravel path/, 'Confirm scope and check prior correspondence before pricing.'],
+    ['Service issue',/no.show|missed|pooling|skipped/, 'Confirm what was missed and agree on a recovery plan.'],
+    ['Scheduling',/reschedule|access|running late|pickup|ready|delay|driveway|gate stuck|delivery/, 'Check availability and agree on timing. A private hold is not a booking.'],
+    ['Operations',/.*/, 'Check the request, assign an owner and confirm the outcome.']
+  ];
+  function project(data,events,now){
+    return data.map((m,i)=>{
+      const id='msg-'+i,trail=events.filter(h=>h.mid===id);
+      const [kind,,next]=rules.find(([,pattern])=>pattern.test((m.subject+' '+m.body).toLowerCase()));
+      const critical=kind==='Safety',info=kind==='Informational';
+      // These are Coach's internal response targets, never customer-promised deadlines.
+      const target=info?null:m.at+(critical?15:m.urgency==='Urgent'?30:m.status==='Missed'?120:1440);
+      let owner='Owner',status=info?'Informational':'Action required',fact=null,hold=null,reviewed=false;
+      for(const h of trail){
+        if(h.op==='remember')fact={note:h.note,minute:h.minute};
+        if(h.op==='forget')fact=null;
+        if(h.op==='reviewMail')reviewed=h.reviewed;
+        if(h.op==='assign'){owner=h.to;status=h.to==='Owner'?'Action required':'Delegated'}
+        if(!info&&(h.op==='respond'||h.op==='quoteMail'||h.op==='callBack'&&h.result==='reached'))status='Awaiting response';
+        if(h.op==='hold'){hold=h;status='Scheduled'}
+        if(h.op==='resolve')status='Resolved';
+        if(h.op==='reopen')status='Action required';
+      }
+      if(status==='Scheduled'&&hold.start+hold.duration<=now)status='Action required';
+      const open=!['Resolved','Informational'].includes(status);
+      const dueAt=status==='Scheduled'?hold.start+hold.duration:target;
+      const overdue=open&&Number.isInteger(dueAt)&&now>dueAt;
+      const rank=critical&&/truck 2 stuck/.test(m.subject.toLowerCase())?0:critical?1:m.urgency==='Urgent'?2:m.status==='Missed'?3:m.status==='Needs review'?4:kind==='Opportunity'?5:6;
+      const evidence=trail.filter(h=>['assign','respond','quoteMail','callBack','hold','resolve','reopen'].includes(h.op)).reverse();
+      return {...m,id,kind,next,status,intake:m.status,owner,open,overdue,dueAt,target,fact,hold,reviewed,evidence,
+        version:trail.length+':'+now,rank:open?rank:9,trail:[...trail].reverse()};
+    }).sort((a,b)=>a.rank-b.rank||Number(b.overdue)-Number(a.overdue)||b.at-a.at);
+  }
+  function receipt(c,m){
+    if(c.version!==m.version)return null;
+    const op=c.op,note=typeof c.note==='string'?c.note.trim():'';
+    const data={mid:m.id,receipt:true};let text;
+    if(op==='reviewMail'&&typeof c.reviewed==='boolean'&&c.reviewed!==m.reviewed){
+      data.reviewed=c.reviewed;text=c.reviewed?'Marked reviewed':'Review undone';
+    }else if(op==='forget'&&m.fact)text='Removed from Coach knowledge';
+    else if(op==='reopen'&&m.status==='Resolved')text='Reopened for follow-up';
+    else{
+      if(!note||note.length>700)return null;
+      data.note=note;
+      if(op==='remember'){if(note.length>240)return null;text='Verified note saved'}
+      else if(m.status==='Resolved')return null;
+      else if(op==='resolve'&&m.open&&note.length>=5)text='Resolved · reported outcome';
+      else if(op==='respond')text='Simulated '+(m.type==='Phone'?'text':m.platform||m.type)+' reply';
+      else if(op==='quoteMail'&&m.kind==='Opportunity'&&Number.isSafeInteger(c.cents)&&c.cents>0&&c.cents<=99999999){
+        data.cents=c.cents;text='Simulated quote · '+workFixtures.dollars(c.cents)+' before tax · not revenue';
+      }else if(op==='assign'&&m.open&&['Jordan','Casey','Owner'].includes(c.to)&&c.to!==m.owner){
+        data.to=c.to;text='Assigned to '+c.to+' · acceptance not confirmed';
+      }else if(op==='callBack'&&['missed','reached'].includes(c.result)){
+        data.result=c.result;text=c.result==='missed'?'Simulated callback · no answer':'Simulated callback · reached';
+      }else return null;
+      text+=' · '+note;
+    }
+    return {text:m.sender+' · '+text,data};
+  }
+  const normalize=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const coreQuestion=q=>/\b(payroll|schedule|forecast|what changed|agenda|calendar|what did i do)\b/.test(q);
+  function isReference(question){
+    const q=normalize(question);
+    return !coreQuestion(q)&&/\b(this|that|it|her|his|their|him|them|she|he|they|selected|current)\b/.test(q);
+  }
+  function answer(s,question,mid){
+    const q=normalize(question),all=s.inbox,open=all.filter(x=>x.open);
+    const contains=t=>(' '+q+' ').includes(' '+normalize(t)+' ');
+    const full=all.filter(m=>m.sender.includes(' ')&&contains(m.sender));
+    let remaining=' '+q+' ';
+    for(const m of full)remaining=remaining.replaceAll(' '+normalize(m.sender)+' ',' ');
+    const words=new Set(remaining.trim().split(' '));
+    // A standalone sender (Priya) takes precedence over a first-name alias.
+    const standalone=new Set(all.filter(m=>!m.sender.includes(' ')).map(m=>normalize(m.sender)));
+    let matches=all.filter(m=>{
+      const name=normalize(m.sender),first=name.split(' ')[0];
+      return full.includes(m)||words.has(first)&&(name===first||!standalone.has(first));
+    });
+    if(!matches.length)matches=all.filter(m=>normalize(m.subject).length>7&&contains(m.subject));
+    const inboxWide=/\b(inbox|communications|messages|texts|emails|social|phone calls)\b/.test(q);
+    if(!matches.length&&!inboxWide&&coreQuestion(q))return null;
+    const selected=!inboxWide&&all.find(m=>m.id===mid);
+    if(!matches.length&&selected&&isReference(q))matches=[selected];
+    const list=(title,items)=>({text:`${title} (${items.length})`+items.slice(0,6).map(m=>`\n${m.sender} · ${m.subject} · ${m.status}`).join('')+(items.length>6?'\nSee Work for the full queue.':''),mids:items.slice(0,6).map(m=>m.id)});
+    if(!matches.length){
+      if(/knowledge|remember|verified notes/.test(q)&&!selected)return list('Verified notes and recorded activity',all.filter(m=>m.fact||m.evidence.length));
+      if(!selected&&/what (have i|did i|have we|did we) (do|finish|accomplish)|what got done|my progress/.test(q))return null;
+      if(!selected&&/what should i do first|top priorit|what s first|what do i do first/.test(q)&&open.length){
+        const lead=open[0],core=s.feed[0];
+        return {mids:[lead.id],text:`Inbox: ${lead.sender} · ${lead.subject} · ${lead.status}. ${lead.next}`+(core?`\nCore priority: ${core.title} · ${core.due}.`:'')};
+      }
+      const type=/\btexts?\b/.test(q)?'Text':/\bemails?\b/.test(q)?'Email':/\bsocial\b/.test(q)?'Social':/\b(phone|calls?)\b/.test(q)?'Phone':null;
+      const urgent=/urgent|emergenc|safety/.test(q),stillOpen=/still open|all open/.test(q);
+      const channel=type?all.filter(m=>m.type===type):all;
+      const pending=channel.filter(m=>m.open&&(!urgent||m.urgency==='Urgent'||m.kind==='Safety'));
+      if(/opportunit|sales lead/.test(q)){
+        const missed=/missed|did i miss/.test(q);
+        return list(missed?'Missed opportunities':'Open opportunities',pending.filter(m=>m.kind==='Opportunity'&&(!missed||m.intake==='Missed')));
+      }
+      if(/missed (calls?|emails?|messages?)|did i miss/.test(q))return list('Missed and still open',pending.filter(m=>m.intake==='Missed'));
+      if(/billing|invoice issues/.test(q))return list('Accounting follow-ups',pending.filter(m=>m.kind==='Accounting'));
+      if(urgent)return list('Urgent and safety follow-ups',pending);
+      if(!selected&&stillOpen){
+        const a=list('Open inbox commitments',pending);
+        if(!type&&!inboxWide)a.text+='\nCore work: '+(s.feed.map(x=>x.title+' · '+x.status).join('; ')||'None');
+        return a;
+      }
+      if(selected)matches=[selected];
+      else if(inboxWide)return list('Inbox',channel);
+      else return null;
+    }
+    if(matches.length>1)return list('Which message?',matches);
+    const m=matches[0],draft=/draft|reply|respond|say/.test(q)&&m.status!=='Resolved';
+    const parts=[`${m.sender} · ${m.subject} · ${m.platform||m.type}`,m.body,`${m.status} · ${m.owner} · ${m.kind} · Urgency: ${m.urgency}`];
+    if(m.open)parts.push(m.next+' Internal target: '+workFixtures.stamp(m.dueAt)+(m.overdue?' · overdue':''));
+    for(const h of m.evidence.slice(0,3))parts.push(h.simulation+' · '+h.text);
+    if(m.fact)parts.push('Verified note: '+m.fact.note);
+    if(draft)parts.push('Draft only: '+m.draft);
+    return {text:parts.join('\n'),mids:[m.id]};
+  }
+  return {project,receipt,answer,isReference};
+})();
+</script>
+<script>// Work from the same confirmed event stream as the desk and calendar.
+window.triage=(()=>{
+  const {view,action,input,select,group,commit}=workDesk;
+  const {stamp,dollars}=workFixtures, drafts=new Map();
+  const find=id=>state.inbox.find(m=>m.id===id);
+  const command=(m,op,fields)=>({id:m.id,op,key:crypto.randomUUID(),version:m.version,confirmed:true,work:true,...fields});
+  const line=m=>[m.kind,m.owner,m.status,m.open?(m.overdue?'Past target · ':'Target · ')+stamp(m.dueAt):''].filter(Boolean).join(' · ');
+  const task=$('task');
+  const current=()=>task.open?task.dataset.mid:null;
+  function sheet(m,title,...content){view(title,...content);task.dataset.mid=m.id}
+  function link(id,text){const b=button(text,()=>open(id),'threadLink');b.dataset.thread=id;return b}
+  const types={respond:'Reply',quoteMail:'Prepare quote',callBack:'Log callback',assign:'Assign',resolve:'Resolve',reopen:'Reopen',remember:'Verify & save note',forget:'Forget note'};
+  function open(id){
+    const m=find(id);if(!m||busy)return;
+    if(!$('panel').hidden)closeCoach();
+    const ops=[];
+    if(m.status!=='Resolved'){
+      if(m.kind==='Opportunity')ops.push('quoteMail');
+      ops.push('respond');
+      if(!['Social','Email'].includes(m.type))ops.push('callBack');
+      if(m.open)ops.push('assign','resolve');
+    }else ops.push('reopen');
+    ops.push('remember');if(m.fact)ops.push('forget');
+    const tools=group(...ops.map(op=>action('act-'+op,types[op],()=>edit(m,op),op===ops[0])));
+    if(m.open)tools.append(action('linkSchedule','Add follow-up',()=>workDesk.calendar('calendar',undefined,m)));
+    const events=m.trail.map(h=>node('p',h.simulation+' · '+h.text));
+    const notes=m.fact?[node('p','Verified in demo · '+m.fact.note,'slip')]:[];
+    sheet(m,m.sender+' · '+m.subject,node('small',[m.platform||m.type,m.source,stamp(m.at),m.intake].join(' · ')),
+      node('p',m.body,'slip'),node('strong',line(m)),node('p',m.open?m.next:m.status==='Resolved'?'Outcome recorded. See activity below.':m.next),
+      ...notes,tools,node('small','Reviewing is not completion. Targets are internal, not promised dates. Fictional entries only.'),...events);
+  }
+  function edit(m,op){
+    const key=m.id+':'+op;
+    const d=drafts.get(key)||{note:op==='respond'?m.draft:op==='remember'?(m.fact?.note||''):op==='assign'?m.next:'',amount:'',to:m.owner==='Jordan'?'Casey':'Jordan',result:'missed'};
+    drafts.set(key,d);
+    const fields=[],simple=['reopen','forget'].includes(op);
+    if(op==='assign')fields.push(select('sourceOwner','Assign to',['Jordan','Casey','Owner'].filter(n=>n!==m.owner).map(n=>[n,n]),d.to,x=>{d.to=x}));
+    if(op==='callBack')fields.push(select('sourceResult','Simulated outcome',[['missed','No answer'],['reached','Reached']],d.result,x=>{d.result=x}));
+    if(op==='quoteMail')fields.push(input('sourceAmount','Quote total · CAD before tax',d.amount,9,x=>{d.amount=x;check()}));
+    const caption={respond:'Editable reply',quoteMail:'Scope, terms and message',assign:'Instructions',callBack:'Call notes',resolve:'What confirms this is finished?',remember:'Verified fact · this tab only'};
+    if(!simple)fields.push(input('sourceNote',caption[op],d.note,op==='remember'?240:700,x=>{d.note=x;check()},true));
+    const channel=m.type==='Phone'?'Text':m.platform||m.type;
+    const effect={respond:'Reply via '+channel+' in demo.'+(m.open?' Leaves follow-up open.':' No new commitment.'),quoteMail:'Send quote via '+channel+' in demo. No revenue or booking.',callBack:'Record only. No actual call. Neither outcome closes this work.',assign:'Change the owner. No acceptance or completion implied.',resolve:'Record your reported outcome. Existing calendar holds remain.',reopen:'Return to the active queue.',remember:'Confirm only verified information. Replaces this message’s working note.',forget:'Remove the working note from Coach. Historical activity remains.'}[op];
+    const preview=action('previewSource','Preview',()=>{
+      check();if(preview.disabled)return;
+      const payload=simple?{}:{note:d.note.trim()};
+      const summary=[node('strong',m.sender+' · '+m.subject),node('p',effect)];
+      if(op==='assign'){payload.to=d.to;summary.push(node('p','To: '+d.to))}
+      if(op==='callBack'){payload.result=d.result;summary.push(node('p',d.result==='missed'?'No answer':'Reached'))}
+      if(op==='quoteMail'){payload.cents=cents();summary.push(node('strong',dollars(payload.cents)+' before tax'))}
+      if(!simple)summary.push(node('p',payload.note,'slip'));
+      const cmd=command(m,op,payload);
+      const apply=action('applySource','Confirm in demo',async()=>{
+        if(busy||apply.disabled)return;apply.disabled=true;
+        if(!await commit(cmd))return;
+        drafts.delete(key);
+        if(op==='forget')drafts.delete(m.id+':remember');
+        const updated=find(m.id),receipt=node('p',updated.trail[0].text,'slip');receipt.id='sourceReceipt';
+        sheet(updated,'Recorded in this tab',receipt,node('p',line(updated)),group(link(m.id,'View thread'),action('sourceDone','Done',()=>task.close(),true)));
+      },true);
+      sheet(m,'Review · '+types[op],...summary,group(action('editSource','Back',()=>edit(m,op)),apply));
+    },true);
+    function cents(){return /^\d{1,6}(?:\.\d{1,2})?$/.test(d.amount)?Math.round(Number(d.amount)*100):0}
+    function check(){preview.disabled=!simple&&(d.note.trim().length<(op==='resolve'?5:1)||(op==='quoteMail'&&!cents()))}
+    check();sheet(m,types[op]+' · '+m.sender,node('p',m.body),node('small',effect),...fields,group(link(m.id,'Back to message'),preview));
+  }
+  const box=(host,id,title)=>{
+    const div=node('div','','inboxWork');div.id=id;
+    div.append(node('h3',title));$(host).append(div);return div;
+  };
+  const queue=box('work','queue','Inbox commitments');
+  const knowledge=box('inbox','knowledge','Coach knowledge · this tab');
+  const financial=box('accounts','billingQueue','Billing follow-ups');
+  const schedule=box('schedule','requests','Scheduling requests');
+  const notice=node('div','','flowAlert');$('summary').after(notice);
+  const pick=select('workScope','Show', ['Open','Urgent','Opportunity','Scheduling','Accounting','Delegated','Awaiting response','Scheduled','Resolved','Informational','All'].map(x=>[x,x]),'Open',()=>drawQueue());
+  const list=node('div','','flowList');queue.append(pick,list);
+  const urgent=m=>m.open&&(m.kind==='Safety'||m.urgency==='Urgent');
+  const live=()=>state.inbox.filter(m=>m.open);
+  function drawQueue(){
+    const scope=$('workScope').value;
+    const items=state.inbox.filter(m=>scope==='All'||(scope==='Open'?m.open:scope==='Urgent'?urgent(m):m.status===scope||m.open&&m.kind===scope));
+    queue.firstChild.textContent=`Inbox commitments · ${items.length} shown`;
+    list.replaceChildren(...items.map(m=>link(m.id,m.sender+' · '+m.subject+'\n'+line(m))));
+    if(!items.length)list.append(node('p','Nothing in this view.'));
+  }
+  function stats(){
+    const active=live();return `${active.length} open · ${active.filter(urgent).length} urgent or safety · ${active.filter(m=>m.overdue).length} past target · ${active.filter(m=>m.kind==='Opportunity').length} opportunities`;
+  }
+  function reviewInbox(){
+    if(busy)return;
+    if(!$('panel').hidden)closeCoach();
+    const active=live(),rows=node('div','','inboxWork');
+    const kinds=[...new Set(active.map(m=>m.kind))];
+    const draw=scope=>{
+      const items=active.filter(m=>scope==='All'||m.kind===scope);
+      rows.replaceChildren(...items.map(m=>link(m.id,m.sender+' · '+m.subject+'\n'+line(m))));
+    };
+    const filter=select('roundScope','Show follow-ups',[
+      ['All','All open · priority first'],...kinds.map(k=>[k,k+' ('+active.filter(m=>m.kind===k).length+')'])
+    ],'All',draw);
+    draw('All');
+    view('Inbox review',node('p',stats()),node('small','Targets are internal. Opening a message leaves the work open.'),filter,rows);
+  }
+  function brief(g,recap){
+    const active=live();if(!active.length)return;
+    const m=active[0];
+    const banner=node('div','','flowAlert');
+    banner.append(link(m.id,(urgent(m)?'Urgent · ':'Inbox · ')+m.sender+' — '+m.subject));
+    banner.append(action('inboxRound','Inbox review · '+active.length,reviewInbox));
+    if(recap)banner.append(node('p','Current inbox · '+stats()));
+    g.append(banner);
+  }
+  function summary(){
+    const active=live();
+    notice.hidden=!active.length;notice.replaceChildren();
+    if(active.length){
+      $('headline').textContent+=' · '+active.length+' inbox follow-ups';
+      $('summary').textContent=state.brief.length?'Core work: '+record(state.brief[0]).title+' · '+record(state.brief[0]).due:'Core work complete. Review the open inbox follow-ups.';
+    }
+    if(active.length)notice.append(link(active[0].id,'Inbox priority · '+active[0].sender+' — '+active[0].subject),node('small',stats()));
+    if(active.length&&!state.brief.length)notice.append(action('reviewRemaining','Inbox review',reviewInbox));
+    if(!$('score').hidden)$('numbers').append(node('h3','Inbox accountability'),node('p',stats()),node('p','Internal targets only. Follow-ups stay open until an outcome is recorded.'));
+    if(!$('dayReview').hidden){
+      const closed=state.inbox.filter(m=>m.status==='Resolved'&&m.trail.some(h=>h.op==='resolve'&&Math.floor(h.minute/1440)===Math.floor(state.clock.now/1440)));
+      $('dayReview').append(node('h3','Inbox outcomes'),node('p',`${closed.length} resolved today · ${active.length} carry forward`),...closed.map(m=>link(m.id,m.sender)),...active.slice(0,2).map(m=>link(m.id,'Next · '+m.sender)));
+    }
+    $('feed').prepend(...active.slice(0,2).map(m=>link(m.id,m.sender+' · '+m.subject+'\n'+line(m))));
+    $('total').textContent=state.feed.length+' core · '+active.length+' inbox open';
+  }
+  function render(){
+    drawQueue();
+    for(const [section,kind] of [[schedule,'Scheduling'],[financial,'Accounting']]){
+      const items=live().filter(m=>m.kind===kind);
+      section.hidden=!items.length;
+      section.replaceChildren(section.firstChild,node('p',kind==='Accounting'?'Verify before changing any amounts. Not included as new costs.':'Requests only. A private hold does not confirm an appointment.'),...items.map(m=>link(m.id,m.sender+' · '+m.subject+' · '+m.status)));
+    }
+    const facts=state.inbox.filter(m=>m.fact);
+    const records=state.inbox.filter(m=>m.evidence.length);
+    knowledge.replaceChildren(knowledge.firstChild,...facts.map(m=>link(m.id,m.sender+' · '+stamp(m.fact.minute)+'\n'+m.fact.note)));
+    if(!facts.length)knowledge.append(node('p','No verified notes yet. Open work on a message to confirm a fact.'));
+    if(records.length){
+      const history=node('details','');history.append(node('summary',`Recorded activity · ${records.length} threads`));
+      for(const m of records){const event=m.evidence[0];history.append(link(m.id,event.simulation+' · '+event.text))}
+      knowledge.append(history);
+    }
+  }
+  return {open,find,link,brief,summary,render,command,line,current};
+})();
+</script>
 <script>// Incoming sample history is read-only; review flags only affect this tab.
 window.dayHub=(()=>{
   const data=coachFixtures.communications;
@@ -1505,13 +1844,23 @@ window.dayHub=(()=>{
     const label=node('span',status,'flag');meta.append(node('span',urgency,'urgency'),label);
     summary.append(identity,subject,meta);
     const detail=node('div','','letter');
-    const toggle=button('Mark reviewed',()=>{
-      const reviewed=row.dataset.status!=='Reviewed';
-      label.textContent=row.dataset.status=reviewed?'Reviewed':status;
-      toggle.textContent=reviewed?'Undo review':'Mark reviewed';
-      filter(false);if(row.hidden)knobs.status.focus();
+    const toggle=button('Mark reviewed',async()=>{
+      const item=triage.find(row.dataset.mid);
+      if(!item||busy)return;
+      await send(triage.command(item,'reviewMail',{reviewed:!item.reviewed}));
+      if(row.hidden)knobs.status.focus();
     });
-    detail.append(node('small',type==='Phone'?'Call notes · '+status:channel+' · '+sender),node('p',m.body),toggle);
+    const stateLine=node('p','','threadState');
+    detail.append(node('small',type==='Phone'?'Call notes · '+status:channel+' · '+sender),node('p',m.body),stateLine,toggle,
+      button('Open work',()=>triage.open(row.dataset.mid),'primary'));
+    row.sync=m=>{
+      label.textContent=row.dataset.status=m.reviewed?'Reviewed':status;
+      toggle.textContent=m.reviewed?'Undo review':'Mark reviewed';
+      row.dataset.progress=m.status;
+      stateLine.textContent=triage.line(m);
+      if(!meta.querySelector('.workBadge'))meta.append(node('span','','workBadge'));
+      meta.querySelector('.workBadge').textContent=m.status;
+    };
     row.append(summary,detail);rows.push(row);$('threads').append(row);
   }
   filter();
@@ -1527,13 +1876,14 @@ window.dayHub=(()=>{
     const synced=record('calendar').status==='Resolved';
     const appointments=state.history.filter(h=>h.op==='hold');
     if(synced)appointments.push(...workFixtures.agenda(state).filter(h=>h.op!=='hold'));
-    const events=appointments.map(h=>({at:h.start,title:h.title,kind:(h.op==='hold'?'Private hold':'Scheduled')+' · '+h.duration+' min'}));
+    const events=appointments.map(h=>({at:h.start,title:h.title,mid:h.mid,kind:(h.op==='hold'?'Private hold':'Scheduled')+' · '+h.duration+' min'}));
     for(const x of state.items){
       if(x.status==='Resolved')continue;
       for(const [at,label] of [[x.dueAt,'Deadline'],[x.reviewAt,'Review'],[x.windowAt,'Callback window ends']]){
         if(Number.isInteger(at))events.push({at,title:x.title,kind:label+(at<state.clock.now?' · Past':''),id:x.id});
       }
     }
+    for(const m of state.inbox)if(m.open&&!m.hold&&m.kind==='Scheduling')events.push({at:m.dueAt,title:m.sender+' · '+m.subject,mid:m.id,kind:'Review target · not booked'});
     events.sort((a,b)=>a.at-b.at);
     $('range').textContent=[first,first+6*day].map(t=>date(t,{month:'short',day:'numeric',year:'numeric'})).join(' – ');
     $('calendarDays').replaceChildren(...Array.from({length:7},(_,i)=>{
@@ -1551,7 +1901,7 @@ window.dayHub=(()=>{
     $('calendarAction').textContent=!inScope?'Outside schedule':synced?'Add a private hold':'Refresh schedule';
     $('agendaList').replaceChildren(...events.filter(e=>midnight(e.at)===n).map(e=>{
       const item=node('div','','agendaItem');item.append(node('strong',stamp(e.at).split(' · ')[1]),node('span',e.title));
-      item.append(e.id?button(e.kind,()=>openCoach(e.id)):node('small',e.kind));return item;
+      item.append(e.mid?triage.link(e.mid,e.kind):e.id?button(e.kind,()=>openCoach(e.id)):node('small',e.kind));return item;
     }));
     if(!$('agendaList').children.length)$('agendaList').append(node('p','No recorded items for this date.'));
   }
@@ -1572,7 +1922,10 @@ window.dayHub=(()=>{
   return {update(){
     const today=midnight(state.clock.now);
     $('schedule').hidden=$('accounts').hidden=false;
+    for(const row of rows)row.sync(triage.find(row.dataset.mid));
+    filter(false);
     showDay(today===lastDay?selectedDay:today);lastDay=today;finances();
+    triage.render();
   }};
 })();
 </script>
@@ -1610,7 +1963,7 @@ boot().then(async()=>{
   const turns=[];
   const draft=id=>record(id)?.status==='Draft' && !!sampleQuotes[id];
   function fresh(a){
-    return isCurrent(a) && (!a.quoteId || (draft(a.quoteId) && a.cents===workDesk.quoteCents(a.quoteId)));
+    return (a.revision===undefined||a.revision===state.clock.version) && isCurrent(a) && (!a.quoteId || (draft(a.quoteId) && a.cents===workDesk.quoteCents(a.quoteId)));
   }
   function render(){
     chat.replaceChildren(...turns.map(({q,a})=>{
@@ -1618,6 +1971,7 @@ boot().then(async()=>{
       card.append(node('strong',q),node('p',fresh(a)?a.text:'Records changed. Ask again for the latest answer.'));
       if(!fresh(a)||layer.open||task.open||$('review').open)return card;
       const links=node('div','','actions');
+      for(const id of a.mids||[])links.append(triage.link(id,'Open · '+triage.find(id).sender));
       if(a.builder){
         const b=button('Build quote',()=>{
           if(busy||!fresh(a))return;
@@ -1641,15 +1995,16 @@ boot().then(async()=>{
   ask.onsubmit=async e=>{
     e.preventDefault();const q=question.value.trim(),focus=selected;
     if(!q||!record(focus)||asking)return;
-    const last=turns.at(-1),prior=last?.focus===focus&&fresh(last.a)?last.a.ids:[];
+    const last=turns.at(-1),sameContext=last?.focus===focus&&fresh(last.a);
+    const prior=sameContext?last.a.ids:[];
     asking=true;ask.querySelector('button').disabled=true;$('asking').textContent='';
     try{
-      const response=await demoRequest('/api/ask',{body:JSON.stringify({question:q,focus,prior})});
+      const response=await demoRequest('/api/ask',{body:JSON.stringify({question:q,focus,prior,mid:triage.current()||(sameContext&&last.a.mids?.length===1&&inboxModel.isReference(q)?last.a.mids[0]:null)})});
       if(!response.ok)throw Error();
       const a=await response.json();
       const build=/^(?:please )?(?:build|prepare|create|draft|open|make) (?:a |an |the )?(?:quote|estimate)[.?!]*$/i.test(q);
       const total=/\b(?:total|how much|price)\b/i.test(q)&&/\b(?:quote|estimate)\b/i.test(q)&&!/(?:send|pay|book|cancel|delete|assign|invite|confirm|reserve|move)\b/i.test(q);
-      if(build||total){
+      if(!a.mids&&(build||total)){
         const named=Object.keys(sampleQuotes).filter(id=>q.toLowerCase().includes(({draft:'cedar lane',pine:'pine ridge',oak:'oak terrace'})[id]));
         const possible=state.items.filter(i=>draft(i.id));
         const id=named.length?named[0]:draft(focus)?focus:possible[0]?.id;
