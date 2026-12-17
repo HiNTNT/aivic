@@ -10,7 +10,11 @@ class PublicCoach(unittest.TestCase):
         target=ROOT/'accountability-coach/index.html'
         self.assertTrue(target.is_file(),'Missing Coach landing page')
         page=target.read_text()
-        for phrase in ['One morning call.', 'Know what’s due.', 'Try the morning brief', 'https://aivic.ca/accountability-coach/', '/accountability-coach/demo/#briefing', 'Fictional', 'aria-current="page" href="/accountability-coach/"']:
+        for phrase in [
+            '<h1>Your Proactive <span>Business Coach</span></h1>',
+            '<p class="ac-text">From your first phone call in the morning to your end-of-day review, Coach is your intuitive guide, keeping you focused and accountable to yourself. It remembers the details, connects the dots and proactively identifies opportunities to make your life easier and your business smarter.</p>',
+            '<a class="ac-action" href="/accountability-coach/demo/#briefing">Take a morning call <span',
+            'https://aivic.ca/accountability-coach/', '/accountability-coach/demo/#briefing', 'Fictional', 'aria-current="page" href="/accountability-coach/"']:
             self.assertTrue(phrase in page,phrase)
         self.assertNotIn('noindex',page)
         urls=[n.text for n in ElementTree.parse(ROOT/'sitemap.xml').iter() if n.tag.endswith('}loc')]
