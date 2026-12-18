@@ -66,6 +66,26 @@ EXPLORE = [
 
 MOBILE_NAV = [("/", "Home")] + EXPLORE
 
+# Eight destinations led in the Services group (desktop) and tile grid (phone).
+# EXPLORE stays the canonical list (labels defined once, in its order). FEATURED
+# picks these hrefs out of EXPLORE; everything else goes to "More from AiVic".
+FEATURED_HREFS = (
+    "/#receptionist",
+    "/email-admin-assistant/",
+    "/website-refresh/",
+    "/automated-marketing-campaigns/",
+    "/packages/",
+    "/missed-call-text-back/",
+    "/ai-website-chat/",
+    "/google-review-automation/",
+)
+_EXPLORE_BY_HREF = {href: (href, label) for href, label in EXPLORE}
+if len(_EXPLORE_BY_HREF) != len(EXPLORE):
+    raise RuntimeError("EXPLORE has a duplicate href")
+FEATURED = [_EXPLORE_BY_HREF[href] for href in FEATURED_HREFS]  # KeyError if a featured href is missing
+MORE_NAV = [item for item in EXPLORE if item[0] not in FEATURED_HREFS]
+MOBILE_MORE = [item for item in MOBILE_NAV if item[0] not in FEATURED_HREFS]
+
 HUBS = [
     ("home", "/", "Overview"),
     ("guides", "/ai-tools/", "Guides"),
@@ -94,6 +114,9 @@ SUBS = {
         ("/website-refresh/", "Website Refresh"),
         ("/automated-marketing-campaigns/", "Automated Campaigns"),
         ("/packages/", "Packages"),
+        ("/missed-call-text-back/", "Missed Call Text Back"),
+        ("/ai-website-chat/", "AI Website Chat"),
+        ("/google-review-automation/", "Google Review Automation"),
         ("/#offer", "The Assessment"),
         ("/ai-consultant-victoria-bc/", "AI consulting"),
         ("/ai-implementation-vancouver-island/", "Implementation"),
@@ -135,9 +158,9 @@ PAGES = {
     "website-refresh/index.html": ("services", "/website-refresh/", None),
     "automated-marketing-campaigns/index.html": ("services", "/automated-marketing-campaigns/", None),
     "packages/index.html": ("services", "/packages/", None),
-    "missed-call-text-back/index.html": ("services", None, None),
-    "ai-website-chat/index.html": ("services", None, None),
-    "google-review-automation/index.html": ("services", None, None),
+    "missed-call-text-back/index.html": ("services", "/missed-call-text-back/", None),
+    "ai-website-chat/index.html": ("services", "/ai-website-chat/", None),
+    "google-review-automation/index.html": ("services", "/google-review-automation/", None),
     "ai-implementation-vancouver-island/index.html":
         ("services", "/ai-implementation-vancouver-island/", None),
     "contact/index.html": ("services", "/contact/", "/contact/"),
@@ -238,6 +261,15 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
 .sh-mega-grid small{grid-area:n;font:700 .62rem/1 var(--c-mono);letter-spacing:.08em;color:var(--amber,#f2a65a)}
 .sh-mega-grid span{grid-area:t;font:740 .96rem/1.2 var(--c-sans);letter-spacing:-.01em}
 .sh-mega-grid svg{grid-area:a;width:14px;height:14px;align-self:center;color:var(--coral,#ec6a4b)}
+.sh-mega-groups{display:grid;gap:22px;align-content:start;min-width:0}
+.sh-mega-group h2{margin:0 0 .6rem;font:700 .72rem/1.4 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a)}
+.sh-mega-group:first-child h2{color:var(--coral,#ec6a4b)}
+.sh-mega-featured a{grid-template-areas:"t a"}
+/* More from AiVic: compact text list, subordinate to the Services tiles */
+.sh-mega-more{background:none;border:0;gap:0 22px}
+.sh-mega-more a{display:flex;align-items:center;min-height:44px;padding:0 .3rem;background:none;border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.74)}
+.sh-mega-more a:hover{color:#fff}
+.sh-mega-more span{font:520 .84rem/1.25 var(--c-sans);letter-spacing:-.005em}
 
 /* ---- mobile menu ---- */
 .sh-burger{display:none;margin-left:auto;align-items:center;gap:.7rem;height:46px;padding:0 .95rem;border:0;border-radius:8px;background:var(--deep,#0b2f2c);color:#fff;font:800 .82rem/1 var(--c-sans);cursor:pointer}
@@ -250,11 +282,18 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
 .shm-actions strong{font:800 1.2rem/1.1 var(--c-sans);letter-spacing:-.02em}
 .shm-actions svg{width:18px;height:18px;flex:none}
 .shm-call{background:#bfe9df;color:var(--deep,#0b2f2c)}
-.shm-book{background:var(--coral,#ec6a4b);color:#fff}
+.shm-book{background:var(--coral,#ec6a4b);color:var(--c-night)}
+.shm-book small{opacity:1}
 .shm-nav a{display:grid;grid-template-columns:2.3rem 1fr auto;align-items:center;min-height:56px;border-top:1px solid rgba(255,255,255,.12)}
 .shm-nav small{font:700 .62rem/1 var(--c-mono);color:var(--amber,#f2a65a)}
 .shm-nav span{font:740 1.12rem/1.2 var(--c-sans);letter-spacing:-.02em}
 .shm-nav svg{width:15px;height:15px;color:var(--coral,#ec6a4b)}
+.shm-h{margin:0 0 .5rem;font:700 .64rem/1.4 var(--c-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber,#f2a65a)}
+.shm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.shm-grid a{display:flex;align-items:center;min-height:52px;padding:.6rem .7rem;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.05);font:740 .92rem/1.2 var(--c-sans);letter-spacing:-.01em;color:#fff}
+.shm-grid a:hover{background:var(--c-pine)}
+.shm-grid a span{text-wrap:balance}
+.shm-more{margin-top:6px}
 
 /* ---- hub strip ---- */
 .hub{position:relative;z-index:5;font-family:var(--c-sans);color:#fff}
@@ -281,15 +320,24 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
 .hub-promise{flex:1 1 0;min-width:0}
 .hub-promise small{text-transform:none}
 .hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:normal}
+/* services hub only: overflow cue sits below the scrolling row, never over a link */
+.hub-cue{display:none;max-width:1120px;margin:0 auto;padding:0 24px 9px;font:700 .6rem/1.3 var(--c-mono);letter-spacing:.08em;text-transform:uppercase;color:#a6ddd2;text-align:right}
 
 /* desktop: every subtab fits the strip, never narrower than its longest word */
 @media(min-width:1181px){
   .hub-subtab:not(.hub-promise){min-width:auto;padding-left:.6rem;padding-right:.6rem}
+  /* services hub: 13 pages wrap as 7 + 6, no horizontal scroll. Each item grows to fill
+     its row, so the second row leaves no empty cell. */
+  .hub-inner-services{display:flex;flex-wrap:wrap;overflow:visible}
+  .hub-inner-services .hub-subtab{flex:1 1 14%;box-sizing:border-box;min-width:0;min-height:52px;padding-top:.55rem;padding-bottom:.6rem;border-top:1px solid rgba(255,255,255,.09)}
+  .hub-inner-services .hub-subtab small{display:none}
+  .hub-inner-services .hub-subtab.is-active{box-shadow:inset 0 -3px 0 var(--amber,#f2a65a)}
 }
 @media(max-width:1180px){
   .sh-nav,.sh-actions{display:none}
   .sh-burger{display:flex}
   .hub-label{flex-basis:168px}
+  .hub-cue{display:block}
 }
 @media(max-width:640px){
   .sh-inner{height:68px;padding:0 18px}
@@ -301,6 +349,10 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
   .hub-label strong{font-size:.92rem}
   .hub-tab{min-width:128px;padding:1rem .9rem .9rem}
   .hub-subtab{min-width:150px}
+  .hub-cue{padding-left:18px;padding-right:18px}
+  .shm-actions{gap:8px;margin-bottom:10px}
+  .shm-actions a{min-height:54px;padding:.55rem .9rem}
+  .shm-actions strong{font-size:1.05rem}
   .hub-promise{flex:0 0 220px;min-width:220px}
   .hero-content,.article-hero .hero-content{padding-top:56px;padding-bottom:64px}
   .contact-hero{padding:60px 0 56px}
@@ -359,6 +411,11 @@ def numbered(items, cls=None):
     return "\n          ".join(out)
 
 
+def plain_links(items, arrow=False):
+    tail = ARROW if arrow else ""
+    return "\n          ".join(f'<a href="{h}"><span>{l}</span>{tail}</a>' for h, l in items)
+
+
 SEASONAL_CSS = """
 .np-header{position:relative;z-index:4;max-width:1240px;margin:0 auto;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(238,218,169,.18)}
 .np-brand{display:flex;align-items:center;gap:12px;color:#f4ead3;text-decoration:none}
@@ -390,6 +447,9 @@ def build_chrome(logo_src, hub, sub, top):
         tabs.append(f'<a class="hub-tab{active}" href="{href}"><small>{i:02d}</small><span>{label}</span>{ARROW}</a>')
     tabs = "\n      ".join(tabs)
 
+    sub_cls = " hub-inner-services" if hub == "services" else ""
+    cue = ('\n    <p class="hub-cue" aria-hidden="true">More services, swipe &rarr;</p>'
+           if hub == "services" else "")
     if hub == "home":
         cells = "\n      ".join(
             f'<a class="hub-subtab hub-promise" href="{h}"><small>{i + 1:02d} - {k}:</small><span>{t}</span></a>'
@@ -408,16 +468,27 @@ def build_chrome(logo_src, hub, sub, top):
     <nav class="sh-nav" aria-label="Main navigation">
       {top_links}
       <div class="sh-explore">
-        <button type="button" aria-expanded="false" aria-controls="sh-mega" data-explore-toggle>Explore {CHEVRON}</button>
+        <button type="button" aria-expanded="false" aria-controls="sh-mega" data-explore-toggle>Services {CHEVRON}</button>
         <div class="sh-mega" id="sh-mega" data-explore-menu hidden>
           <div class="sh-mega-intro">
             <small>Fast · Easy · Local · Affordable</small>
             <strong>Start where the work piles up.</strong>
             <p>Plain-language AI help for Vancouver Island small businesses. Pick a starting point.</p>
           </div>
-          <nav class="sh-mega-grid" aria-label="Explore pages">
-          {numbered(EXPLORE)}
-          </nav>
+          <div class="sh-mega-groups">
+            <div class="sh-mega-group">
+              <h2 id="sh-mega-services">Services</h2>
+              <nav class="sh-mega-grid sh-mega-featured" aria-labelledby="sh-mega-services">
+              {plain_links(FEATURED, arrow=True)}
+              </nav>
+            </div>
+            <div class="sh-mega-group">
+              <h2 id="sh-mega-more">More from AiVic</h2>
+              <nav class="sh-mega-grid sh-mega-more" aria-labelledby="sh-mega-more">
+              {plain_links(MORE_NAV)}
+              </nav>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -432,9 +503,18 @@ def build_chrome(logo_src, hub, sub, top):
         <a class="shm-call" href="tel:{PHONE_TEL}"><span><small>Call us</small><strong>{PHONE_DISPLAY}</strong></span></a>
         <a class="shm-book" href="/#book"><span><small>Founding client program</small><strong>Request assessment</strong></span>{ARROW}</a>
       </div>
-      <nav class="shm-nav" aria-label="Mobile navigation">
-          {numbered(MOBILE_NAV)}
-      </nav>
+      <div class="shm-group">
+        <h2 class="shm-h" id="shm-services">Services</h2>
+        <nav class="shm-grid" aria-labelledby="shm-services">
+          {plain_links(FEATURED)}
+        </nav>
+      </div>
+      <div class="shm-more">
+        <h2 class="shm-h" id="shm-more">More from AiVic</h2>
+        <nav class="shm-nav" aria-labelledby="shm-more">
+          {numbered(MOBILE_MORE)}
+        </nav>
+      </div>
     </div>
   </div>
 </header>
@@ -447,9 +527,9 @@ def build_chrome(logo_src, hub, sub, top):
     </div>
   </div>
   <div class="hub-sub">
-    <div class="hub-inner">
+    <div class="hub-inner{sub_cls}">
       {cells}
-    </div>
+    </div>{cue}
   </div>
 </nav>
 <!-- AIVIC-CHROME:END -->"""
