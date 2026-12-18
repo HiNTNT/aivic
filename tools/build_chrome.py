@@ -46,6 +46,12 @@ EXPLORE = [
     ("/ai-receptionist-demos/", "Receptionist demos"),
     ("/email-admin-assistant/", "Email &amp; Admin Assistant"),
     ("/accountability-coach/", "Accountability Coach"),
+    ("/website-refresh/", "Website Refresh"),
+    ("/automated-marketing-campaigns/", "Automated Campaigns"),
+    ("/packages/", "Packages"),
+    ("/missed-call-text-back/", "Missed Call Text Back"),
+    ("/ai-website-chat/", "AI Website Chat"),
+    ("/google-review-automation/", "Google Review Automation"),
     ("/#how", "How it works"),
     ("/#offer", "The Assessment"),
     ("/ai-tools/", "AI Tools"),
@@ -85,6 +91,9 @@ SUBS = {
         ("/ai-receptionist-demos/", "Receptionist demos"),
         ("/email-admin-assistant/", "Email &amp; Admin Assistant"),
         ("/accountability-coach/", "Accountability Coach"),
+        ("/website-refresh/", "Website Refresh"),
+        ("/automated-marketing-campaigns/", "Automated Campaigns"),
+        ("/packages/", "Packages"),
         ("/#offer", "The Assessment"),
         ("/ai-consultant-victoria-bc/", "AI consulting"),
         ("/ai-implementation-vancouver-island/", "Implementation"),
@@ -123,6 +132,12 @@ PAGES = {
     "ai-consultant-victoria-bc/index.html": ("services", "/ai-consultant-victoria-bc/", None),
     "email-admin-assistant/index.html": ("services", "/email-admin-assistant/", None),
     "accountability-coach/index.html": ("services", "/accountability-coach/", None),
+    "website-refresh/index.html": ("services", "/website-refresh/", None),
+    "automated-marketing-campaigns/index.html": ("services", "/automated-marketing-campaigns/", None),
+    "packages/index.html": ("services", "/packages/", None),
+    "missed-call-text-back/index.html": ("services", None, None),
+    "ai-website-chat/index.html": ("services", None, None),
+    "google-review-automation/index.html": ("services", None, None),
     "ai-implementation-vancouver-island/index.html":
         ("services", "/ai-implementation-vancouver-island/", None),
     "contact/index.html": ("services", "/contact/", "/contact/"),
@@ -267,6 +282,10 @@ footer .foot-brand img{display:block;width:64px;height:auto;box-sizing:border-bo
 .hub-promise small{text-transform:none}
 .hub-promise span{font-weight:600;color:rgba(255,255,255,.9);white-space:normal}
 
+/* desktop: every subtab fits the strip, never narrower than its longest word */
+@media(min-width:1181px){
+  .hub-subtab:not(.hub-promise){min-width:auto;padding-left:.6rem;padding-right:.6rem}
+}
 @media(max-width:1180px){
   .sh-nav,.sh-actions{display:none}
   .sh-burger{display:flex}
@@ -324,7 +343,8 @@ JS = r"""
   if(exBtn)exBtn.addEventListener('click',function(){var open=exBtn.getAttribute('aria-expanded')!=='true';closeAll();set(exBtn,mega,open);});
   if(mBtn)mBtn.addEventListener('click',function(){var open=mBtn.getAttribute('aria-expanded')!=='true';closeAll();set(mBtn,mob,open);mBtn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');d.documentElement.classList.toggle('sh-lock',open);});
   d.addEventListener('click',function(e){var t=e.target;if(!hdr.contains(t)){closeAll();return;}if(t.closest&&t.closest('.sh-mega a,.sh-mobile a'))closeAll();});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+  d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var from=[exBtn,mBtn].filter(function(b){return b&&b.getAttribute('aria-expanded')==='true';})[0];closeAll();if(from)from.focus();});
+  d.addEventListener('focusin',function(e){if(!hdr.contains(e.target))closeAll();});
   window.addEventListener('resize',function(){if(window.innerWidth>1180&&mBtn&&mBtn.getAttribute('aria-expanded')==='true')closeAll();});
 })();
 """
@@ -418,6 +438,7 @@ def build_chrome(logo_src, hub, sub, top):
     </div>
   </div>
 </header>
+<noscript><style>.sh-burger,.sh-explore{{display:none}}@media(max-width:1180px){{.site-header{{position:static}}.sh-inner{{height:auto;flex-wrap:wrap;padding-block:10px}}.sh-nav{{display:flex;flex-wrap:wrap;width:100%;height:auto;margin:0}}.sh-nav>a{{height:auto;min-height:44px}}}}</style></noscript>
 <nav class="hub" aria-label="Explore AiVic">
   <div class="hub-top">
     <div class="hub-inner">

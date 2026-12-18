@@ -45,6 +45,30 @@ This repo contains only deployable static files, not the full SeanOS folder.
 - Regenerate chrome with `python3 tools/build_chrome.py`, run it again to verify idempotence, then `git diff --check`. Browser-check desktop and mobile, including rendered shadow-root attribution and blocked-CDN retry. Opening controls does not start a billed conversation; obtain approval for an actual call test.
 - Local preview: `python3 -m http.server 8766 --bind 127.0.0.1`. The demos folder is included in `.cpanel.yml` and sitemap, but local changes are not a deployment. GitHub push requires approval, followed by cPanel Update from Remote and Deploy HEAD Commit.
 
+## Website Refresh page
+
+- Route: `/website-refresh/`, featured on the homepage after the hero and linked from Contact, Explore and the Services hub.
+- Pricing (CAD + GST): refresh $599 one-time or new five-page website $999 one-time; additional pages $99 each one-time; required $30/month hosting and minor updates. Prices appear in the page, its `website-refresh-estimator` script, the page description and the homepage feature, so update all of them together with the tests.
+- The estimator runs in the browser and only prepares a `mailto:` draft. Without JavaScript the page shows the prices and a generic enquiry link.
+- The before/after phone screens show a fictional business, not a client or a measured result.
+- Without JavaScript the header shows its main links instead of the Explore and Menu buttons.
+- Checks (after `python3 tools/build_chrome.py`): `python3 -m unittest discover -s tools -p 'test_*.py'` and `node --test tools/test_website_refresh.cjs`.
+- Browser check: `mkdir -p /tmp/website-refresh-check && SCRATCH=/tmp/website-refresh-check node tools/check_website_refresh.mjs` (Node 26 and installed Chrome). `SCRATCH` is required: an existing, writable absolute directory outside the repository, where `shots/` and a temporary browser profile are written. The check does not create it. Optional `CHROME` overrides the Chrome executable. Loopback only, external requests blocked, so screenshots use fallback fonts.
+
+## Automated Marketing Campaigns page
+
+- Route: `/automated-marketing-campaigns/`, listed in Explore and the Services hub after Website Refresh (via `tools/build_chrome.py`).
+- Quote-based: the page gives no prices.
+- The demo is fictional, runs offline, and sends nothing.
+- Tests: `python3 -m unittest discover -s tools -p 'test_amc_page.py'` and `node --test tools/test_amc_page.cjs`.
+
+## Packages page
+
+- Route: `/packages/`, listed in Explore and the Services hub after Automated Campaigns (via `tools/build_chrome.py`), and featured on the homepage in `#service-packages` after the Automated Campaigns section.
+- Enquiry only (CAD + GST): Starter $149/mo + $199 setup; Front Desk $399/mo + $299 setup; Business Assistant $599/mo + $499 setup. Prices appear in the page, the homepage section and the page's Related services links, so update them together with the tests.
+- Makes no performance promises. Copy is plain local text; the page's enquiry link opens a draft only.
+- Integration check: `python3 -B -m unittest discover -s tools -p 'test_packages_integration.py'`, plus `python3 -B -m unittest discover -s tools -p 'test_packages*.py'` and `node --test tools/test_packages_page.cjs`.
+
 ## Dedicated Santa hotline page
 
 - Route: `/santa-hotline/`, linked from Santa's gallery card. A Christmas/North Pole campaign layout with original snowy workshop artwork, candy-cane details, controllable CSS snowfall, and reduced-motion support.
