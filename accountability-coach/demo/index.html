@@ -45,6 +45,665 @@
 .demoActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-weight:730;font-size:14px}
 .demoActions a{color:inherit}.demoActions button{background:#fff1dc}.demoActions small{display:none}
 @media(max-width:650px){header .wrap{gap:4px}.demoActions{width:100%;justify-content:space-between}.intro{margin:16px 0}.demo{line-height:1.4}}
+</style><style>.cu {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+  min-width: 0;
+  max-width: 44rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.cu *, .cu *::before, .cu *::after { box-sizing: border-box; }
+.cu [data-gs-symbol]::before { content: attr(data-gs-symbol); }
+.cu h1, .cu h2, .cu p { margin: 0; color: inherit; }
+.cu h1 { font-size: clamp(1.65rem, 1.5rem + 1vw, 2rem); line-height: 1.13; letter-spacing: -.045em; }
+.cu h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; margin: 1rem 0 .45rem; }
+.cu button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: normal;
+  cursor: pointer;
+}
+.cu button:disabled { opacity: .65; cursor: default; }
+.cu :is(button, input, textarea):focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+.cu :is(button, input, textarea) { scroll-margin-block: 5rem; }
+.cu .cu-title, .cu .cu-top, .cu .cu-subhead, .cu .cu-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+}
+.cu .cu-title, .cu .cu-top, .cu .cu-subhead { justify-content: space-between; }
+.cu .cu-title { margin: .2rem 0 .85rem; }
+.cu .cu-top { align-items: center; }
+.cu .cu-subhead { margin-top: 1rem; }
+.cu .cu-subhead h2 { margin: 0; }
+.cu .cu-meta, .cu .cu-muted, .cu .cu-time { color: var(--muted-ink); }
+.cu .cu-muted:is(p, small) { font-size: .9rem; }
+.cu .cu-time, .cu .cu-meta { font-size: .82rem; font-variant-numeric: tabular-nums; }
+.cu .cu-meta { margin: .35rem 0 .8rem; }
+.cu .cu-link { justify-content: flex-start; padding-inline: 0; color: var(--action); font-size: .9rem; }
+.cu .cu-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cu .cu-icon, .cu .cu-arrow { flex: none; line-height: 1; font-size: 1.1em; }
+.cu .cu-arrow { color: var(--muted-ink); font-size: 1.5rem; font-weight: 400; }
+.cu .cu-flag {
+  padding: .25rem .6rem;
+  border-radius: 8px;
+  color: var(--attention);
+  background: var(--warm);
+  font-size: .82rem;
+  font-weight: 650;
+}
+.cu .cu-success, .cu .cu-check { color: var(--success); background: var(--success-bg); }
+
+.cu .cu-card {
+  padding: clamp(.85rem, 3vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--ink) 5%, transparent);
+  min-width: 0;
+}
+.cu .cu-card + .cu-muted { margin: .85rem 0 0; }
+.cu .cu-context {
+  margin: .75rem 0;
+  padding: .75rem;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.cu .cu-person { display: flex; gap: .8rem; align-items: center; }
+.cu .cu-person h1 { font-size: 1.7rem; margin-bottom: .15rem; }
+.cu .cu-avatar, .cu .cu-tile, .cu .cu-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  font-weight: 650;
+}
+.cu .cu-avatar, .cu .cu-tile { background: var(--soft); color: var(--action); }
+.cu .cu-tile { width: 38px; height: 38px; border-radius: 11px; font-size: 1.05rem; }
+.cu .cu-address {
+  display: grid;
+  gap: .35rem;
+  margin: .8rem 0;
+  font-size: .94rem;
+  font-style: normal;
+}
+.cu .cu-address div { display: flex; align-items: center; gap: .55rem; }
+.cu .cu-address .cu-icon { width: 1.1rem; color: var(--muted-ink); }
+.cu .cu-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.cu .cu-channels button { min-height: 48px; padding-inline: .3rem; color: var(--action); background: var(--soft); }
+.cu .cu-channels button:disabled { color: var(--muted-ink); border-color: var(--line); background: var(--paper); }
+.cu .cu-relationship { margin: .65rem 0 0; color: var(--success); font-size: .9rem; font-weight: 600; }
+
+.cu .cu-row, .cu .cu-pending {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  justify-content: stretch;
+  width: 100%;
+  gap: .7rem;
+  text-align: left;
+  padding: .7rem 0;
+}
+.cu .cu-row + .cu-row { border-top-color: var(--line); border-radius: 0; }
+.cu .cu-row small, .cu .cu-pending small { display: block; font-weight: 400; }
+.cu .cu-row small { margin-top: .15rem; }
+.cu .cu-row:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.cu .cu-card > .cu-row:first-child { padding-top: .2rem; }
+.cu .cu-card > .cu-row:last-child:not(.cu-file) { padding-bottom: .2rem; }
+.cu .cu-pending {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  padding: .65rem .7rem;
+  margin-top: .6rem;
+  background: var(--warm);
+  color: var(--attention);
+  font-size: .88rem;
+}
+.cu .cu-pending-action { text-align: right; }
+.cu :is(.cu-pending, .cu-file, .cu-channels button):hover:not(:disabled) { border-color: var(--action); }
+
+.cu .cu-timeline { display: grid; margin: 0; padding: 0; list-style: none; }
+.cu .cu-entry { display: grid; position: relative; grid-template-columns: 32px minmax(0, 1fr); gap: .65rem; padding-top: .75rem; }
+.cu .cu-entry .cu-tile { width: 32px; height: 32px; border-radius: 50%; }
+.cu .cu-entry:not(:last-child)::after { content: ''; position: absolute; top: 49px; bottom: -6px; left: 15px; width: 1px; background: var(--line); }
+.cu .cu-entry-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .15rem .5rem; }
+.cu .cu-entry-header strong { font-size: .94rem; }
+.cu .cu-entry p { margin-top: .2rem; }
+.cu .cu-earlier { width: 100%; border-top-color: var(--line); border-radius: 0; color: var(--action); font-size: .9rem; }
+.cu .cu-earlier:hover { text-decoration: underline; }
+
+.cu .cu-envelope {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .3rem .85rem;
+  margin: 0;
+  font-size: .9rem;
+}
+.cu > .cu-envelope { margin: 0 0 .7rem; }
+.cu .cu-envelope dt { color: var(--muted-ink); }
+.cu .cu-envelope dd { margin: 0; white-space: pre-line; }
+.cu .cu-envelope + .cu-envelope { margin-top: .5rem; }
+.cu .cu-subject { font-size: 1rem; font-weight: 650; }
+.cu .cu-message {
+  border-top: 1px solid var(--line);
+  padding-top: .8rem;
+  margin-top: .8rem;
+  white-space: pre-wrap;
+}
+.cu .cu-file { margin-top: .85rem; padding: .6rem .65rem; background: var(--paper); font-size: .92rem; }
+.cu .cu-file .cu-tile { width: 33px; height: 35px; }
+.cu .cu-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+.cu .cu-actions button { flex: 1 1 auto; min-height: 47px; border-color: var(--line); background: var(--surface); }
+.cu .cu-actions .cu-primary { flex-grow: 2; color: var(--on-action); background: var(--action); border-color: var(--action); }
+.cu .cu-actions button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+
+.cu .cu-field { display: block; color: var(--ink); font-size: .9rem; font-weight: 650; }
+.cu .cu-field + .cu-field { margin-top: .65rem; }
+.cu .cu-field :is(input, textarea) {
+  display: block;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: .3rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1rem/1.45 system-ui, sans-serif;
+}
+.cu .cu-field textarea { resize: vertical; }
+.cu .cu-error:not(:empty), .cu .cu-status:not(:empty) { margin-top: .65rem; font-size: .9rem; font-weight: 600; }
+.cu .cu-error:not(:empty) { color: var(--cu-error, #9c2824); }
+.cu .cu-status { color: var(--action); }
+
+.cu .cu-ledger { margin: .65rem 0 0; }
+.cu .cu-cost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .6rem;
+  padding: .7rem 0;
+  border-top: 1px solid var(--line);
+}
+.cu .cu-cost:last-child { font-weight: 700; padding-bottom: 0; }
+.cu .cu-cost small { display: block; }
+.cu .cu-cost dd { margin: 0; font-variant-numeric: tabular-nums; }
+.cu .cu-quote-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: .4rem .6rem;
+  border-top: 1px solid var(--line);
+  padding-top: .6rem;
+  margin-top: .75rem;
+}
+.cu .cu-quote-line .cu-field { margin-top: 0; }
+.cu .cu-quote-line :is(.cu-field:first-child, button) { grid-column: 1 / -1; }
+.cu .cu-quote-line button { justify-self: end; color: var(--action); }
+.cu .cu-receipt { text-align: center; padding: .8rem 0 .55rem; }
+.cu .cu-receipt h1 { margin: .55rem 0 .2rem; }
+.cu .cu-receipt .cu-meta { justify-content: center; }
+.cu .cu-check { margin: 0 auto; font-size: 1.65rem; }
+.cu .cu-check.cu-waiting { color: var(--attention); background: var(--warm); }
+.cu .cu-caller { display: grid; justify-items: center; text-align: center; gap: .5rem; padding: .45rem 0; }
+.cu .cu-number { font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.cu .cu-card > .cu-time { display: block; }
+.cu .cu-card > .cu-envelope + strong { display: block; margin-top: .65rem; }
+
+@media (max-width: 360px) {
+  .cu .cu-channels button { flex-direction: column; gap: .25rem; font-size: .89rem; }
+  .cu .cu-pending { gap: .35rem; padding-inline: .55rem; }
+  .cu .cu-person h1 { font-size: 1.5rem; }
+}
+@media (prefers-color-scheme: dark) {
+  .cu { --cu-error: #ffaba4; }
+}
+</style><style>/* Public shell and the existing practice controls it hosts. */
+html:has(> body.gs-public) {
+  color-scheme: light dark;
+  background: light-dark(#f6f6f8, #17191e);
+  scroll-padding-top: 80px;
+  scroll-padding-bottom: 90px;
+}
+.gs-public {
+  --paper: light-dark(#f6f6f8, #17191e);
+  --surface: light-dark(#ffffff, #24272e);
+  --ink: light-dark(#182335, #f5f6fb);
+  --muted-ink: light-dark(#566174, #bbc3d1);
+  --line: light-dark(#dce0e7, #404550);
+  --action: light-dark(#2455c5, #a3c3ff);
+  --on-action: light-dark(#ffffff, #0b2147);
+  --soft: light-dark(#e9f0ff, #293a59);
+  --attention: light-dark(#934512, #ffc789);
+  --warm: light-dark(#fff0dd, #48321f);
+  --success: light-dark(#116c4f, #89dfbb);
+  --success-bg: light-dark(#e0f5eb, #203f36);
+  --document: light-dark(#a83328, #ffaaaa);
+  --document-bg: light-dark(#ffe9e5, #503132);
+  --quiet: var(--muted-ink);
+  --hot: var(--attention);
+  --orange: light-dark(#f2ad63, #ffd49e);
+  --gs-shadow: light-dark(#22314c0e, #00000038);
+  --gs-gutter: clamp(16px, 4.5vw, 56px);
+  margin: 0;
+  padding-bottom: calc(101px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.gs-public .wrap { width: 100%; max-width: 1120px; padding-inline: var(--gs-gutter); }
+.gs-public > header {
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+.gs-public > header .wrap { min-height: 66px; padding-block: 8px; gap: 6px 12px; }
+.gs-public header .brand { flex-wrap: nowrap; gap: 6px; font-size: 23px; }
+.gs-public header .brand img { width: 30px; height: 30px; flex: none; object-fit: contain; }
+.gs-public header .brand > span {
+  margin-left: 3px;
+  padding-left: 10px;
+  border-color: var(--line);
+  color: var(--muted-ink);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.gs-public header .brand .gs-demo-tag {
+  margin: 0 0 0 2px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--action);
+  font-size: 11px;
+  letter-spacing: .015em;
+}
+.gs-public .demoActions,.gs-public .gs-old-nav { display: none; }
+.gs-header-actions { display: flex; gap: 7px; align-items: center; }
+.gs-public .gs-header-actions #resetDemo,
+.gs-public .gs-header-actions #launcher {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--muted-ink);
+  box-shadow: none;
+  padding: 6px 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.gs-public .gs-header-actions #launcher span { color: var(--action); }
+.gs-public .gs-header-actions :is(#resetDemo, #launcher):hover { background: var(--soft); color: var(--action); }
+.gs-public :is(.gs-content, .gs-client) { min-width: 0; overflow-wrap: anywhere; }
+.gs-public .gs-content { padding-block: clamp(20px, 4vw, 45px) 24px; }
+.gs-public .gs-client { width: min(100%, 720px); margin-inline: auto; padding-block: clamp(14px, 4vw, 38px) 20px; }
+.gs-public .gs-client [data-gs-symbol]::before { content: attr(data-gs-symbol); }
+.gs-public[data-gs-route="today"] .gs-content {
+  min-height: calc(100svh - 66px);
+}
+.gs-public .gs-page-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(16px, 3vw, 26px);
+}
+.gs-public .gs-page-heading h1 {
+  font-size: clamp(33px, 5vw, 53px);
+  letter-spacing: -.055em;
+  line-height: 1.08;
+  font-weight: 760;
+}
+.gs-public .gs-page-heading p { color: var(--muted-ink); font-size: 15px; margin: 0; }
+.gs-public .gs-section-title {
+  font-size: clamp(19px, 2vw, 22px);
+  letter-spacing: -.03em;
+  margin: 24px 0 9px;
+}
+.gs-public .gs-button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 13px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -.012em;
+  line-height: 1.26;
+}
+.gs-public .gs-button > span[aria-hidden="true"] { display: inline-grid; place-items: center; flex: none; }
+.gs-public .gs-button svg, .gs-public .gs-evidence svg, .gs-public .gs-clock-title svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.gs-public .gs-button:hover { background: var(--soft); color: var(--action); }
+.gs-public :is(button, input, textarea, select, a, summary):focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+.gs-public .gs-primary, .gs-public .gs-primary:hover {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+}
+.gs-public .gs-primary:hover { filter: brightness(.94); }
+.gs-public .gs-selected { background: var(--soft); color: var(--action); }
+.gs-public .gs-header-actions .gs-button {
+  padding-inline: 11px;
+  color: var(--action);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.gs-public .gs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gs-public .gs-back { margin-bottom: 12px; color: var(--action); background: transparent; border-color: transparent; padding-inline: 2px 8px; }
+.gs-public .gs-today-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 290px);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: start;
+}
+.gs-public .gs-priority, .gs-public .gs-clock-card {
+  margin: 0;
+  padding: clamp(16px, 4vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 3px 8px var(--gs-shadow);
+  color: var(--ink);
+}
+.gs-public .gs-priority-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  color: var(--muted-ink);
+  font-size: 13px;
+  font-weight: 620;
+}
+.gs-public .gs-flag { display: inline-block; padding: 4px 9px; border-radius: 7px; }
+.gs-public .gs-warning { background: var(--warm); color: var(--attention); }
+.gs-public .gs-success { background: var(--success-bg); color: var(--success); }
+.gs-public .gs-priority h2 {
+  margin: 14px 0 6px;
+  font-size: clamp(24px, 3.5vw, 38px);
+  line-height: 1.13;
+  letter-spacing: -.043em;
+  text-wrap: pretty;
+}
+.gs-public .gs-priority .gs-current-status { margin: 0 0 4px; color: var(--ink); font-size: 14px; font-weight: 690; }
+.gs-public .gs-priority .gs-priority-copy { margin: 0 0 18px; color: var(--muted-ink); font-size: 16px; max-width: 54ch; }
+.gs-public .gs-priority-links {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 1px 12px;
+  flex-wrap: wrap;
+  align-items: start;
+}
+.gs-public .gs-priority-links > .gs-button {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0;
+  color: var(--action);
+  font-size: 14px;
+}
+.gs-public .gs-priority-links:has(details[open]) .gs-evidence { flex: 1 0 100%; }
+.gs-public .gs-evidence, .gs-public .gs-incoming-work { min-width: 0; }
+.gs-public :is(.gs-evidence, .gs-incoming-work) summary {
+  cursor: pointer;
+  min-height: 44px;
+  color: var(--action);
+  font-size: 14px;
+  font-weight: 660;
+  align-content: center;
+}
+.gs-public .gs-evidence summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+.gs-public .gs-evidence summary::-webkit-details-marker { display: none; }
+.gs-public .gs-evidence summary::after { content: "+"; margin-inline: 1px 5px; }
+.gs-public .gs-evidence[open] summary::after { content: "−"; }
+.gs-public .gs-evidence ul { margin: 0 0 8px; padding: 8px 16px 12px 31px; background: var(--soft); border-radius: 11px; }
+.gs-public .gs-evidence li { color: var(--ink); font-size: 14px; }
+.gs-public .gs-stack { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; }
+.gs-public .gs-tile {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  width: 100%;
+  min-height: 67px;
+  text-align: left;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 0;
+}
+.gs-public .gs-tile + .gs-tile { border-top: 1px solid var(--line); }
+.gs-public .gs-tile:first-child { border-radius: 14px 14px 0 0; }
+.gs-public .gs-tile:last-child { border-radius: 0 0 14px 14px; }
+.gs-public .gs-tile:only-child { border-radius: 14px; }
+.gs-public .gs-tile-icon { width: 39px; height: 39px; background: var(--soft); color: var(--action); border-radius: 10px; }
+.gs-public .gs-tile-icon.gs-warning { background: var(--warm); color: var(--attention); }
+.gs-public .gs-tile-icon.gs-success { background: var(--success-bg); color: var(--success); }
+.gs-public .gs-tile-copy strong, .gs-public .gs-tile-copy small { display: block; }
+.gs-public .gs-tile-copy strong { font-size: 16px; font-weight: 690; }
+.gs-public .gs-tile-copy small { margin-top: 3px; font-size: 13px; font-weight: 530; }
+.gs-public .gs-tile-meta { color: var(--muted-ink); font-size: 12px; font-weight: 670; max-width: 12ch; text-align: right; }
+.gs-public .gs-chevron { color: var(--muted-ink); grid-column: 4; }
+.gs-public .gs-clock-card { padding: clamp(16px, 2.3vw, 22px); width: auto; max-width: none; }
+.gs-public .gs-clock-title { display: flex; align-items: center; gap: 6px; color: var(--muted-ink); font-size: 14px; font-weight: 660; }
+.gs-public .gs-clock-time { display: block; font-size: 29px; letter-spacing: -.045em; margin-top: 5px; }
+.gs-public .gs-clock-card p { font-size: 14px; margin: 0; }
+.gs-public .gs-clock-ops { display: grid; margin-top: 12px; }
+.gs-public .gs-clock-ops .gs-button {
+  justify-content: start;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  padding-inline: 0;
+  color: var(--action);
+  font-size: 14px;
+}
+.gs-public .gs-today-tools > .gs-button { width: 100%; margin-top: 9px; }
+.gs-public .gs-work-group + .gs-work-group { margin-top: 24px; }
+.gs-public .gs-work-group .gs-stack + .gs-stack { margin-top: 8px; }
+.gs-public .gs-work-group p { font-size: 15px; }
+.gs-public .gs-incoming-work { padding-inline: 13px; border: 1px solid var(--line); border-radius: 11px; margin-top: 7px; }
+.gs-public .gs-incoming-work[open] { padding-bottom: 10px; }
+.gs-public :is(.gs-money-extras, .gs-calendar-extras):not(:empty) { margin-top: 20px; border-top: 1px solid var(--line); }
+.gs-public .gs-estimates .gs-actions { margin-top: 9px; }
+.gs-public .gs-thread-history { margin-left: 5px; }
+.gs-public .gs-toggles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.gs-public .gs-toggles .gs-button { flex: 1 1 auto; padding-inline: 8px; font-size: 14px; }
+.gs-public .gs-toggles [aria-pressed="true"] { border-color: var(--action); }
+.gs-public .gs-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 690;
+}
+.gs-public .gs-state:not(.gs-warning, .gs-success) { background: var(--soft); color: var(--ink); }
+.gs-public .gs-state > span[aria-hidden="true"] { flex: none; }
+.gs-public .gs-state svg { width: 18px; height: 18px; display: block; }
+.gs-public .gs-outcome { font-weight: 660; white-space: pre-line; }
+.gs-public .gs-context { margin: -8px 0 10px; color: var(--muted-ink); font-size: 13px; }
+.gs-public .gs-held { font-weight: 660; }
+.gs-public .gs-next, .gs-public .gs-hint { color: var(--muted-ink); }
+.gs-public .gs-hint { font-size: 13px; }
+.gs-public .gs-form { max-width: 560px; }
+.gs-public .gs-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin-bottom: 14px; }
+.gs-public .gs-field label { margin: 0; font-size: 14px; font-weight: 660; }
+.gs-public .gs-field :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.gs-public .gs-field textarea { resize: vertical; }
+.gs-public .gs-form-message { color: var(--attention); font-size: 14px; font-weight: 660; }
+.gs-public .gs-form-message:empty { margin: 0; }
+.gs-public .gs-button:disabled { opacity: .55; cursor: not-allowed; }
+
+.gs-public .gs-nav {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  width: min(540px, calc(100vw - 28px));
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 5px 23px var(--gs-shadow);
+}
+.gs-public .gs-nav .gs-button {
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 1px;
+  border-color: transparent;
+  min-height: 47px;
+  color: var(--muted-ink);
+  font-size: 12px;
+}
+.gs-public .gs-nav .gs-button svg { width: 21px; height: 21px; }
+.gs-public .gs-nav [aria-current="page"] { background: var(--soft); color: var(--action); }
+.gs-public .gs-practice-label { padding-top: 24px; margin-bottom: 16px; border-top: 1px solid var(--line); }
+.gs-public .gs-practice-label p { font-size: 15px; }
+.gs-public[data-gs-route="agenda"] .gs-legacy > .intro { margin-top: 24px; }
+.gs-public .gs-legacy :is(#guide, #recap, #dayReview, #score, #workTools), .gs-public .gs-hub .hub { scroll-margin-top: 10px; }
+.gs-public[data-gs-route="today"] .gs-thread-history { display: none; }
+.gs-public .gs-legacy .launch, .gs-public .gs-legacy #advice {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.gs-public .gs-legacy .launch :is(.label,p), .gs-public .gs-legacy #advice p { color: var(--muted-ink); }
+.gs-public .gs-legacy .launch #startBrief { background: var(--action); color: var(--on-action); }
+.gs-public .gs-legacy :is(#guide, #workTools) { border-color: var(--line); }
+
+.gs-public :is(.gs-legacy, .gs-hub, #panel, #task, #review, #resetConfirm, #talkLayer) {
+  color: var(--ink);
+}
+.gs-public :is(.gs-legacy, .gs-hub, #panel, #task, #review, #resetConfirm) :is(button, input, select, textarea):not(.primary):not(.gs-button) {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.gs-public :is(.gs-legacy, .gs-hub, #panel, #task, #review, #resetConfirm) .primary {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--on-action);
+}
+.gs-public :is(.gs-legacy, .gs-hub, #panel, #task, #review, #resetConfirm) .primary:hover { filter: brightness(.95); }
+.gs-public :is(.gs-legacy, .gs-hub) :is(.box, #workTools, #brief article),
+.gs-public :is(#panel, #task, #review, #resetConfirm, #talkLayer, #task > .line, #chatTop #chat .answer) {
+  background: var(--surface);
+}
+.gs-public :is(.gs-legacy, .gs-hub) #guide #workTools { background: var(--surface); }
+.gs-public #chatTop, .gs-public #panel article { background: var(--soft); }
+.gs-public #chatTop #chat .answer strong { color: var(--muted-ink); }
+.gs-public :is(.gs-legacy, .gs-hub) :is(.flowAlert, .threadLink, #threads details[open], #threads summary:hover) { background: var(--soft); color: var(--ink); }
+.gs-public :is(.gs-legacy, .gs-hub) :is(.tags span, .workBadge, .pill, .carry) { background: var(--soft); color: var(--ink); }
+.gs-public :is(.gs-legacy, .gs-hub) :is(.tags .flag, .tags .urgency, .warn, .promptBox) { background: var(--warm); color: var(--attention); }
+.gs-public .gs-hub .balance { background: var(--soft); color: var(--ink); }
+.gs-public .gs-hub .balance small { color: var(--action); }
+.gs-public #calendarDays [aria-pressed="true"]:not(.primary) { background: var(--action); color: var(--on-action); }
+.gs-public #calendarDays [aria-pressed="true"] small { color: inherit; }
+.gs-public #dock { bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 7; }
+.gs-public #dock #panel:not([hidden]) { max-height: calc(100dvh - 151px); }
+.gs-public #notice:not(:empty) {
+  z-index: 8;
+  bottom: calc(77px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  color: var(--ink);
+}
+.gs-public dialog::backdrop { background: #111d2ba6; }
+.gs-public #task .quoteLine button { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 740px) {
+  .gs-public .gs-today-grid { grid-template-columns: minmax(0, 1fr); }
+  .gs-public .gs-today-tools { display: grid; gap: 6px; }
+  .gs-public .gs-today-tools > .gs-button { margin: 0; }
+}
+@media (max-width: 560px) {
+  .gs-public > header .wrap { min-height: 58px; padding-block: 6px; padding-inline: 12px; }
+  .gs-public header .brand { font-size: 19px; gap: 4px; }
+  .gs-public header .brand img { width: 24px; height: 24px; }
+  .gs-public header .brand > span:not(.gs-demo-tag) { display: none; }
+  .gs-public .gs-header-actions { gap: 3px; }
+  .gs-public .gs-header-actions .gs-button { padding-inline: 6px; font-size: 13px; }
+  .gs-public .gs-header-actions .gs-button svg { width: 15px; height: 15px; }
+  .gs-public .gs-header-actions :is(#resetDemo, #launcher) { padding-inline: 5px; font-size: 12px; }
+  .gs-public .gs-header-actions #launcher > span { display: none; }
+  .gs-public .gs-nav {
+    left: 0;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+    padding: 4px 6px max(5px, env(safe-area-inset-bottom));
+    border-radius: 0;
+    border-inline: none;
+  }
+  .gs-public[data-gs-route="today"] .gs-content { min-height: calc(100svh - 58px); }
+  .gs-public .gs-priority .gs-actions > .gs-button { flex: 1 1 auto; }
+  .gs-public .gs-priority-links { margin-top: 10px; }
+  .gs-public .gs-priority { padding-bottom: 9px; }
+  .gs-public .gs-tile { gap: 8px; padding-inline: 10px; }
+  .gs-public .gs-tile-meta { max-width: 8ch; }
+  .gs-public .gs-chevron svg { width: 14px; }
+}
+@media (max-width: 350px) {
+  .gs-public header .brand .gs-demo-tag { display: none; }
+}
 </style></head>
 <body><header><div class="wrap line"><div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAA3CAYAAACIN427AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAWKADAAQAAAABAAAANwAAAAD84qiMAAAd10lEQVR4Ad1bCXhV1bXeZ7jnTrn3JpB5AmQSmYdIA4IggoAWpDapyrOK81AtKn1a7WtT+2pfh6etPlGstVpbB3BCLTigRARBQBCVQYZIGEJGkjue+Zz3r32TFB7QQgD1e+vmTPvsYe1/r73W2mufCOxroqrlVfLiXXuLZEvuoWnqAMbkXhHJ1y+qJ9oMya5TZHmXIohbvKr15Yc/eqbxa2LzpJsVTrqGLlRQ/sTt3TRHG6Hp6qUJLTXZVLUS12WCpVuMiQITZJGJrmv5Jc/OoKws9KXY8zPkAV9UVVU5XWjuay3ylQNM4CZZ4uq21thtegrAEqiAzXEd5gJl/DF+ohukCYLAfAZ7zbu1/ic1yz777GtFqwuNS10o0+UiFQurlH3x+utbE7FfGgmtG1NtQpbZOFzboVsOtsBRJnxdZjo2i23f299ujPcYOGbo8gNb9yS6zMDXUFD8KtusjTeNbEsm7zaiqtdVTTRNEgspJYAPYUTgQNvMxfDrSY0ZB1pYwtKm1zc3XjOhaoJ8SNZv/O1XBvDFD87NbGlpvstMaTmCAcklKYV0Chxah0m4Cg6pCQDL8B4w2kDarm0AyhYzbZtF1dQtTZusgd94VA9h8CsBuGLhQulLf2IWSaGgGlAHABMqgXQCSa8IPeviEEhhwSqQPCOZGU0xZh9o44aPeSSmulZ+Q3PTvLEzxoYO6cM3+vYrATjqrB3Qlojew1TTA+wY17GQTkEAyLhyBQGJJmmGE8EEnBzLZtaOegbRhTRDnOFZQL5ZXE9W7HPU87/RqB7C3GkHePZDt4b31Df+WEupfWiqk/QSCSKaxkFP5D0IpIvxTiTJRqLWDOltizMmdbCIvMhvCq63LRH/0ejLJuXxir7hpw7uTwubAE7YniFOiyfj3yWjRjLK/8g5JB1MYPO/Dhctbews3WRWDdYWwJqJ0BsSJJiAJslGAVXTyve2NF1RUVHxlXpBXQHptDK4bojVo7Zx//xUPFnoGgCP9C1JK1QD3dPP6QQaSIMc4KjWtTJrXzNAJb0s8YUHSTz5xHQQyK7lnmn5raWN2yjjN5dOmwRPW/KQd1dD/Q8SyeQQN2Uxh3sIDoQWR1oLpP1eqFgSY4KXvAZdM5i5uyltAOFbdFo+Di4euREU4EJrpY3R6O3lFeX+by683Bk6Pew11W4pb21rvc6Oa8AvLbEcRRpSAokjmpZi4oDuSGPo+w8yN6Fyo0b4ki8sQE2Q5PJyvDjlFVhM1y6rM91XkLSU6viqyK2qEtnIj33MlP2sdLTFRt4VA3/pKXgIE+W3V/ih3E49jXvo1pydrfX3GAk1Ilgd4AJCYoGk1+FKmEspT8D0J9VgxFT4vZjx9FpAAgFLOhi3LsUoOMY0FOnyhmtlRGOt98LgbfjouXfhMJ8mgi1xV1f62L4tEUNzsln4rTAzhCwWyJaYaNWxjz/ehJZp5cSpP9zIqN5aqrhy+JQDTFGyv31ac3kylTxf0NAmObR8bNOgcJBJXsmApR8AICQS6Fl7WuA+oAxcMsKXGzbSwxgALr1UBZUDkURTtSlTG1vb1njlhAkTHqiurkZg49SQu7BCYXJtiCWTWeqfB+fainOGYFlnKUGpJ7NSkiN4tzqmuVz2WtuEgaM4uH1mjw5rCatHK0uMcSXxEtPUnznlAC/5omVgS1t0nqPpgoQ5z7EFOsAQ9wCFAKdUUht0IX+Y0hO6YTe0KUwhcAFou+9LPjFeg/iJSzNNRqqFKjBNi8Wj8dvqi7JITXQ5GEQeD1tUGWT21qzmmJ3D2JZiJ6ENFnR7pNcx+gmmJQuSt8axM5eJWaVLpAte2wGeYEGWsoE3T8iI72rtkWhSz00x/VLdscqDHt/G3j2DL7dzTdyePM349dWhDXbi0YPxttkiDBt5DIREuhGcYej4E4GLOxvv4Ucwxe9PhBvUNfs3bTnPlkRR8GDcSYThmgm4dqiHDlA5p7xulEeihFNmRvgvg+28WyDFxx0McjHbWOuSiF4X6y4FfNmCkBoo+YwRzNXLXN3oLbiWxkyl0XFDH4uhnMWs8NL3hYlzo2COszLkiinBWENLieEXy1N6anYqGj/XcG3ZK8taj9LSOduf/eD5UwYwSUDv//q3uw8cbPy5qxoe6jSBw5GkVtoB4eAAZ8TO8CN0RFack//oaJZ//1tv//3ZFkMdh+nFVQAHmKQbhejcoXtpFnDG8YIWKTQbPK5g5IQi914/vvKBY8eNMV9W3pXBdq/paagN/RXBOJM5qbOYpfVmttUDuOWwgNLKwr5PmRlYY2vBtVZm789WZ75SO3Gi0Kl+psy7Irjjiy1jo5YxTVf1CYZlDrRc2+Ni9SmBt+4Z4eemn/utq5+qeko7ZQCXPXjdsB1N+19OxRO9ZKsdAIIFLRBARBR/IDyICC4K64QDgb0Dz+gzc8Vtj23sP72sck+y5UnVNoNUiFQHVx/tJXhNGBxeBdfFFIlL1yUgSOSXlV298osv3/zq6rW8SLqc4K75eYjVvNvTSDX2V1xjMJYqAxHd78ssswf8lrBrw5hK3lpX9m5wlcxVYnb2OlY0Y5Mw6q5Yh7RSVWRfnpm/bGgsFbtAtY3phmaOgoryUqg1bWscFhDlWGlJ6cxtL66spjKnRAdP+cu84Odbts9VE4leooHlMAwQ/QjN9A8t0T0hQ1cSbOhZya+4uZndnn7/1kc/FW57jI09d+LStveWLNdj0Yu4o4GZyMHk5YjdNHWGN5FOKobakkSPKXpkJ8mk3khd565/3G82PNfPbRlwlrMlNUiwtTMVW++LAP8ZgmMGSH1C6EymhD4X5MDaFAutDkQK1wqXPbRNEAYajH2Ixu7mDYILYWjFef0e+92rk1K6Pg2e+ljDtLKcDnvC7YQLVSUwv8/37uCSso+2sZW87CmR4L73Vl5yINb0J0PVIqSdqD2SP959DgI9Q6qJofYWHa/MunXL3DKi7/AZS6/6z12Ug+jM746Zsnd/3fNJZmZxA0cFUKzzoFsMErlsUCQIsskNoiB94rrSp4U5WVuuHZlV96Mz6xRBTgwTzcRIVzMGCEmtFNbQzxDyZBYCo65XF3y+z5gTXGn7MldJOX3WVdov7VtUSUbrcKq4uSJj9Z5dk5OqWqk59njDMgpp5vFukLAgO927sC9ewRMrycmt2PnqR2931HLSEjz+v+eUbNmz73ZD1yMUz6XmaGQ5A/xEgCCVTvwPagLpkDcj2xt+ZMlu+cv2bJynSwdNWfF4/KXFeip2leVY6UGhAkS4CnDbAKoqi8pWjOSmkC+48YK+2XvmfUsXBooHeorWngmuqQ8UdL0fs/WwQFtSUFmwPagr2AaLuklwM9baUtYHavHZH4W+8yg53mD8UC7SzY2bMy1nRc32a5KGdqmm60MJWMrGFz2YhR1laMAl/II+7zsDhg1dCYDTFXTm6Hw8sRtULPb66Xd+Ut/c/FM7qZFopA0bVxFUOzoGnmiZzHnjrhkSwFxOMPLOOT0Gz150z8NYFx9Ow6+ePGrH/j2LE2qqkMFwkE4RcXgEqUnyKh/LgdBH/bMiW28e4YlX9mwo8IkHh4lOcghLaWcyzchFoIJ7LHxcHADr+lqZG1jvuP5q0ZvzISsZ96kw9YFWzuDhTXc+oW9Cr1llP2yItt2r2VZ2el2P1+R/E7i08CF3Eh1LS68UK8rKuaTmpTXLOivBzUlJ8KifXzGs7eDBqy1VlZgBXYjRpaVtpzCQxAJcAplcNLqSzgx4/a1FmXkPLrzn4eYj5YaxB64Y+8m//aH5OT2p3kmaTfb7dgquZ12Y+dZfeFb33T8bZ8ul4r5+TGgdBpdqOFYbPSCtMtMwkBZqpInEPIwp3kbm9a93nNAK0dv9A3HAtZ8Io25IMbYe7x+kTMekYVee37c1mbpJs81szjiBSbqPg9vu5VBpJEmI9mX4AstGji1fBYAPq7PLAH+76vrAR3u33prSkj1Iykj3kmLgLtQhqFG0jEfOSP9CgiVEx7KCGa9dNHXqcuHXLxD0R9DEiVXW8NmTnky1pUZohrOtNDtv/c1l4ZY5pfW5QeuLKaKrj3A19UzB1cJYYPM/16aeg7AtIsj+A0zwfigo4RUslLdaKJj7uTCmEgGOdek8/+IMN09+4vOl16nM7EuuIice2YNPTrOTJIlLEbHvksqKZUW6P77ojgfRxuHUZYC37N95QSIav9hyTICbRpQWBEQc6PY7PrV4+CzNjF/x1pXklDxSNXEOokDHppl9f7J9c+j+h68ZaIkXlLb1YPqXU5meGMl0vQdzTYliHETUFvWXxywkX4MrBNYwMfIOk/NXsNnvbxs/dXy2YS3AQLAjOs8rOMrpjZb1I9qYfrnpRYdkzAQQ6X5qiPv2eCbBId+cuhzyhd4+75xzP9j5zHKe99BTlwAuv/Giom1N++/UDC0TbXAit4umJm+W6wTwA6klFUHqgfLJiDhlSf6//PK8KzdO/MVTh/Lxj/sKV3Kvv7LIbrtzlNCrpVz0qUNZ3B7KzEQuMyGtOqqiAUV9PF4hQydJ3gbmCXzoeMLVYqBkBbt4+ebKWyq96x7qe14ynpoR8HvroFN/BclLj8o/Wjvi7voFVYHX1r77A012CwWfQkim86BJtNiZn2/Qol8+WTmYm58z//EbqqB6jqQTBpiUf4/Lx85O6vpoDh7a5yyQlNJw0gN1o8OgcelNgx30Bz8rDmY/MXHixM5VUQdLqFdmr0/tj5k/mrVoY0QzVSaYyf7M0L0Ux3RNVEzOMcU0+WjRElqJMiXwkSNHltihwmpP/wVbH1+50v31lBFDE7G2aWoyOU3X1TLN0utHnzf6DRSkqNc/pQ2NO89PiPYM2mTFop33JY0xeEDTpAo54ZUEqQ4HMpZUDC9bvZn9/aj1njDAA6+aelZbPH6dZRgoi9Y6GqTRxR8P5oAjvmqjJtulV5HkVFY48vCqx1+pwUTrZMbdu9Bvvv+Hoc7Tfc4WJW2cT0iMgicAvW7Q4gyAth8YEt450geinHKVjA2u5H/T8ee+Jw/98cfiWRXWwHOGDWhJtU5KOdYU3dLOsTQj4qASx3SK90ebrl+wYMHcG264gUe+Ohk45GbWb2/MXb1nxw8Nx46Qj40QFTdqpAoczBoIwWH99XmU5tyCwgVVc6qOqe5OCOAqfJkz/6+Lb0mpah8uvWCO8CUfl2YtB4CrBDyTpEGKaYpB1lgoElo2tKDvi2CbXgju4t9kWI2LRrK37i73uInxzEwhyGLkuhKQBASCjQpRnBtNApkv7WR48/5NjuR7y1QK3/UOmfmhOPJn6qjJo0rqm+dNTJjGRbqpjTMcK48mUVrkRGYhlBfVEpcsePXJZ5B6uJmnfCDqwcCW73wnlkqew7Aa7VB3xDuBzZvHPY0vqUFJlFk4GF48a2TF2k1sUbqSo5yPG2CgIvT921sTk4lkBW2pp4mwSk8dek5LL4GaBpYAptH3e3zNkYzIH179/Z+j7rNKNqsfPILtjJXLUmoCAsBwtaDLUSefgph2XMXiQUCvONCohQnKHkcKLnelyCtSdv8Vvtl/b500q1v37TtLp8R0fbrhmpMM2zyDQkjcGBFDmOJk9emqOWbegbbWm+EhfILjCIm74N6ri5uaDt5oGoZCtoPUAhnvNC98uLigELgEsd8fqCspyHusqrIShuHYRLmPi8bNqcjZXPv536J6ajIgxQ/E8aUTmAGoJNX8yl+QUZMNWfFs9PtDi6vnTP3TEPOdYSx2cLKbio0VLGMwk80MiDpyE4C8Rm640q4Q6icPSfTHmexdYVsZiy1/3ru+m9d+OaGiMrhjz4YyigvoyeRkXTeG2ALtiYBok5SXo+lNepoS06AEvIHWXgVFl29esu5NSu0gTH2x7y0X/Pu+lsb/NF1L4h/CUEEMDl9LICNJMIeZZiQSC7Nyf/+7/3lzXqVw5PK6o166HpcEk2HrPfPs7ybV1LkO/9wJrXFc0SThQgaNWsdan6CnRakkK5+JSuC90fmRj+ePFFL9978wl3mTE9yUNkLQNESgUBAOAAeDKiEMQFzVENheLAwVPwIxmYuZp/ti6bqNG+CF2GUzzy3ZXFN7ZUpNTTYM/WzTNH28LFVERolA5TsieCbfFT8uxXilOVZWYyx628Vzr1rz6u+fwidDaRpzw4x+La3N1xoaFkzUNQwSH1xyzQA0BzeNLu9uUPbsy+uW/8S/ApdqPy6Ax146/YyD0ehNmIIKzZ00pjjTPCKiK6Y0CYtH9uxG6O/tQfmZqx4eK+tniweGizrpNXW4axgBAd4ALQrQbS4WpBa4bsCV+9OoxFV8UUEKvqWJkRf9hee8I8wCGNejs1S/T4xotn4TAtyFLvnCpAI4uHQBuASOjNpJ9GiRgHeUhYgwipvqhK07N1+I5p4l+GD4PPct+eP1CTV+hgtdTQEmmlH0o7JOOh6Ke84xJojIMiNZL6y976mtwi+e5vX+s9O/BHj58uXy7Ptvuy6ZSg2iuCcP2pCO5UaMo8OBkSUpJnr875VkRt7+r5EZjZfk7hvE3PgkllJHuRTJojLcOaNhAMhcuRHfdE9X6hDYkQObsAJ7mYUKXgzcuGYrEqmRTtIdeS+iVtUpR7jcJhDhTnEsSEPiWSBwuZrAOy7RVJTapDZcho1Sf1Os9ebzr52xjD3xWsPDy18oiybaLsOCiSxXegaAlQ4iPjnYtOcFHoMB397SgsInj8enpjoOqaqjysOvgy4sH7O7ue7FhKkVcP1Kfi236jgBNIoiSQhUZ0TCb9wxNLL9ruLmAtmKTmKiPtZ1tRCPUXBg0fFDWuOCQXOP/miYPb42JmW8Y7CsF5RhY94WZj6J76aOToMnDh5Z09DwXMo1+7o0jdMIcwnmShMg8ysftHQbHTWRKlNkj1lcWHjbf9x07VP3/OK3f2pMRS/nGpxLPwaJBo0OGYzx6tulV5HcktyCX9U89OZ/HC/A/1SCZ986O/z2xnU/VDW1gMSMR+75wgGSDAnGLuBB2etfOqVX7ofzR9lCoVszi6nqeNfRctK7nBh7rlTbJZZ6SfKIgXERlKEB453wZ2xmntAiw5v3oveOtVvQq8OktgOcjuun7326oXhc/8dMNfErw3WU9ikACUad7XqYCy2pjnb8OwcBoFvY9WuJR6/77wV/NuG+Tbc1HUthAhTNks6lYlQX2S9SO8QOJDgo+Xf16977z8cLLvFLzR+V6OOK3u+/clVda+NDmmUE+RQncEEktQhyry8Ohd/87fBA/SV5B4cwIX4e0+Efkx4geKijRHSfLpa+p2fwLVDUS1RUNxRergWyn/EPP2+JMP1hbNEcH5VNL8vfEYv+NWakJtG/H3QCSO3CyHGw2yWbpnYaaFIVxABCDIJo+kWpNt58MO3TQz0IHrzHhqtLm65kIOmbDPyRQwHb4hbk5lbVPl79CwBMlRwXHVOCyza/O6qxpelXmqECXNRH4OKq+L0HlUj+H353ZqRmTsaemYpUfyVL6EUuuUnUbkdnCEQ8Ut/5QgTPvG88CzhWum1nkdz7sd5/J3DXhgPp3MfFM8+0bsm6+gHfmzDX3L/3zZStFaHatIogqeXg4Epg44/a5e+pJPGHRIyvJ87MPpSXfyJLM5ReiQjy40qGmIweAQxAWcgf2jBy6KBHTgRcag5cHElwxAN799bdje+/ELzGe7hm5L8onuDaYcW9/31jf8F7g7T1TsVonI7dgxJ8iId5RfnAGQFKOherMRcuuEBXnToBiaBnB58IB/KXWZHSG1n2WS8Jd22sQyq1csKU18C2hTMyHpMUL6QWbh0ZKa5/gQqBS+DwtLTx4+9IFZARJCn1eZmbmZFGn0Ku9OW9DvWFby1oqS9gR4XBU8E2vJMbzvqfV37wCL6MOTFCa0dSgyd6aUNz8w8N01AYGpMQFvBlZj9735BeCx8J7b8wz9z/bWZrMDBAC/3gw0QQ0UGSSgDj4NE0bNfwewKa+ZgbKnxaDRVV+cZP/1ionH/Eigolj5t2797t9P/WsB1RJzXRFJwCGqf0p1YELkAlUQTQPMRIHgcdHHCASwOB9wL8bSGJkdeIYfBKaTi43qV7SHamP7h25LCyn217d91xhzw7OkHwHEYXff+iolWbNr7RlooPI6Mmi55ocWbek3/t49fGGHsn45O7Afj2PCggTCr4cHjavQMJneMgkzFEtRxsMm7oF52koOpkFT8UZzmPZz74wZfp3hzWdJcfSirLL2uIHXwaMQhwA6L/RQA4pELTagLA4pmEgdjCKPDnTq8mrjJ3D75HJkBJfyso2P5NnCJKTklB4TW7Xl73FBU9UTpMB9OSsUd5v9sSanIQ6VyP4ts5paDkuQflaN/Slj1jNEkvlmRHJNeIVJcA+aOFA01FzjzUQ3pFhzSuc5EPwEP8W91QwX2inPF85m9X4v8COAwnyusx8+e6xpKEL/iWbSUvIseEg0q5Ia0UciTV4QJUapWO9FKcXC8SABxh7OLjcKMI6ZKtgTrDThXPG8zwbxpSMOD1Xce5G0LNHkqH9fTsi8aUb9m5a3HCSOX4MrJWz8vJq74mvu+cbkLLIFOyskS4MRJkRKTGyZBgeEjVdeDFmQewfBkMPjH7GPNH9ovZRfewgpzXhKrqzuXpoUycivs+cyafu6+t4XWd2SFwBp7oTLzijCMNF5Ix9vyegCdw6RmJLv5djO06AAFBQrsfrUgeVlyQf1PNkk2PdZVHzJU0PbDwAX9tw4Efpyw9Oz8z970/ZnXbdnX9zos9auPZCcPKMnR8aAcNpCXxXUwS+y8Jl2lxlyXxpVYyirQ2l6XoGnNZAmk2lgmuk7nfivS4g4WKXjqd4FIPLNf8CIud50UyXHyXAxJLbhcZNEx3kXQy6V9+5fjjHgMBIeAykgF9lwFJpm1+2sCFwQvIyoY+pWe83A5Rly4kYxhRJnz/YOP3sUV9w/CcgrXzRdsa3FA7xjASPQ3RkU2MqoVpw40s2se/UCBkimWngTRs4egavkyHnbBw6CqkBsIgsow6oXvRHb7+vd4Q7l961O2ULnF8jEJtn+y2ek4sq0nZ6izTtUNcgjm4kGBCkMszv/AOo8/8mhbhtCQT4G4rvh0kd1SQnPycwnvXL6peRVm7SlwHD60Y37N5Z+3tU4Pd9s1rbc0u0hqLUroRITXK0acZRxxx/YZYKZ7JIAvkJyIT55/y4sYD5rDb0CgHu9+Zafd+Q6h6/bSDS00T5UZavmhzMv+ouy0/tejfv4hnrir4a6yVSFXADSO9AErveOMGz/SG+eHuRQKMtcTxEUl405DiXtC9n/C8XT1JDFvUOV9+/tNv6+xbV+87kJnTcjDX1M0grRIlHPC7EVYAD2TQyEmhKw7aLZeQTtJK/i1tRuJLL8zIoCZnFt7NnKyF4erqrwxcAmB39W7nrGmjd8Z0dSoifzk8MAXgSK/ijwsrB51gRt+4z04JZJmx9OdLdyQrcZPldc/72YdvrFhJ9Z4MCd/73oRBvWvqn/x2UywSSKW8HrBCqorW5hQwMzHvsZCAUSXnHG4vvSORpWgND/bgf9fAoAy951eURiszsjCze+kT3ZYtgyb+Ggg49bzzwhvrom0Pmwa+NsJCgSYaUOSAcuGlZ27dKI5N6oHApfcULXRYVtRZP6a0eNrrz1Xjs6qTIzkjw1vXUzXn5qMJLRwRZHwHAKHFKseHL+bxpWQi7tBiA18uMj2YIyGVIuqM3smW5eowuTBtrugLCXGPm8rwZtV+beAS35jrPe8ML4p51EvbUtp4ihkDQg4uXUiU6UfBKv7rUA/0EhsGXtlnF/Yp+f3rTy89aXA5O6iWyyMe0B5xcCSRxB7j1WGZ243J0Ss5LOfpfxhw+8xZNc0Hntc1TRGgj/mqkjpBdoQ7y7gSp5RGCNAL3OaEs9acP2LU9Gd//Ci+XTt5IjeWFjRkt+B/I7h4lAMcHDX9/+alfCfP0qmpoZvHXRaWfH+VqWe0lYUZRzPRtWAoaNOWjCBdaWGBg1SF3yMnuocyf3OqwKWeQKP+/6RVv3ktnp+V88uwx/cC2QcKOfLRJ4klo4aDX9pFAj7vgW7ByE9KuuW/fSoR4X7wqazwm1RX45qtrQVDem+CBY7hn8zzIandIKn43xZIM4y4hF0Ln+xpC3i8f+8eiNzXPeB7fdX81465k9KVvmH+/P+n3leMydUM+wxbd4YrijIiEsyYYzB7Y2si/rosyZ+IieTWyKi+tZurFpHDeUrpfwEx1mz4cBxUvQAAAABJRU5ErkJggg==" alt="">AiVic <span>Accountability Coach</span></div><div class="demoActions"><small id="role"></small><a href="/accountability-coach/">← About the Coach</a><button id="resetDemo">Start over</button></div></div></header>
 <main class="wrap">
@@ -101,6 +760,8 @@
 const {variants,labels,opened,due}=globalThis.coachFixtures;
 const copy=structuredClone, day=1440, start=465, mail=['snow','bill','lunch'];
 const events=[],seen=new Set(),receipts=new Map(),active=new Set(['fence','draft','calendar']);
+const clientDrafts=new Map(),clientReviews=new Map(),clientRequests=new Map();
+let reviewSequence=0,communicationSequence=0,estimateEdits=0;
 let now=start,recap=null,revision=0;
 const date=n=>new Date(Date.UTC(2026,11,14)+n*60000);
 const stamp=n=>date(n).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).replace(',','')+' · '+date(n).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'UTC'})+' PT';
@@ -121,9 +782,15 @@ function project(id){
   const x=copy(variants[id][phase]);
   const arrival=events.findLastIndex(h=>h.id===id&&['receive','followup','miss','expired','checkpoint','imported'].includes(h.op))+1;
   const timed=Object.hasOwn(due,id),open=x.status!=='Resolved';
-  Object.assign(x,{version:history.length+(mail.includes(id)||['pine','oak'].includes(id)?0:1)+(timed?now-start:0),arrival,unread:open&&arrival>0&&!seen.has(id)});
+  Object.assign(x,{version:history.length+(mail.includes(id)||['pine','oak'].includes(id)?0:1)+(timed?now-start:0)+(id==='draft'?estimateEdits:0),arrival,unread:open&&arrival>0&&!seen.has(id)});
   if(id==='calendar'&&now>=day)x.detail='Last successful sync Sunday at 4:15 pm PT. Availability is unknown.';
-  for(const h of history)if(h.receipt)x.evidence.push(h.simulation+' · '+h.text);
+  for(const h of history)if(h.receipt||h.communication||h.op==='outcome'&&h.result==='reached')x.evidence.push(h.simulation+' · '+h.text);
+  if(globalThis.clientModel&&['draft','fence'].includes(id)){
+    x.clientId=id;
+    x.sourceId=id==='draft'?'original:price':'original:gate';
+    if(id==='draft')x.actions=x.actions.filter(op=>op!=='sent');
+    if(id==='fence')x.actions=x.actions.filter(op=>op!=='outcome');
+  }
   if(id==='calendar'&&has('sync')){
     const last=history.findLast(h=>h.op==='sync');
     const fresh=last.minute===now;
@@ -146,7 +813,7 @@ function project(id){
   x.evidence.push(...plans.map(p=>p.text));
   if(!open){
     const finish=history.find(h=>h.op==='sent'||h.op==='outcome');
-    if(finish?.receipt)x.detail=finish.text;
+    if(finish?.receipt||finish?.communication||finish?.result==='reached')x.detail=finish.text;
     return x;
   }
   if(id==='fence'){
@@ -174,14 +841,24 @@ function project(id){
 }
 function snapshot(){
   const items=[...active].map(project),open=items.filter(x=>x.status!=='Resolved');
+  const inbox=globalThis.inboxModel?.project(coachFixtures.communications,events,now)||[];
+  const history=[...events].reverse();
+  const model=globalThis.clientModel, drafts=[...clientDrafts.values()];
+  if(model){
+    const estimate=open.find(x=>x.id==='draft');
+    if(estimate)estimate.quoteCents=model.draftFor({items,inbox,history,clientDrafts:drafts},{clientId:'draft',channel:'email',reason:'follow'}).total;
+  }
   const next=morning(),step=Math.min(next,...open.flatMap(x=>[x.dueAt+1,x.reviewAt,x.windowAt]).filter(n=>n>now));
   const clock={version:revision,now,label:stamp(now),morning:next,morningLabel:stamp(next),advance:step,nextLabel:stamp(step),canImport:!active.has('pine')};
   const rank=x=>x.overdue?0:x.reviewDue?1:x.dueAt!=null?2:x.id==='calendar'?4:3;
   open.sort((a,b)=>rank(a)-rank(b)||(a.dueAt||0)-(b.dueAt||0));
   const feed=open.map(x=>({...x,kind:x.overdue?'Overdue':x.reviewDue?'Review due':x.revisions?'Recommitted':x.status==='Awaiting Jordan'?'Handoff pending':x.dueAt!=null?'Due today':x.status==='Possible fit'?'Opportunity':x.status}));
   const stale=recap&&(recap.inboxEvents!==events.filter(h=>h.mid).length||JSON.stringify(recap.versions)!==JSON.stringify(versions({items})));
-  const inbox=globalThis.inboxModel?.project(coachFixtures.communications,events,now)||[];
-  return {items,inbox,clock,role:'owner',feed,brief:open.slice(0,3).map(x=>x.id),history:[...events].reverse(),unread:items.filter(x=>x.unread).length,recap:recap?{...recap,stale}:null};
+  return {items,inbox,clock,role:'owner',feed,brief:open.slice(0,3).map(x=>x.id),history,unread:items.filter(x=>x.unread).length,
+    recap:recap?{...recap,stale}:null,...(model?{
+      clientDrafts:drafts,
+      clientActivity:history.filter(h=>h.communication&&Math.floor(h.minute/day)===Math.floor(now/day))
+    }:{})};
 }
 const validText=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
 const contacts={draft:'cedar@example.com',pine:'pine@example.com',oak:'oak@example.com',fence:'samira@example.com'};
@@ -208,6 +885,72 @@ function available(s,t,len){
     t>=base+480&&t+len<=base+1020&&!agenda(s).some(h=>h.start<t+len&&t<h.start+h.duration);
 }
 globalThis.workFixtures={contacts,quoteTotal,dollars,agenda,available,stamp};
+function communication(op,text,fields){
+  const sourceId='demo-communication-'+(++communicationSequence);
+  log(fields.clientId,op,text,{...fields,sourceId,communication:true,demo:true,direction:'outgoing',timezone:'America/Vancouver'});
+  return events.at(-1);
+}
+const clientError=error=>({ok:false,error});
+function callReceipt(call){
+  const reached=call.outcome==='reached',matched=call.workId==='fence';
+  return communication(matched?(reached?'outcome':'attempt'):'call',
+    `${matched?'F-17 · ':''}${call.name} · ${reached?'Reached':'No answer'} in demo.`+
+      (matched?(reached?' Callback completed.':' Callback still open.'):'')+
+      (call.notes?' '+call.notes:''),{...call,status:reached?'Reached':'No answer'});
+}
+function sendReceipt(payload){
+  const estimate=payload.channel==='email'&&payload.clientId==='draft'&&payload.workId==='draft'&&payload.total;
+  const email=payload.channel==='email';
+  return communication(estimate?'sent':email?'reply':'textSent',
+    `${email?'Email':'Text'} sent in demo · ${payload.name} · ${payload.to}`+
+      (email?` · ${payload.subject}`:'')+
+      (estimate?` · ${dollars(payload.total)} before tax · Waiting for a reply.`:'.'),{...payload,status:'Sent'});
+}
+function clientAction(c,s){
+  const model=globalThis.clientModel;
+  if(!model)return clientError('Client actions are unavailable in this preview.');
+  if(!c||typeof c!=='object')return clientError('Open the client record first.');
+  if(c.op==='review'){
+    const {draft,error}=model.validateDraft(s,c.draft,true);
+    if(error)return clientError(error);
+    const {id,clientId,channel,reason,workId,version,workVersion,to,from,name,subject,body,quote,total,attachment}=draft;
+    const review={id:'review-'+(++reviewSequence),draftId:id,version,workVersion,
+      payload:{clientId,channel,reason,workId,to,name,...(channel==='email'?{from,subject}:{}),body,quote,total,attachment}};
+    clientReviews.set(review.id,{review,draft});
+    return {ok:true,review};
+  }
+  if(!['save','send','call'].includes(c.op)||!validText(c.key,120))return clientError('A request key is required.');
+  if(c.op!=='save'&&c.confirmed!==true)return clientError('Confirm the demo action first.');
+  const body=JSON.stringify(c),previous=clientRequests.get(c.key);
+  if(previous)return previous.body===body?previous.result:clientError('This request key was already used.');
+  let result;
+  if(c.op==='save'){
+    const checked=model.validateDraft(s,c.draft,false);
+    if(checked.error)return clientError(checked.error);
+    const {draft}=checked;
+    const saved={...draft,version:draft.version+1};
+    clientDrafts.set(draft.id,saved);
+    if(draft.attachment)estimateEdits++;
+    revision++;
+    result={ok:true,draft:model.draftFor(snapshot(),saved)};
+  }else if(c.op==='send'){
+    const approved=clientReviews.get(c.review?.id);
+    if(!approved||JSON.stringify(c.review)!==JSON.stringify(approved.review))return clientError('Open a valid review before sending.');
+    const checked=model.validateDraft(s,approved.draft,true);
+    if(checked.error)return clientError(checked.error);
+    const {draft}=checked;
+    const receipt=sendReceipt({...approved.review.payload,draftId:draft.id,draftVersion:draft.version});
+    clientDrafts.delete(draft.id);
+    clientReviews.delete(c.review.id);
+    result={ok:true,receipt};
+  }else{
+    const {call,error}=model.callDetails(s,c);
+    if(error)return clientError(error);
+    result={ok:true,receipt:callReceipt(call)};
+  }
+  clientRequests.set(c.key,{body,result});
+  return result;
+}
 function action(c,s){
   const {id,op,key,version,target,reason}=c,x=s.items.find(x=>x.id===id),body=JSON.stringify(c);
   if(!key||c.confirmed!==true)return false;
@@ -239,15 +982,28 @@ function action(c,s){
   else if(op==='read')seen.add(id);
   else if(op==='phone'){
     if(id!=='fence'||x.status==='Resolved'||!['reached','missed'].includes(c.result))return false;
-    if(c.result==='missed')log(id,'attempt','F-17 · No answer. Callback still open.',{receipt:true});
-    else log(id,'outcome','F-17 · Customer reached in the sample call. Gate access confirmed. No visit booked.',{receipt:true});
+    if(globalThis.clientModel){
+      const {call}=clientModel.callDetails(s,{clientId:id,workId:id,workVersion:version,outcome:c.result==='reached'?'reached':'no-answer'});
+      if(!call)return false;
+      callReceipt(call);
+    }else if(c.result==='missed')log(id,'attempt','F-17 · No answer. Callback still open.',{receipt:true});
+    else log(id,'outcome','F-17 · Customer reached in the sample call. Callback completed.',{result:'reached'});
   }
   else if(op==='mail'){
     if(!Object.hasOwn(contacts,id)||!validText(c.subject,120)||!validText(c.body,1600))return false;
     const total=quoteTotal(c.quote);
     if(c.quote!==null&&(!total||x.status!=='Draft'))return false;
-    const text=`Reply to ${contacts[id]} · ${c.subject} · `+(total?`Quote sent in demo: ${dollars(total)} before tax.`:'Message only. No quote attached.');
-    log(id,total?'sent':'reply',text,{receipt:true,body:c.body,subject:c.subject,to:contacts[id],quote:copy(c.quote),total});
+    if(globalThis.clientModel&&['draft','fence'].includes(id)){
+      if(total&&clientModel.quoteConflict(c.subject+'\n'+c.body,total))return false;
+      const client=clientModel.contact(s,id);
+      if(c.to!==undefined&&c.to!==client.email)return false;
+      sendReceipt({clientId:id,workId:id,channel:'email',to:client.email,from:'office@example.com',name:client.name,
+        subject:c.subject,body:c.body,quote:copy(c.quote),total,attachment:total?'Cedar Lane estimate.pdf':null});
+      if(total)clientDrafts.delete('draft/email/draft/follow');
+    }else{
+      const text=`Reply to ${contacts[id]} · ${c.subject} · `+(total?`Quote sent in demo: ${dollars(total)} before tax.`:'Message only. No quote attached.');
+      log(id,total?'sent':'reply',text,{receipt:true,body:c.body,subject:c.subject,to:contacts[id],quote:copy(c.quote),total});
+    }
   }
   else if(op==='sync'){
     if(id!=='calendar'||x.status==='Resolved')return false;
@@ -256,8 +1012,10 @@ function action(c,s){
     if(id!=='calendar'||x.status!=='Resolved'||!validText(c.title,90)||!available(s,c.start,c.duration))return false;
     const source=s.inbox.find(m=>m.id===c.mid);
     if(c.mid!==undefined&&(!source?.open||c.sourceVersion!==source.version))return false;
+    const linked=s.items.find(w=>w.id===c.workId);
+    if(c.workId!==undefined&&(c.mid!==undefined||!['fence','draft'].includes(c.workId)||!linked||linked.status==='Resolved'||c.workVersion!==linked.version))return false;
     log(id,op,`Private hold · ${c.title} · ${stamp(c.start)} · ${c.duration} min. No invitation sent.`,
-        {receipt:true,title:c.title,start:c.start,duration:c.duration,...(source?{mid:source.id}:{})});
+        {receipt:true,title:c.title,start:c.start,duration:c.duration,...(source?{mid:source.id}:{}),...(c.workId!==undefined?{workId:c.workId}:{})});
   }
   else if(op==='message'){
     if(!['Jordan','Casey'].includes(c.to)||!validText(c.body,700))return false;
@@ -269,6 +1027,7 @@ function action(c,s){
     if(joined)log(id,op,'Left team huddle.'+(c.note?' Private note: '+c.note:''),{note:c.note});
     else log(id,op,'Joined sample video huddle · camera and microphone off.');
   }
+  else if(op==='outcome'&&id==='fence'&&globalThis.clientModel)return false;
   else if(!x.actions.includes(op))return false;
   else if(op==='reschedule'){
     if(typeof reason!=='string'||reason.trim().length<3||reason.length>160||!x.options.some(p=>p.value===target))return false;
@@ -280,16 +1039,31 @@ function action(c,s){
 function answer(c,s){
   const q=c.question.toLowerCase().trim(),ctx=c.prior.length?c.prior:[c.focus],open=s.feed;
   const result=(ids,text)=>({ids,text,versions:versions(s),via:'Sample records'});
+  const find=id=>s.items.find(x=>x.id===id);
+  if(/^(please |can you |could you )?(send|book|invite|assign|pay|call|move|confirm|cancel|delete|reserve)\b/.test(q))return result([],'No action taken. Chat is read-only. Review the record to make a change.');
+  if(globalThis.clientModel){
+    const id=/\bmorgan lee\b|\bcedar lane\b/.test(q)?'draft':/\bsamira(?: hart)?\b/.test(q)?'fence':null;
+    const sent=/\bsent\b/.test(q)&&/\b(inbox|emails?|texts?|messages?|estimates?|quotes?)\b/.test(q);
+    const calls=/\b(calls?|callbacks?)\b/.test(q)&&/recorded|logged|made|did i make|outcomes?|reached/.test(q);
+    const clientQuestion=id&&!/\b(calendar|schedule|agenda|payroll|cash flow)\b/.test(q);
+    if(clientQuestion||sent||calls){
+      const channel=/\btexts?\b/.test(q)?'text':/\bemails?\b/.test(q)?'email':calls&&!sent?'call':null;
+      const rows=s.history.filter(h=>h.communication&&(!id||h.clientId===id)&&
+        (!channel||h.channel===channel)&&(calls||!sent||h.channel!=='call'));
+      const item=id?find(id):null;
+      const detail=item?item.detail+(item.status==='Draft'&&item.quoteCents&&/quote|estimate/.test(q)?' '+dollars(item.quoteCents)+' before tax.':''):null;
+      return {...result(id?[id]:[...new Set(rows.map(h=>h.clientId))],
+        [detail,...rows.slice(0,6).map(h=>h.simulation+' · '+h.text)].filter(Boolean).join('\n')||'No matching demo communications recorded.'),revision:s.clock.version};
+    }
+  }
   const response=globalThis.inboxModel?.answer(s,q,c.mid);
   if(response)return {...result([],response.text),mids:response.mids,revision:s.clock.version};
-  const find=id=>s.items.find(x=>x.id===id);
   const report=(list,empty='No matching open items in the sample records.')=>result(list.map(x=>x.id),list.map(x=>`${x.title} · ${x.owner} · ${x.due}. ${x.detail} ${list.length===1?x.evidence.join(' '):''}`).join('\n\n')||empty);
-  if(/^(please |can you |could you )?(send|book|invite|assign|pay|call|move|confirm|cancel|delete|reserve)\b/.test(q))return result([],'No action taken. Chat is read-only. Review the record to make a change.');
   if(/^(hi|hello|hey|help|what can you do)( coach)?[?!.]*$/.test(q))return result([],'I can help you decide what to do first, check payroll, look up the schedule, or get a reply or quote ready for review. Try “What’s still open?”');
   if(/what (have i|did i|have we|did we) (do|finish|accomplish)|what got done|my progress/.test(q)){
     const yesterday=/\byesterday\b/.test(q);
     const targetDay=Math.floor(now/day)-(yesterday?1:0);
-    const done=s.history.filter(e=>['outcome','sent','reply','message','hold','leave','respond','quoteMail','callBack','assign','resolve','reopen'].includes(e.op)&&Math.floor(e.minute/day)===targetDay);
+    const done=s.history.filter(e=>(e.communication||['outcome','sent','reply','message','hold','leave','respond','quoteMail','callBack','assign','resolve','reopen'].includes(e.op))&&Math.floor(e.minute/day)===targetDay);
     const empty=yesterday?'No completed actions yesterday.':'No completed actions today yet. Ask me what to do first.';
     return {...result([...new Set(done.map(e=>e.id).filter(find))],done.map(h=>h.text).join('\n')||empty),revision:s.clock.version};
   }
@@ -297,7 +1071,7 @@ function answer(c,s){
     if(find('calendar').status!=='Resolved')return result(['calendar'],'The sample calendar is stale. Refresh it before choosing a time.');
     return result(['calendar'],agenda(s).map(h=>`${stamp(h.start)} · ${h.title} · ${h.duration} min`).join('\n'));
   }
-  if(/changed|catch me up/.test(q))return result([...new Set(s.history.slice(0,5).map(h=>h.id))],s.history.slice(0,5).map(h=>find(h.id).title+': '+h.text).join('\n')||'No recorded changes yet.');
+  if(/changed|catch me up/.test(q))return result([...new Set(s.history.slice(0,5).map(h=>h.id).filter(find))],s.history.slice(0,5).map(h=>(find(h.id)?.title||'Inbox')+': '+h.text).join('\n')||'No recorded changes yet.');
   if(/keeps? slipping|missed twice|repeat/.test(q))return report(open.filter(x=>x.misses>1));
   if(/yesterday/.test(q))return report(open.filter(x=>[x.originalAt,...s.history.filter(h=>h.id===x.id&&h.op==='reschedule').map(h=>h.target)].some(n=>Math.floor(n/day)===Math.floor(now/day)-1)));
   if(/carry|carried/.test(q))return report(open.filter(x=>x.carry));
@@ -340,11 +1114,16 @@ globalThis.demoRequest=async(url,opt={})=>{
   const cmd=JSON.parse(opt.body||'{}'),s=snapshot();
   let data=s,ok=true;
   if(url==='/api/action'){ok=action(cmd,s);data=snapshot()}
+  else if(url==='/api/client'){
+    const result=clientAction(cmd,s);ok=result.ok;
+    data={...result,state:snapshot()};
+  }
   else if(url==='/api/ask')data=answer(cmd,s);
   else if(url==='/api/conversations')data=[];
   else if(url==='/api/recap'){
     if(cmd.confirmed!==true||JSON.stringify(versions(s))!==JSON.stringify(cmd.versions))ok=false;
-    else{recap={versions:cmd.versions,inboxEvents:events.filter(h=>h.mid).length,inboxOpen:s.inbox.filter(m=>m.open).length,simulation:stamp(now),at:date(now).toISOString(),items:cmd.ids.map(id=>s.items.find(x=>x.id===id))};data=snapshot()}
+    else{recap={versions:cmd.versions,inboxEvents:events.filter(h=>h.mid).length,inboxOpen:s.inbox.filter(m=>m.open).length,simulation:stamp(now),at:date(now).toISOString(),items:cmd.ids.map(id=>s.items.find(x=>x.id===id)),
+      ...(s.clientActivity?{communications:s.clientActivity}:{})};data=snapshot()}
   }else if(url!=='/api/state')ok=false;
   return {ok,json:async()=>copy(data)};
 };
@@ -443,7 +1222,7 @@ function card(i,full){
   box.append(head,node('small',`${i.owner} · ${i.due}`),node('p',i.detail));
   if(full){
     const evidence=node('ul','');
-    if(sampleQuotes[i.id]&&!state.history.some(h=>h.id===i.id&&h.quote))evidence.append(node('li',`Sample estimate · ${money(sampleQuotes[i.id])} face value. Not booked revenue.`));
+    if(sampleQuotes[i.id]&&!state.history.some(h=>h.id===i.id&&h.quote))evidence.append(node('li',`Sample estimate · ${money(i.quoteCents!=null?i.quoteCents/100:sampleQuotes[i.id])} face value. Not booked revenue.`));
     i.evidence.forEach(t=>evidence.append(node('li',t)));box.append(evidence);
   }
   const row=node('div','','actions');
@@ -882,15 +1661,15 @@ window.workDesk=(()=>{
   function call(){
     const x=record('fence');if(x.status==='Resolved')return view('Callback completed',para(x.detail));
     const done=async result=>{
-      if(!await commit(command('fence','phone',{result})))return;
+      if(!await commit(command('fence','phone',{result,version:x.version})))return;
       const reached=result==='reached';
       receipt(reached?'Callback completed':'No answer · still open',state.history[0].text,...(reached?[launch('calendar','fence','Add to calendar'),launch('staff','fence','Tell the team')]:[launch('phone','fence','Try again')]));
     };
     view('Call Samira',showList('F-17 · Fence repair',['Samira Hart · 250-555-0142','“The gate has come off its hinges. Can you check the side entrance?”',x.detail]),
       para('Practice a customer call. No phone or microphone access.'),
       action('placeCall','Start simulated call',()=>view('Samira Hart · sample call',
-        para('You: “I’m calling about the gate. Can we reach it from the driveway?”'),
-        showList('Choose the outcome',['Reached: “Yes, the side gate is unlocked. Please check the hinges.”','No answer: keep the callback open.']),
+        para('You: “I’m calling about the gate. Is now a good time to talk?”'),
+        showList('Choose the outcome',['Reached: record that you spoke with Samira.','No answer: keep the callback open.']),
         group(action('reached','Reached · finish callback',()=>done('reached'),true),action('noAnswer','No answer',()=>done('missed')))),true));
   }
   function input(id,label,value,max,fn,area=false){
@@ -907,6 +1686,8 @@ window.workDesk=(()=>{
   const queries={draft:'Could you send your price for the cedar fence, including installation?',pine:'Can you quote the new deck repairs?',oak:'Can you send your estimate for the patio work?',fence:'Could you call about the broken gate?'};
   const scopes={draft:'Cedar fence',pine:'Deck repairs',oak:'Patio work'};
   const threads=()=>state.items.filter(i=>contacts[i.id]);
+  const sharedEstimate=id=>id==='draft'&&Array.isArray(state?.clientDrafts)
+    ? window.clientUI?.estimateBuffer?.(state):null;
   function startLetter(id){
     if(!letters.has(id))letters.set(id,{subject:'Re: '+record(id).title,
       body:id==='fence'?'Hi Samira, thanks for getting in touch. What time works best for a call about the gate?':'Thanks for your enquiry. Please let me know if you have any questions about the scope or timing.',
@@ -920,23 +1701,29 @@ window.workDesk=(()=>{
     const open=threads().filter(i=>i.status==='Draft'&&scopes[i.id]);
     if(!open.length)return view('All estimates sent',para('No open quote requests. Review the sent copies below.'),...outbox());
     if(!open.some(i=>i.id===id))id=open[0].id;
-    const m=startLetter(id),sum=heading('');sum.setAttribute('aria-live','polite');
-    const attach=action('attach','Attach to reply',()=>{m.attached=true;compose(id)},true);
-    const update=()=>{const total=quoteTotal(parseLines(m));attach.disabled=!total;
-      sum.textContent=total?dollars(total)+' before tax':quoteValidation};
+    const letter=startLetter(id),m=sharedEstimate(id)||letter,sum=heading('');sum.setAttribute('aria-live','polite');
+    const locked=Boolean(m.conflict||m.pending||m.retry);
+    const attach=action('attach','Attach to reply',()=>{letter.attached=true;compose(id)},true);
+    const update=()=>{const total=quoteTotal(parseLines(m));attach.disabled=locked||!total;
+      sum.textContent=locked?'Open the estimate draft in Clients to resolve the pending change.':
+        total?dollars(total)+' before tax':quoteValidation};
     const rows=m.lines.map((l,n)=>{
       const el=node('div','','quoteLine');
-      const cell=(k,label,len)=>input(k+n,label,l[k],len,v=>{l[k]=v;update()});
+      const cell=(k,label,len)=>{
+        const field=input(k+n,label,l[k],len,v=>{l[k]=v;update()});
+        field.lastChild.disabled=locked;
+        return field;
+      };
       const qty=cell('qty','Qty',3),price=cell('price','Unit CAD',9);
       qty.lastChild.inputMode='numeric';price.lastChild.inputMode='decimal';
       el.append(cell('name','Item',80),qty,price);
-      if(m.lines.length>1)el.append(action('remove'+n,'Remove',()=>{m.lines.splice(n,1);buildQuote(id)}));
+      if(m.lines.length>1&&!locked)el.append(action('remove'+n,'Remove',()=>{m.lines.splice(n,1);buildQuote(id)}));
       return el;
     });
     update();
     view('Build a quote',select('job','Request',open.map(i=>[i.id,i.title]),id,buildQuote),para(queries[id]),...rows,
-      ...(rows.length<8?[action('addLine','+ Add item',()=>{m.lines.push({name:'',qty:'1',price:''});buildQuote(id)})]:[]),sum,
-      group(attach,action('plainMail','Reply without quote',()=>{m.attached=false;compose(id)})),node('small','Sample rates · Edits stay in this tab. Only sending closes the estimate.'));
+      ...(rows.length<8&&!locked?[action('addLine','+ Add item',()=>{m.lines.push({name:'',qty:'1',price:''});buildQuote(id)})]:[]),sum,
+      group(attach,action('plainMail','Reply without quote',()=>{letter.attached=false;compose(id)})),node('small','Sample rates · Edits stay in this tab. Only sending closes the estimate.'));
   }
   function envelope(to,subject,body,quote){
     const box=showList('From: office@example.com',['To: '+to,'Subject: '+subject,body]);
@@ -947,17 +1734,30 @@ window.workDesk=(()=>{
   })}
   function compose(id){
     const choices=threads();if(!contacts[id])id=choices.find(i=>i.status!=='Resolved')?.id||'draft';
-    const m=startLetter(id),hasQuote=m.attached&&record(id).status==='Draft';
+    const letter=startLetter(id),hasQuote=letter.attached&&record(id).status==='Draft';
+    const shared=hasQuote?sharedEstimate(id):null,m=shared||letter,openedVersion=shared?.base.version;
     const quote=hasQuote?parseLines(m):null,canQuote=scopes[id]&&record(id).status==='Draft';
-    const valid=()=>m.subject.trim()&&m.body.trim()&&(!hasQuote||quoteTotal(quote));
+    const issue=para('');issue.setAttribute('role','status');
+    const locked=()=>Boolean(shared&&(shared.conflict||shared.pending||shared.retry));
+    const valid=()=>{
+      const cents=quoteTotal(quote);
+      const conflict=shared&&cents&&window.clientModel?.quoteConflict(m.subject+'\n'+m.body,cents);
+      issue.textContent=locked()?'Open the estimate draft in Clients to resolve the pending change.':
+        conflict?'The amount in the message must match the attachment total.':'';
+      return !locked()&&!conflict&&m.subject.trim()&&m.body.trim()&&(!hasQuote||cents);
+    };
     const preview=action('previewMail','Preview email',()=>{
+      if(shared&&(!sharedEstimate(id)||shared.base.version!==openedVersion||JSON.stringify(parseLines(m))!==JSON.stringify(quote))){
+        return view('Draft changed',para('Open the latest draft and check the attachment before reviewing.'),
+          action('reopenMail','Open latest draft',()=>compose(id),true));
+      }
       if(!valid())return;
       const cmd=command(id,'mail',{subject:m.subject,body:m.body,quote});
       view('Review before sending',envelope(contacts[id],cmd.subject,cmd.body,quote),
-        para(quote?'This closes the estimate, not a sale.':'Message only. No work will be marked complete.'),
+        para(quote?'Sending completes the estimate task.':'Sending logs this reply in the demo.'),
         group(action('sendMail','Send in demo',async()=>{
           if(!await commit(cmd))return;
-          if(quote)letters.delete(id);else m.body='';
+          if(quote){letters.delete(id);if(shared)window.clientUI.clearEstimate()}else m.body='';
           const h=state.history[0];receipt(quote?'Quote sent · estimate closed':'Reply sent',h.text,launch('calendar',id,'Block follow-up time'));
           modal.append(envelope(h.to,h.subject,h.body,h.quote));
         },true),action('editMail','Back to editing',()=>compose(id))));
@@ -966,10 +1766,11 @@ window.workDesk=(()=>{
     const fields=[select('mailThread','Thread',choices.map(i=>[i.id,i.title]),id,compose),
       showList(contacts[id],[queries[id]]),input('mailSubject','Subject',m.subject,120,change('subject')),
       input('mailBody','Your reply',m.body,1600,change('body'),true)];
+    if(locked())for(const field of fields.slice(-2))field.lastChild.disabled=true;
     if(hasQuote)fields.push(quoteTotal(quote)?quoteSlip(quote):para('Fix the quote or remove it before sending.'));
     if(canQuote)fields.push(group(action('editQuote',hasQuote?'Edit quote':'Build quote',()=>buildQuote(id)),
-      ...(hasQuote?[action('detach','Remove attachment',()=>{m.attached=false;compose(id)})]:[])));
-    view('Reply to email',...fields,preview,...outbox());
+      ...(hasQuote?[action('detach','Remove attachment',()=>{letter.attached=false;compose(id)})]:[])));
+    view('Reply to email',...fields,...(shared?[issue]:[]),preview,...outbox());
   }
   function calendar(id,preferredDay,source){
     if(record('calendar').status!=='Resolved')return view('Check your calendar',para(record('calendar').detail),
@@ -1010,8 +1811,8 @@ window.workDesk=(()=>{
   const notes=new Map();
   function staff(id,to='Jordan'){
     const context=record(id),key=id+':'+to;
-    const reached=id==='fence'&&state.history.some(e=>e.op==='outcome'&&e.receipt);
-    let body=notes.get(key)??(reached?'Gate access confirmed. Can you check the hinges and let me know your availability?':'Can you give me an update on '+context.title+'?');
+    const reached=id==='fence'&&state.history.some(e=>e.id===id&&e.op==='outcome'&&(e.result==='reached'||e.outcome==='reached'));
+    let body=notes.get(key)??(reached?'Samira was reached. Can you confirm access and let me know your availability to check the hinges?':'Can you give me an update on '+context.title+'?');
     const sendMsg=action('sendTeam','Send to '+to+' in demo',async()=>{
       if(!body.trim()||!await commit(command(id,'message',{body,to})))return;
       notes.delete(key);receipt('Team message sent',state.history[0].text,launch('video',id,'Open huddle'));
@@ -1035,13 +1836,15 @@ window.workDesk=(()=>{
   }
   function quoteCents(id){
     if(!sampleQuotes[id])return null;
-    return letters.has(id)?quoteTotal(parseLines(letters.get(id))):sampleQuotes[id]*100;
+    const draft=sharedEstimate(id)||letters.get(id);
+    return draft?quoteTotal(parseLines(draft)):sampleQuotes[id]*100;
   }
   return {toolbar,buttons,suggest,tools,quoteCents,open,active:()=>activeId,view,action,input,select,group,commit,calendar};
 })();
 </script>
 <script>coachFixtures.communications=[
   {
+    "id": "msg-0",
     "sender": "Derek Holloway",
     "subject": "Driveway ice buildup",
     "body": "Our driveway has turned into a skating rink overnight. Can someone come scrape and salt it before the kids walk to the bus stop?",
@@ -1053,6 +1856,7 @@ window.workDesk=(()=>{
     "draft": "Is everyone clear of the icy driveway? Which entrance needs attention first, and when does the school bus arrive?"
   },
   {
+    "id": "msg-1",
     "sender": "Jamie Loft",
     "subject": "Driveway pls today",
     "body": "hey can u guys do our driveway today its super icy thx",
@@ -1064,6 +1868,7 @@ window.workDesk=(()=>{
     "draft": "What’s the nearest cross street, and is there a safe way to access the driveway?"
   },
   {
+    "id": "msg-2",
     "sender": "Ron Teasdale",
     "subject": "Icy stairs",
     "body": "Caller reported the exterior stairs at his rental property are glazed with ice and a tenant nearly fell. Asked for same day service.",
@@ -1075,6 +1880,7 @@ window.workDesk=(()=>{
     "draft": "Is everyone safe and away from the stairs? Please let us know which entrance is affected and whether there is another way in."
   },
   {
+    "id": "msg-3",
     "sender": "Morgan Bell",
     "subject": "Access for the loader",
     "body": "The west gate is unlocked. Can the operator use that entrance and leave the east lane clear for the school bus?",
@@ -1086,6 +1892,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for flagging the school bus route. Is the west gate wide enough for the loader with the bucket attached?"
   },
   {
+    "id": "msg-4",
     "sender": "Stacy Munroe",
     "subject": "Winter plan",
     "body": "Hi, do you offer a full winter package that covers both snow clearing and salting for a townhouse driveway.",
@@ -1098,6 +1905,7 @@ window.workDesk=(()=>{
     "draft": "We can look at a winter plan. How long is the driveway, and are you looking for salting as well as clearing?"
   },
   {
+    "id": "msg-5",
     "sender": "Cody",
     "subject": "Truck 2 stuck",
     "body": "truck 2 is stuck in the ditch off Sooke rd need a tow",
@@ -1109,6 +1917,7 @@ window.workDesk=(()=>{
     "draft": "Are you safe and out of traffic? If anyone is hurt or in immediate danger, call emergency services. Where exactly on Sooke Road are you?"
   },
   {
+    "id": "msg-6",
     "sender": "Priya Nandan",
     "subject": "Quote for fence repair",
     "body": "Few boards on our back fence snapped in the last windstorm. Could you send someone out to look and give a rough quote?",
@@ -1120,6 +1929,7 @@ window.workDesk=(()=>{
     "draft": "Can you send a photo of the damaged boards and an estimate of the fence length?"
   },
   {
+    "id": "msg-7",
     "sender": "Nadia Chow",
     "subject": "Quote?",
     "body": "hi do you do retaining wall repairs too or just snow",
@@ -1131,6 +1941,7 @@ window.workDesk=(()=>{
     "draft": "What kind of retaining wall do you have, and what needs repair?"
   },
   {
+    "id": "msg-8",
     "sender": "Walter Combs",
     "subject": "Thanks for the quick plow",
     "body": "Just wanted to say the driveway looked great this morning after your crew came through. Will book you again next snowfall.",
@@ -1142,6 +1953,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for letting us know. Glad the driveway was clear when you needed it."
   },
   {
+    "id": "msg-9",
     "sender": "Dwayne Korsak",
     "subject": "Retaining wall photos",
     "body": "Saw your retaining wall repair photos on your page, wondering if you can take a look at a similar lean on my property.",
@@ -1154,6 +1966,7 @@ window.workDesk=(()=>{
     "draft": "Can you share a photo from a safe distance showing how far the wall is leaning?"
   },
   {
+    "id": "msg-10",
     "sender": "Shauna Ferris",
     "subject": "Salt supply running low",
     "body": "We're down to two pallets of ice melt at the yard. Want me to call the usual supplier or wait for the next delivery window?",
@@ -1165,6 +1978,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for the inventory update. How much ice melt is already allocated to the next routes?"
   },
   {
+    "id": "msg-11",
     "sender": "Harper at Dockside",
     "subject": "Missed call · loading bay",
     "body": "Voicemail: We need to clear the loading bay before the morning delivery. Could you call back to confirm whether a truck is available?",
@@ -1176,6 +1990,7 @@ window.workDesk=(()=>{
     "draft": "I’m following up on your voicemail. What time is the delivery and which bay needs access?"
   },
   {
+    "id": "msg-12",
     "sender": "Barb Ellison",
     "subject": "Thanks",
     "body": "crew did a great job this morning thank you so much",
@@ -1187,6 +2002,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for taking the time to let us know. I’ll pass the feedback along to the crew."
   },
   {
+    "id": "msg-13",
     "sender": "Rick Donnelly",
     "subject": "Bulk rock salt restock",
     "body": "Your last order of bulk rock salt is ready for pickup at our depot. Let us know your preferred pickup slot this week.",
@@ -1198,6 +2014,7 @@ window.workDesk=(()=>{
     "draft": "What pickup windows are available for our bulk salt, and what reference should the driver bring?"
   },
   {
+    "id": "msg-14",
     "sender": "Tina Marchetti",
     "subject": "Retaining wall crumbling",
     "body": "Part of the retaining wall along our side yard is leaning and some blocks have shifted. Worried it could collapse with more snow weight.",
@@ -1209,6 +2026,7 @@ window.workDesk=(()=>{
     "draft": "Please keep people clear of the wall. Is anyone in danger or is the wall blocking an access route?"
   },
   {
+    "id": "msg-15",
     "sender": "Trevor Pike",
     "subject": "Reschedule",
     "body": "can we move our yard cleanup to next week instead",
@@ -1220,6 +2038,7 @@ window.workDesk=(()=>{
     "draft": "Which days next week work best for the cleanup? We’ll need to check availability before confirming a change."
   },
   {
+    "id": "msg-16",
     "sender": "Denise Okafor",
     "subject": "Contract renewal",
     "body": "Caller asked about renewing her seasonal snow contract for the same terms as last year and wanted confirmation of start date.",
@@ -1231,6 +2050,7 @@ window.workDesk=(()=>{
     "draft": "Which start date and service coverage would you like us to check against the prior contract?"
   },
   {
+    "id": "msg-17",
     "sender": "Owen Blackwell",
     "subject": "Partnership for referrals",
     "body": "We run a landscaping outfit nearby and get calls for snow clearing we can't handle. Want to set up a referral arrangement both ways?",
@@ -1242,6 +2062,7 @@ window.workDesk=(()=>{
     "draft": "Which neighbourhoods and types of snow clearing jobs do you most often need help with?"
   },
   {
+    "id": "msg-18",
     "sender": "NorthGrit",
     "subject": "Order ready",
     "body": "your salt order is ready for pickup whenever works",
@@ -1253,6 +2074,7 @@ window.workDesk=(()=>{
     "draft": "Thanks. Which pickup window works for the salt order, and is a loading appointment required?"
   },
   {
+    "id": "msg-19",
     "sender": "Marla Suntz",
     "subject": "Gravel path washed out",
     "body": "The gravel path to our shed washed out after the rain and now it's just mud and ruts. Can you fix it before it freezes solid?",
@@ -1264,6 +2086,7 @@ window.workDesk=(()=>{
     "draft": "How long is the washed-out section, and can a small machine reach the path?"
   },
   {
+    "id": "msg-20",
     "sender": "Gus Pemberton",
     "subject": "Broken sprinkler line",
     "body": "Caller said the crew doing yard cleanup accidentally cut a sprinkler line and water is pooling near the garden bed.",
@@ -1275,6 +2098,7 @@ window.workDesk=(()=>{
     "draft": "Is anyone at risk from the water or nearby electrical equipment? Please tell us where the damaged line is, from a safe location."
   },
   {
+    "id": "msg-21",
     "sender": "Lena Fontaine",
     "subject": "Sidewalk missed",
     "body": "you guys skipped our sidewalk this morning can someone come back",
@@ -1286,6 +2110,7 @@ window.workDesk=(()=>{
     "draft": "I’m sorry about the missed sidewalk. Is the entrance safe to use, and which section still needs attention?"
   },
   {
+    "id": "msg-22",
     "sender": "Russ Varty",
     "subject": "Price check",
     "body": "what would a one time gravel path fix cost roughly",
@@ -1297,6 +2122,7 @@ window.workDesk=(()=>{
     "draft": "Do you have the approximate length and width of the gravel path so we can scope a one-time repair?"
   },
   {
+    "id": "msg-23",
     "sender": "Greg Pelletier",
     "subject": "Crew truck needs brakes",
     "body": "The service truck is grinding when braking on hills. I don't feel safe doing the Bear Mountain route until it's looked at.",
@@ -1308,6 +2134,7 @@ window.workDesk=(()=>{
     "draft": "Please don’t drive the truck until it has been assessed. Are you parked safely, and where are you now?"
   },
   {
+    "id": "msg-24",
     "sender": "Noreen Fiske",
     "subject": "Happy with sidewalk clearing",
     "body": "Sidewalk in front of our shop has been clear every morning this week. Appreciate the early start times.",
@@ -1319,6 +2146,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for the feedback. Glad the early sidewalk clearing has worked well for the shop."
   },
   {
+    "id": "msg-25",
     "sender": "Priya",
     "subject": "Running late",
     "body": "running 30 min behind on the Colwood route sorry",
@@ -1330,6 +2158,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for the update. Which stop is affected by the Colwood delay, and do you need backup?"
   },
   {
+    "id": "msg-26",
     "sender": "Brent Ashworth",
     "subject": "Hiring",
     "body": "Are you guys hiring extra hands for the winter season, I have experience with plows and yard equipment.",
@@ -1342,6 +2171,7 @@ window.workDesk=(()=>{
     "draft": "What yard equipment have you operated, and what days are you available for winter work?"
   },
   {
+    "id": "msg-27",
     "sender": "Colton Reyes",
     "subject": "New client package pricing",
     "body": "Saw your sign on Peatt Road and wondering what a seasonal snow clearing package looks like for a small driveway and walkway.",
@@ -1353,6 +2183,7 @@ window.workDesk=(()=>{
     "draft": "Could you share the approximate driveway and walkway dimensions and whether you need salting?"
   },
   {
+    "id": "msg-28",
     "sender": "Holly Redmond",
     "subject": "Fence gate stuck",
     "body": "our gate is frozen shut can you free it up next visit",
@@ -1364,6 +2195,7 @@ window.workDesk=(()=>{
     "draft": "Is this gate your only exit? Please let us know which gate it is so we can review the next visit."
   },
   {
+    "id": "msg-29",
     "sender": "Ollie Fenwick",
     "subject": "No show",
     "body": "nobody came for our scheduled clearing this morning",
@@ -1375,6 +2207,7 @@ window.workDesk=(()=>{
     "draft": "I’m sorry you were left waiting. Is there a safe route in and out, and which address was scheduled?"
   },
   {
+    "id": "msg-30",
     "sender": "Beatrice Wynn",
     "subject": "Steps iced over again",
     "body": "Front steps iced over again this morning even though you salted yesterday. My elderly mother almost fell going out.",
@@ -1386,6 +2219,7 @@ window.workDesk=(()=>{
     "draft": "Are you and your mother safe? Please avoid the icy steps and tell us which entrance needs checking."
   },
   {
+    "id": "msg-31",
     "sender": "Deb Sanderson",
     "subject": "Yard waste pickup",
     "body": "can you also haul away the branches you trimmed last visit",
@@ -1397,6 +2231,7 @@ window.workDesk=(()=>{
     "draft": "How many branches are left and where are they stacked? We can check the haul-away options."
   },
   {
+    "id": "msg-32",
     "sender": "Hank Olmstead",
     "subject": "Yard drainage still pooling",
     "body": "Water is still pooling by the back corner of the yard after the regrading job. Not sure if it needs more slope or a drain.",
@@ -1408,6 +2243,7 @@ window.workDesk=(()=>{
     "draft": "I’m sorry water is still collecting. Has the pooling reached the building, or is it confined to the yard?"
   },
   {
+    "id": "msg-33",
     "sender": "Marco",
     "subject": "Blower broke",
     "body": "the leaf blower died mid job need a spare dropped off",
@@ -1419,6 +2255,7 @@ window.workDesk=(()=>{
     "draft": "Is the equipment safely shut off? Where are you working, and which spare blower do you need?"
   },
   {
+    "id": "msg-34",
     "sender": "Felicity Granger",
     "subject": "Missed call about fallen tree",
     "body": "A tree branch came down across our driveway blocking the car in. We tried calling but no one answered.",
@@ -1430,6 +2267,7 @@ window.workDesk=(()=>{
     "draft": "Is everyone safe and clear of the branch? Please keep away from any downed wires. Where is access blocked?"
   },
   {
+    "id": "msg-35",
     "sender": "Ash Carriveau",
     "subject": "Quote reminder",
     "body": "just checking in on the quote for our new fence",
@@ -1441,6 +2279,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for following up. Has anything changed about the fence length or materials since the original request?"
   },
   {
+    "id": "msg-36",
     "sender": "Dale Hutchins",
     "subject": "Equipment trailer unlocked",
     "body": "Noticed the trailer at the Millstream lot was left unlocked overnight with the blower still inside. Might want to check the gear.",
@@ -1452,6 +2291,7 @@ window.workDesk=(()=>{
     "draft": "Are you somewhere safe? Please don’t confront anyone. Which trailer is it, and when was it last secured?"
   },
   {
+    "id": "msg-37",
     "sender": "Vera Holt",
     "subject": "Quote request",
     "body": "Caller wanted a quote for clearing a long rural driveway and asked whether the crew could come before sunrise on storm days.",
@@ -1463,6 +2303,7 @@ window.workDesk=(()=>{
     "draft": "How long is the rural driveway and is there room for a truck to turn around safely?"
   },
   {
+    "id": "msg-38",
     "sender": "Ingrid Caswell",
     "subject": "Quote follow up",
     "body": "Following up on the quote for clearing our strata parking lot this winter. Haven't heard back and want to confirm before the next storm.",
@@ -1474,6 +2315,7 @@ window.workDesk=(()=>{
     "draft": "Thanks for following up. Are the parking area and access requirements still the same as in your original request?"
   },
   {
+    "id": "msg-39",
     "sender": "Yolanda Price",
     "subject": "Complaint about no-show",
     "body": "You were supposed to clear our lot this morning and no one showed up, we called the number listed but got no answer.",
@@ -1486,6 +2328,7 @@ window.workDesk=(()=>{
     "draft": "I’m sorry about the missed visit. Is access to the lot safe right now, and which entrance is the priority?"
   },
   {
+    "id": "msg-40",
     "sender": "Marcus Oduya",
     "subject": "Invoice question",
     "body": "Got the invoice for last week's clearing but the address listed is wrong, it should be the unit on Jacklin Road not Kelly Road.",
@@ -1497,6 +2340,7 @@ window.workDesk=(()=>{
     "draft": "Could you confirm the invoice reference and correct unit on Jacklin Road so we can check the billing address before making any change?"
   },
   {
+    "id": "msg-41",
     "sender": "Sherry Vantassel",
     "subject": "Unreturned call about patio stones",
     "body": "Called twice this week about resetting the sunken patio stones before the frost sets in further. No callback yet.",
@@ -1508,6 +2352,7 @@ window.workDesk=(()=>{
     "draft": "I’m sorry you had to call twice. Roughly how many patio stones have sunk, and is the area a trip hazard?"
   },
   {
+    "id": "msg-42",
     "sender": "Pete Underhill",
     "subject": "Supplier delivery delay",
     "body": "Heads up, the de-icer shipment is delayed a few days because of a carrier issue. Will update once it's back on schedule.",
@@ -1519,6 +2364,7 @@ window.workDesk=(()=>{
     "draft": "What’s the revised delivery window for the de-icer, and is a partial shipment available sooner?"
   },
   {
+    "id": "msg-43",
     "sender": "Lorna Abernathy",
     "subject": "Fence quote still pending",
     "body": "Reaching out again about the fence quote from last month. We'd like to get it scheduled before winter gets worse.",
@@ -1543,7 +2389,7 @@ globalThis.inboxModel=(()=>{
   ];
   function project(data,events,now){
     return data.map((m,i)=>{
-      const id='msg-'+i,trail=events.filter(h=>h.mid===id);
+      const id=m.id,trail=events.filter(h=>h.mid===id);
       const [kind,,next]=rules.find(([,pattern])=>pattern.test((m.subject+' '+m.body).toLowerCase()));
       const critical=kind==='Safety',info=kind==='Informational';
       // These are Coach's internal response targets, never customer-promised deadlines.
@@ -1836,7 +2682,7 @@ window.dayHub=(()=>{
   $('clearComm').onclick=()=>{for(const [,el] of filters)el.value='';filter()};
   for(const [i,m] of data.entries()){
     const {sender,source,urgency,type,at,status}=m;
-    const row=node('details','');Object.assign(row.dataset,{mid:'msg-'+i,source,urgency,type,at,status});
+    const row=node('details','');Object.assign(row.dataset,{mid:m.id,source,urgency,type,at,status});
     const summary=node('summary',''),identity=node('span','','identity'),subject=node('span','','subject'),meta=node('span','','tags');
     const channel=type==='Social'?m.platform:sourceNames[type];
     identity.append(node('strong',sender),node('small',channel+' · '+source));
@@ -1929,21 +2775,7 @@ window.dayHub=(()=>{
   }};
 })();
 </script>
-<script>
-$('resetDemo').onclick=()=>{$('resetConfirm').showModal();$('keepDemo').focus()};
-$('keepDemo').onclick=()=>$('resetConfirm').close();
-$('confirmReset').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
-window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-boot().then(async()=>{
-  const route=location.hash.slice(1);
-  if(route==='briefing')$('startBrief').click();
-  if(route==='evening')$('evening').click();
-  if(['snow','bill','lunch'].includes(route)){
-    await send({id:route,op:'receive',version:0,key:crypto.randomUUID(),confirmed:true});
-    openCoach(route);
-  }
-});
-</script><script>// Offline walkthrough only. Share one transcript across the workday, but keep follow-ups scoped.
+<script>// Offline walkthrough only. Share one transcript across the workday, but keep follow-ups scoped.
 (()=>{
   const panel=$('panel'),ask=$('ask'),question=$('question'),chat=$('chat');
   const top=node('section','');top.id='chatTop';
@@ -2058,4 +2890,1962 @@ boot().then(async()=>{
     #task>.line{position:sticky;top:0;background:#fffefa;z-index:2;padding-bottom:5px}#task>.line small{font-size:12px}#task>.line button{min-height:40px;padding:6px 10px}
     @media(max-height:600px){#panel:not([hidden]){grid-template-rows:112px minmax(0,1fr)}#panel.expanded:not([hidden]){grid-template-rows:100% 0}}
   `);document.head.append(css);
-})();</script></body></html>
+})();</script>
+<script>// Public practice model. Pass the latest /api/state snapshot to project, source,
+// reasons, draftFor and recordCall. Channels are email, text and call. A draft
+// belongs to one client, channel, reason and optional work item.
+// project(state) gives {clients, drafts, sent, calls}. Each client has newest-first
+// history with sourceId links. source(state, sourceId) gives the full original or null.
+// state.clientActivity contains confirmed communications for the current practice day.
+// draftFor(state, {clientId, channel, reason, workId?}) returns editable fields.
+// Use saveDraft(draft, {key?}), then review(draft) with the returned draft. Call
+// send(review, {confirmed:true}) only on final confirmation. Retry with the same
+// review or explicit key. recordCall(state, {clientId, workId?, outcome, notes?,
+// confirmed:true, key?}) accepts reached or no-answer. Use workId:'fence' for F-17.
+// Commands return {ok, state?, error?, key?, draft?, review?, receipt?}. Load the
+// returned state and reopen stale records. Use the snapshot from call confirmation
+// when recording its outcome. No command runs on cancel.
+(()=>{
+'use strict';
+const {stamp,quoteTotal}=globalThis.workFixtures;
+const business='Westshore Snow & Yard', office='office@example.com';
+const known=[
+  {id:'draft',name:'Morgan Lee',project:'Cedar Lane · Fence estimate',email:'cedar@example.com',mobile:'250-555-0158',workIds:['draft']},
+  {id:'fence',name:'Samira Hart',project:'Side gate repair',email:'samira@example.com',mobile:'250-555-0142',workIds:['fence']}
+];
+const labels={follow:'Follow up',ask:'Ask a question',check:'Check in',other:'Other'};
+const initialQuote=[
+  {name:'Cedar fence materials',qty:1,cents:165000},
+  {name:'Installation',qty:8,cents:10000}
+];
+const attachmentName='Cedar Lane estimate.pdf';
+const email=(name,body)=>`Hi ${name},\n\n${body}\n\nThanks,\n${business}`;
+const text=(name,body)=>`Hi ${name}, it’s ${business}. ${body}`;
+const estimateBody=email('Morgan','I’ve attached the estimate for the cedar fence at Cedar Lane. The total is $2,450 before tax, including materials and installation.');
+const originalFixtures=[
+  ['draft','price',-448,'email','incoming','Morgan asked for the price of the cedar fence with installation included.','Cedar Lane estimate',
+    ['Hi there,','Could you send your price for the cedar fence, including installation?','Thanks,\nMorgan']],
+  ['fence','gate',-535,'call','incoming','Samira asked for a callback about the side gate coming off its hinges.',null,
+    ['Receptionist — Westshore Snow & Yard. How can I help?', 'Samira — Can someone call about the broken fence gate?', 'Receptionist — Which gate is it?', 'Samira — The gate has come off its hinges. Can you check the side entrance?', 'Receptionist — I’ll pass that along and ask the team to call you back.']],
+  ['draft','cedar-text',-2024,'text','incoming','Morgan chose cedar and confirmed access through the driveway.',null,
+    ['Let’s go with cedar. The driveway will be clear for your crew. Thanks for coming by today!']],
+  ['draft','visit',-3712,'email','outgoing','You confirmed a Saturday visit to measure the fence line.','Re: Fence at Cedar Lane',
+    ['Hi Morgan,','Saturday at 11 am works for us. We’ll measure the fence line and check access through the driveway.','See you then,\nWestshore Snow & Yard']],
+  ['draft','request',-3760,'email','incoming','Morgan requested a site visit for a replacement fence.','Fence at Cedar Lane',
+    ['Hello,','We need to replace the fence along our back garden at Cedar Lane. Can someone come by to measure on Saturday? We’re considering cedar.','Morgan Lee']],
+  ['fence','location',-4728,'text','incoming','Samira identified the gate by the side entrance.',null,
+    ['Hi, it’s Samira. It’s the gate by the side entrance that’s catching when we close it.']],
+  ['fence','hinge',-4790,'email','outgoing','You asked Samira which gate was sticking.','Re: Gate repair',
+    ['Hi Samira,','Could you let us know which gate is sticking and whether it still closes?','Thanks,\nWestshore Snow & Yard']],
+  ['fence','samira-first',-4804,'email','incoming','Samira first reported a sticking gate.','Gate repair',
+    ['Hi there,','One of our gates has started sticking. Do you do smaller repairs?', 'Samira Hart']]
+];
+const time=minute=>({minute,simulation:stamp(minute),timezone:'America/Vancouver'});
+const original=(clientId,id,minute,channel,direction,summary,subject,body)=>({
+  clientId,sourceId:'original:'+id,...time(minute),channel,direction,summary,subject,body:body.join('\n\n'),
+  status:direction==='incoming'?'Received':'Sent',kind:channel==='call'?'Transcript excerpt':'Original message'
+});
+const originals=originalFixtures.map(row=>original(...row));
+
+function contact(state,id){
+  const fixture=known.find(x=>x.id===id);
+  if(fixture)return {...fixture,workIds:[...fixture.workIds]};
+  const message=state.inbox.find(x=>x.id===id);
+  return message?{id,name:message.sender,project:message.subject,email:null,mobile:null,workIds:[id]}:null;
+}
+const work=(state,id)=>state.items.find(x=>x.id===id);
+const destination=(client,channel)=>channel==='email'?client.email:client.mobile;
+const validDestination=(channel,to)=>typeof to==='string'&&(channel==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to):/^\d{3}-\d{3}-\d{4}$/.test(to));
+const recordVersion=(state,id)=>work(state,id)?.version??state.inbox.find(x=>x.id===id)?.version;
+const communication=(state,id)=>state.history.filter(h=>h.communication&&h.clientId===id);
+function suggestions(state,id,channel){
+  if(id==='draft'){
+    const sent=communication(state,id).some(h=>h.op==='sent'&&h.total&&h.workId==='draft');
+    const open=work(state,id)?.status==='Draft';
+    const follow=sent?['Ask whether Morgan has questions about the estimate','Your Cedar Lane estimate',
+      'Do you have any questions about the estimate I sent for the cedar fence?']:
+      channel==='email'&&open?['Review the attached estimate','Re: Cedar Lane estimate',null]:
+      ['Confirm the best email address','Your Cedar Lane estimate','Is cedar@example.com the best address for your cedar fence estimate?'];
+    return {
+      follow,
+      ask:['Ask about installation timing','Timing for your cedar fence','When would you like the cedar fence installed? A rough timeframe is fine.'],
+      check:['See how the fence project is going','Your fence project','How are your plans for the fence coming along? Let me know if I can help.']
+    };
+  }
+  const reached=communication(state,id).some(h=>h.outcome==='reached'&&h.workId==='fence');
+  return {
+    follow:reached?['Follow up on the callback','Following up on your side gate','Thanks for speaking with me about your side gate. Is there anything else you’d like us to know?']:
+      ['Find a good time for a callback','Your side gate repair','When would be a good time to call you back about the side gate?'],
+    ask:['Ask for a photo of the hinges','A photo of the side gate','Could you send a photo of the hinges on your side gate? It would help us see what needs repairing.'],
+    check:['See how things are going with the gate','Your side gate repair','How are things going with the side gate? Let me know if you still need a hand.']
+  };
+}
+function reasons(state,{clientId,channel}){
+  const client=contact(state,clientId);
+  if(!client||!['email','text'].includes(channel)||!validDestination(channel,destination(client,channel)))return [];
+  const choices=suggestions(state,clientId,channel);
+  return Object.entries(labels).map(([id,label])=>({id,label,example:choices[id]?.[0]??'Write a message to '+client.name}));
+}
+function draftFor(state,{clientId,channel,reason,workId=null}){
+  const client=contact(state,clientId);
+  if(!client||!reasons(state,{clientId,channel}).some(x=>x.id===reason)||workId!==null&&!client.workIds.includes(workId))return null;
+  const attached=clientId==='draft'&&channel==='email'&&reason==='follow'&&work(state,'draft')?.status==='Draft';
+  if(attached)workId='draft';
+  const id=[clientId,channel,workId??'none',reason].join('/');
+  const saved=state.clientDrafts?.find(d=>d.id===id);
+  const lastSend=state.history.find(h=>h.draftId===id);
+  const fields={
+    id,clientId,channel,reason,workId,to:destination(client,channel),name:client.name,
+    version:saved?.version??(lastSend?lastSend.draftVersion+1:0),workVersion:recordVersion(state,clientId),status:'Unsent',
+    sourceId:'original:'+(clientId==='draft'?'price':'gate')
+  };
+  const [,subject,copy]=suggestions(state,clientId,channel)[reason]??['','',''];
+  const firstName=client.name.split(' ')[0];
+  const body=attached?estimateBody:copy?(channel==='email'?email(firstName,copy):text(firstName,copy)):'';
+  const quote=attached?structuredClone(saved?saved.quote:initialQuote):null;
+  return {...fields,...(channel==='email'?{from:office,subject:saved?saved.subject:subject}:{}),
+    body:saved?saved.body:body,quote,total:quoteTotal(quote),attachment:quote?attachmentName:null};
+}
+function delivered(h){
+  const {clientId,channel,to,from,name,subject,body,quote,total,attachment,workId,outcome,notes,sourceId}=h;
+  return {clientId,channel,to,from,name,subject,body,quote,total,attachment,workId,outcome,notes,sourceId,
+    ...time(h.minute),direction:'outgoing',kind:channel==='call'?'Call record':'Sent copy',summary:h.text,
+    status:channel==='call'?(outcome==='reached'?'Reached':'No answer'):'Sent',demo:true};
+}
+function incoming(m){
+  return {clientId:m.id,sourceId:'original:'+m.id,...time(m.at),
+    channel:m.type==='Phone'?'call':m.type.toLowerCase(),direction:'incoming',summary:m.subject,
+    status:m.intake,subject:m.subject,body:m.body,kind:m.type==='Phone'?'Call notes':'Original message',platform:m.platform};
+}
+function inboxActivity(h,m,sequence){
+  const call=h.op==='callBack',outcome=call?(h.result==='reached'?'reached':'no-answer'):null;
+  const channel=call?'call':m.type==='Phone'?'text':m.type.toLowerCase();
+  return {clientId:m.id,sourceId:'inbox-activity:'+sequence,originalSourceId:'original:'+m.id,...time(h.minute),
+    channel,direction:'outgoing',kind:call?'Call record':'Sample reply record',
+    status:call?(outcome==='reached'?'Reached':'No answer'):'Recorded in demo',
+    summary:call?'Callback outcome recorded.':h.op==='quoteMail'?'Sample quote reply recorded.':'Sample reply recorded.',
+    ...(call?{outcome,notes:h.note}:{body:h.note,total:h.cents??null}),to:null,demo:true};
+}
+function sources(state){
+  const followup=state.history.find(h=>h.id==='fence'&&h.op==='followup');
+  const linked=followup?[original('fence','f17-availability',followup.minute,'email','incoming','Samira said she could take a call until 9:15 am.',null,
+    ['I can only take a call until 9:15 this morning.'])]:[];
+  const inboxById=new Map(state.inbox.map(m=>[m.id,m]));
+  const activity=state.history.flatMap((h,i)=>{
+    const m=inboxById.get(h.mid);
+    return m&&['respond','quoteMail','callBack'].includes(h.op)?[inboxActivity(h,m,state.history.length-i)]:[];
+  });
+  return [...state.history.filter(h=>h.communication).map(delivered),...activity,...linked,...originals,...state.inbox.map(incoming)]
+    .sort((a,b)=>b.minute-a.minute);
+}
+function source(state,sourceId){
+  const row=sources(state).find(x=>x.sourceId===sourceId);
+  return row?freeze(structuredClone(row)):null;
+}
+function project(state){
+  const all=sources(state);
+  const canonical=draftFor(state,{clientId:'draft',channel:'email',reason:'follow'});
+  const drafts=[...(canonical?.quote?[canonical]:[]),
+    ...(state.clientDrafts??[]).filter(d=>!canonical?.quote||d.id!==canonical.id).map(d=>draftFor(state,d)).filter(Boolean)];
+  const sent=all.filter(h=>h.kind==='Sent copy');
+  const calls=all.filter(h=>h.kind==='Call record');
+  const clients=[...known.map(x=>x.id),...state.inbox.map(x=>x.id)].map(id=>{
+    const history=all.filter(h=>h.clientId===id).map(({body,notes,quote,...summary})=>summary);
+    const client=contact(state,id);
+    const channels=Object.fromEntries(['email','text','call'].map(channel=>{
+      const to=destination(client,channel);
+      return [channel,{to,available:validDestination(channel,to),reason:to?null:channel==='email'?'No email address on file.':'No mobile number on file.'}];
+    }));
+    return {...client,channels,history,drafts:drafts.filter(d=>d.clientId===id),
+      relationship:sent.some(h=>h.clientId===id&&h.workId==='draft'&&h.total)?'Waiting for a reply':null};
+  });
+  return structuredClone({clients,drafts,sent,calls});
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const validText=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max;
+function quoteConflict(text,total){
+  const mentions=text.matchAll(/(?:\$\s*|\bCAD\s+)(\d[\d,]*(?:\.\d+)?)|\b(\d[\d,]*(?:\.\d+)?)\s+(?:CAD\b|before tax\b)/gi);
+  return [...mentions].some(([,prefix,suffix])=>{
+    const [whole,fraction='']=(prefix??suffix).replaceAll(',','').split('.');
+    return Number(whole)*100+Number(fraction.padEnd(2,'0').slice(0,2))!==total||/[1-9]/.test(fraction.slice(2));
+  });
+}
+function validateDraft(state,proposed,forReview){
+  if(!proposed||typeof proposed!=='object')return {error:'Open a draft first.'};
+  const current=draftFor(state,proposed);
+  if(!current||proposed.id!==current.id||proposed.to!==current.to)return {error:'The recipient or work item no longer matches.'};
+  if(proposed.version!==current.version||proposed.workVersion!==current.workVersion)return {error:'This draft changed. Open the latest draft and review it again.'};
+  const {body,subject,quote}=proposed;
+  if(typeof body!=='string'||body.length>1600||current.channel==='email'&&(typeof subject!=='string'||subject.length>120)||
+    current.channel==='text'&&subject!==undefined)return {error:'Check the message fields.'};
+  const attached=current.attachment!==null;
+  if(!attached&&quote!==null||attached&&(!Array.isArray(quote)||quote.length>8||
+    quote.some(l=>!l||typeof l.name!=='string'||l.name.length>80||!Number.isFinite(l.qty)||!Number.isFinite(l.cents))))return {error:'The attachment does not match this draft.'};
+  const lines=attached?quote.map(({name,qty,cents})=>({name,qty,cents})):null;
+  const total=quoteTotal(lines);
+  const draft={...current,...(current.channel==='email'?{subject}:{}),body,quote:lines,total};
+  if(!forReview)return {draft};
+  if(!same([body,subject,quote],[current.body,current.subject,current.quote]))return {error:'Save your edits before reviewing.'};
+  if(current.channel==='email'&&!validText(subject,120))return {error:'Add a subject before reviewing.'};
+  if(!validText(body,1600))return {error:'Write a message before reviewing.'};
+  if(attached&&!total)return {error:'Enter a description, whole quantity and positive rate for each estimate line.'};
+  if(attached&&quoteConflict(subject+'\n'+body,total))return {error:'The amount in the message must match the attachment total.'};
+  return {draft};
+}
+function callDetails(state,{clientId,workId=null,outcome,notes='',workVersion}){
+  const client=contact(state,clientId);
+  if(!client||!validDestination('call',client.mobile))return {error:'No mobile number on file.'};
+  if(workId!==null&&(workId!=='fence'||clientId!=='fence'||work(state,workId)?.status==='Resolved'))return {error:'This callback is no longer open for this client.'};
+  if(workVersion!==recordVersion(state,clientId))return {error:'The client record changed. Confirm the call again.'};
+  if(!['reached','no-answer'].includes(outcome)||typeof notes!=='string'||notes.length>700)return {error:'Choose a call outcome and use up to 700 characters for notes.'};
+  return {call:{clientId,workId,outcome,notes,channel:'call',to:client.mobile,name:client.name}};
+}
+function freeze(value){
+  if(value&&typeof value==='object'){
+    Object.values(value).forEach(freeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+async function request(op,cmd){
+  try{
+    const response=await globalThis.demoRequest('/api/client',{body:JSON.stringify({op,...cmd})});
+    const result=await response.json();
+    if(result.review)freeze(result.review);
+    return {...result,...(cmd.key?{key:cmd.key}:{})};
+  }catch{
+    return {ok:false,key:cmd.key,error:'No confirmation received. Retry with the same review or request key.'};
+  }
+}
+const key=()=>crypto.randomUUID();
+function saveDraft(draft,{key:requestKey=key()}={}){
+  return request('save',{key:requestKey,draft});
+}
+const review=draft=>request('review',{draft});
+function send(review,{confirmed=false,key:requestKey=review?.id}={}){
+  return request('send',{key:requestKey,review,confirmed});
+}
+function recordCall(state,{clientId,workId=null,outcome,notes='',confirmed=false,key:requestKey=key()}){
+  return request('call',{key:requestKey,clientId,workId,workVersion:recordVersion(state,clientId),outcome,notes,confirmed});
+}
+globalThis.clientModel={project,source,contact,reasons,draftFor,saveDraft,review,send,recordCall,validateDraft,callDetails,quoteConflict};
+})();
+</script>
+<script>// Client routes for the public practice workspace.
+window.clientUI = (() => {
+  'use strict';
+
+  const channels = {email: ['Email', '✉'], text: ['Text', '▤'], call: ['Call', '☎']};
+  const reasonIcons = {follow: '↪', ask: '?', check: '☼', other: '✎'};
+  const business = 'Westshore Snow & Yard';
+  const buffers = new Map(), expanded = new Set(), reviews = new Map(), calls = new Map();
+  let displayed;
+  const estimate = {clientId: 'draft', channel: 'email', reason: 'follow', workId: 'draft'};
+  const current = () => state;
+  const open = (route, params) => window.guided.open(route, params);
+  const back = () => window.guided.back();
+  const model = () => window.clientModel;
+  const requestKey = () => crypto.randomUUID();
+  const clone = value => structuredClone(value);
+  const cad = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD'});
+  const amount = cents => cents ? cad.format(cents / 100) : '—';
+  const total = lines => workFixtures.quoteTotal(lines);
+  const first = name => name.split(' ')[0];
+  const excerpt = (body = '', max = 130) => {
+    const copy = body.trim().replace(/\s+/g, ' ');
+    return copy.length > max ? copy.slice(0, max - 1).trimEnd() + '…' : copy;
+  };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function el(tag, copy = '', cls = '') {
+    const node = document.createElement(tag);
+    if (copy) node.textContent = copy;
+    if (cls) node.className = cls;
+    return node;
+  }
+  function group(cls, ...children) {
+    const node = el('div', '', cls);
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+  function icon(symbol, cls = 'cu-icon') {
+    const node = el('span', '', cls);
+    node.dataset.gsSymbol = symbol;
+    node.setAttribute('aria-hidden', 'true');
+    return node;
+  }
+  function button(label, action, cls = '', symbol = '') {
+    const node = el('button', '', cls);
+    node.type = 'button';
+    if (symbol) node.append(icon(symbol));
+    node.append(document.createTextNode(label));
+    node.onclick = () => { if (node.isConnected && !node.disabled) action(node); };
+    return node;
+  }
+  const link = (label, action, symbol) => button(label, action, 'cu-link', symbol);
+  const primary = (label, action, symbol) => button(label, action, 'cu-primary', symbol);
+  const actions = (...children) => group('cu-actions', ...children);
+  const backButton = (label = 'Back', action = back) => link(label, action, '‹');
+  const flag = (label, tone = '') => el('span', label, 'cu-flag ' + tone);
+  const quiet = copy => el('p', copy, 'cu-muted');
+  const initials = c => icon(c.name.split(/\s+/).slice(0, 2).map(x => x[0]).join(''), 'cu-avatar');
+  const stamp = record => el('time', record.simulation, 'cu-time');
+  const historyLink = id => link('Client history', () => open('history', {clientId: id}), '◷');
+  const title = (label, badge) => group('cu-title', el('h1', label), badge);
+  const draftTitle = channel => channels[channel][0] + ' draft';
+  const slot = draft => ({clientId: draft.clientId, channel: draft.channel, reason: draft.reason, workId: draft.workId});
+  const address = (client, channel) => client.channels[channel].to;
+
+  function row(label, detail, symbol, action, cls = '') {
+    const node = button('', action, 'cu-row ' + cls);
+    const stack = el('span');
+    stack.append(el('strong', label), el('small', detail, 'cu-muted'));
+    node.append(icon(symbol, 'cu-tile'), stack, icon('›', 'cu-arrow'));
+    return node;
+  }
+  function alert(copy = '', status = false) {
+    const node = el('p', copy, status ? 'cu-status' : 'cu-error');
+    node.setAttribute('role', status ? 'status' : 'alert');
+    node.tabIndex = -1;
+    return node;
+  }
+  function field(label, value, onInput, {rows, max, mode} = {}) {
+    const node = el('label', label, 'cu-field');
+    const input = el(rows ? 'textarea' : 'input');
+    input.value = value;
+    input.autocomplete = 'off';
+    if (rows) input.rows = rows;
+    if (max) input.maxLength = max;
+    if (mode) input.inputMode = mode;
+    input.oninput = () => onInput(input.value);
+    node.append(input);
+    return node;
+  }
+  function details(entries) {
+    const node = el('dl', '', 'cu-envelope');
+    for (const [label, copy] of entries) {
+      if (!copy) continue;
+      node.append(el('dt', label), el('dd', copy, label === 'Subject' ? 'cu-subject' : ''));
+    }
+    return node;
+  }
+  function recipient(name, to) {
+    return details([['To', [name, to].filter(Boolean).join('\n')]]);
+  }
+  function surface(label, ...children) {
+    const node = el('section', '', 'cu-card');
+    if (label) node.setAttribute('aria-label', label);
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+  function file(record, route, params) {
+    return row(record.attachment, record.total ? amount(record.total) + ' before tax' : 'Check estimate line items',
+      '▧', () => open('cu-attachment', {route, params}), 'cu-file');
+  }
+  function message(record, route, params, original) {
+    const labels = original || [
+      ['From', record.from],
+      ['To', [record.name, record.to].filter(Boolean).join('\n')],
+      ['Subject', record.subject]
+    ];
+    return surface('Full message', details(labels), el('div', record.body || '', 'cu-message'),
+      record.attachment && file(record, route, params));
+  }
+
+  // Keep raw field values so leaving an editor preserves partially entered numbers.
+  const toLines = quote => quote?.map(line => ({name: line.name, qty: String(line.qty),
+    price: (line.cents / 100).toFixed(2)})) ?? null;
+  const parseLines = lines => lines?.map(({name, qty, price}) => ({
+    name: name.trim(),
+    qty: /^\d{1,3}$/.test(qty) ? Number(qty) : 0,
+    cents: /^\d{1,6}(\.\d{1,2})?$/.test(price) ? Math.round(Number(price) * 100) : 0
+  })) ?? null;
+  const values = draft => [draft.subject, draft.body, draft.quote];
+  const editable = b => [b.subject, b.body, parseLines(b.lines)];
+  const changed = b => !same(editable(b), values(b.base)) || !same(b.lines, b.baseLines);
+  const sameBinding = (a, b) => a.id === b.id && a.to === b.to && a.attachment === b.attachment;
+  const replace = (b, draft) => {
+    Object.assign(b, {base: draft, subject: draft.subject, body: draft.body,
+      lines: toLines(draft.quote), baseLines: toLines(draft.quote),
+      conflict: null, error: '', saved: false, retry: null});
+    return b;
+  };
+  function getBuffer(s, params) {
+    const latest = model().draftFor(s, params);
+    if (!latest || params.draftId && (params.draftId !== latest.id || params.attachment !== latest.attachment)) return null;
+    let buffer = buffers.get(latest.id);
+    if (!buffer) {
+      buffer = replace({}, latest);
+      buffers.set(latest.id, buffer);
+    } else if (!buffer.pending && !buffer.retry) {
+      if (!changed(buffer)) {
+        if (!same(buffer.base, latest)) replace(buffer, latest);
+      } else if (!sameBinding(buffer.base, latest) || buffer.base.version !== latest.version ||
+                 !same(values(buffer.base), values(latest))) {
+        buffer.conflict = latest;
+      } else {
+        // An unrelated work update changed the version without touching this message.
+        buffer.base = latest;
+        buffer.conflict = null;
+      }
+    }
+    return buffer;
+  }
+  function proposal(buffer) {
+    const {base, subject, body, lines} = buffer;
+    const quote = parseLines(lines);
+    return {...base, ...(base.channel === 'email' ? {subject} : {}), body, quote, total: total(quote)};
+  }
+  function listing(s, drafts) {
+    const all = new Map(drafts.map(draft => [draft.id, draft]));
+    for (const b of buffers.values()) {
+      const latest = model().draftFor(s, b.base);
+      if (latest && sameBinding(latest, b.base) && (changed(b) || b.retry)) all.set(b.base.id, proposal(b));
+    }
+    return [...all.values()];
+  }
+  const draftParams = draft => ({...slot(draft), draftId: draft.id, attachment: draft.attachment});
+  const goDraft = draft => open('draft', draftParams(draft));
+
+  // Adopt only the newest snapshot. Navigation that happened during a request wins.
+  function adopt(next) {
+    if (next && next.clock.version >= current().clock.version) window.guided.update(next);
+  }
+  function onScreen(view) {
+    return displayed?.panel.isConnected && displayed.route === view.route && same(displayed.params, view.params);
+  }
+  function rerender(view, focus) {
+    if (!onScreen(view)) return;
+    render(view.root, view.route, view.params);
+    if (focus) view.root.querySelector(focus)?.focus({preventScroll: true});
+  }
+  function showError(view, message) {
+    const node = view.panel.querySelector('.cu-error');
+    if (node) {
+      node.textContent = message;
+      node.focus({preventScroll: true});
+    }
+  }
+  function lock(view, locked) {
+    for (const node of view.panel.querySelectorAll('input, textarea, .cu-actions button')) {
+      if (locked) {
+        if (!node.disabled) {
+          node.dataset.cuLocked = 'true';
+          node.disabled = true;
+        }
+      } else if (node.dataset.cuLocked) {
+        delete node.dataset.cuLocked;
+        node.disabled = false;
+      }
+    }
+  }
+  async function persist(buffer) {
+    const prior = buffer.retry;
+    if (!prior && !changed(buffer)) return {ok: true, draft: buffer.base};
+    const attempt = prior || {draft: proposal(buffer), lines: clone(buffer.lines), key: requestKey()};
+    const result = await model().saveDraft(attempt.draft, {key: attempt.key});
+    buffer.retry = !result.ok && !result.state ? attempt : null;
+    if (result.ok) {
+      const inputs = {subject: buffer.subject, body: buffer.body, lines: buffer.lines};
+      Object.assign(buffer, inputs, {base: result.draft, baseLines: attempt.lines, saved: true});
+    }
+    return result;
+  }
+  async function saveOrReview(view, buffer, forReview, closeEdit = false) {
+    if (buffer.pending || buffer.conflict) return;
+    buffer.pending = true;
+    buffer.error = '';
+    lock(view, true);
+    let result = await persist(buffer);
+    const savedState = result.state;
+    if (result.ok && forReview) {
+      result = changed(buffer) ? {ok: false, error: 'The draft changed while saving. Review your latest edits.'}
+        : await model().review(result.draft);
+    }
+    buffer.pending = false;
+    buffer.error = result.ok ? '' : result.error || 'The draft could not be confirmed. Try again.';
+    if (result.ok && forReview) reviews.set(result.review.id, {review: result.review, pending: false, error: ''});
+    adopt(result.state || savedState);
+    if (!onScreen(view)) return;
+    if (!result.ok) {
+      if (!view.panel.isConnected || buffer.retry || result.state) rerender(view, '.cu-error');
+      else {
+        lock(view, false);
+        showError(view, buffer.error);
+      }
+    } else if (forReview) {
+      open('cu-review', {reviewId: result.review.id});
+    } else if (closeEdit) {
+      back();
+    } else rerender(view, '.cu-status');
+  }
+
+  function resumeFocus(id) {
+    back();
+    queueMicrotask(() => document.getElementById(id)?.focus({preventScroll: true}));
+  }
+  // Every page of the send and call flows. None of the finished flow, and no earlier page for a sent draft, should be reachable again from the receipt.
+  const flowRoutes = ['cu-reasons', 'draft', 'cu-edit', 'cu-attachment', 'cu-quote', 'cu-review', 'cu-call', 'cu-outcome'];
+  function showReceipt(sourceId, stale) {
+    window.guided.replace(flowRoutes, 'cu-receipt', {sourceId}, stale);
+  }
+  function sourceLink(entry) {
+    if (entry.kind === 'Sent copy') return entry.channel === 'email' ? 'View sent email' : 'View sent text';
+    if (entry.kind === 'Call record') return 'View call record';
+    if (entry.kind === 'Transcript excerpt') return 'Read call transcript excerpt';
+    if (entry.kind === 'Call notes') return 'Open original call notes';
+    if (entry.kind === 'Sample reply record') return 'View sample reply record';
+    return 'Open original ' + entry.channel;
+  }
+  function directory(view, data) {
+    view.panel.append(backButton(), title('Clients'), ...data.clients.map(client =>
+      row(client.name, client.project, '♙', () => open('history', {clientId: client.id}))));
+  }
+  function history(view, client, drafts) {
+    const panel = view.panel;
+    const methods = Object.entries(channels).map(([channel, [label, symbol]]) => {
+      const destination = client.channels[channel];
+      const b = button(label, () => open(channel === 'call' ? 'cu-call' : 'cu-reasons',
+        {clientId: client.id, channel, workId: view.params.workId}), '', symbol);
+      b.disabled = !destination.available;
+      if (b.disabled) b.setAttribute('aria-describedby', 'cu-' + (channel === 'email' ? 'email' : 'mobile') + '-address');
+      return b;
+    });
+    const addresses = el('address', '', 'cu-address');
+    for (const [channel, id] of [['email', 'email'], ['call', 'mobile']]) {
+      const destination = client.channels[channel];
+      const line = group('', icon(channels[channel][1]), el('span', destination.to || destination.reason));
+      line.id = 'cu-' + id + '-address';
+      addresses.append(line);
+    }
+    const controls = group('cu-channels', ...methods);
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Contact ' + client.name);
+    panel.append(backButton(), surface('Contact information',
+      group('cu-person', initials(client), group('', el('h1', client.name), quiet(client.project))),
+      addresses, controls, client.relationship && el('p', client.relationship, 'cu-relationship')));
+
+    const pending = drafts.filter(draft => draft.clientId === client.id);
+    if (pending.length) {
+      const section = el('section', '', 'cu-drafts');
+      section.setAttribute('aria-label', 'Unsent drafts');
+      for (const draft of pending) {
+        const text = draft.attachment ? amount(draft.total) + ' estimate · Unsent' : draftTitle(draft.channel) + ' · Unsent';
+        const sub = draft.attachment ? draft.subject : draft.subject || excerpt(draft.body);
+        const b = button('', () => goDraft(draft), 'cu-pending');
+        const caption = el('span');
+        caption.append(el('strong', text));
+        if (sub) caption.append(el('small', sub));
+        b.append(icon('▧'), caption, el('strong', 'Review draft', 'cu-pending-action'), icon('›', 'cu-arrow'));
+        section.append(b);
+      }
+      panel.append(section);
+    }
+
+    panel.append(group('cu-subhead', el('h2', 'Client history'), el('small', 'Summaries · Pacific time', 'cu-muted')));
+    const timeline = el('ol', '', 'cu-timeline');
+    timeline.id = 'cu-timeline';
+    const all = expanded.has(client.id);
+    function append(entries) {
+      for (const entry of entries) {
+        const line = el('li', '', 'cu-entry');
+        const channel = channels[entry.channel]?.[0] || 'Message';
+        const status = entry.channel === 'call' ? channel + ' · ' + entry.status :
+          channel + ' ' + (entry.status === 'Sent' ? 'sent' : entry.status === 'Received' ? 'received' : '· ' + entry.status);
+        const header = el('header', '', 'cu-entry-header');
+        header.append(el('strong', status), stamp(entry));
+        const id = 'cu-source-' + entry.sourceId;
+        const source = link(sourceLink(entry), () => open('cu-source',
+          {clientId: client.id, sourceId: entry.sourceId, returnFocus: id}));
+        source.id = id;
+        line.append(icon(channels[entry.channel]?.[1] || '▤', 'cu-tile'),
+          group('', header, el('small', entry.direction === 'incoming' ? 'Incoming' : 'Outgoing', 'cu-muted'),
+            el('p', entry.summary), entry.sourceId ? source : quiet('Original source unavailable.')));
+        timeline.append(line);
+      }
+    }
+    append(all ? client.history : client.history.slice(0, 2));
+    if (!client.history.length) timeline.append(el('li', 'No activity recorded yet.', 'cu-muted'));
+    panel.append(timeline);
+    if (client.history.length > 2) {
+      const toggle = button(all ? 'Show recent activity' : 'Show earlier activity', () => {
+        if (expanded.has(client.id)) expanded.delete(client.id);
+        else expanded.add(client.id);
+        rerender(view, '.cu-earlier');
+      }, 'cu-earlier');
+      toggle.setAttribute('aria-expanded', String(all));
+      toggle.setAttribute('aria-controls', timeline.id);
+      panel.append(toggle);
+    }
+  }
+  function reasons(view, client) {
+    const {channel, workId} = view.params, panel = view.panel;
+    if (!['email', 'text'].includes(channel) || !client.channels[channel].available) {
+      panel.append(backButton(), title('Contact ' + first(client.name)),
+        quiet(client.channels[channel]?.reason || 'This channel is unavailable.'));
+      return;
+    }
+    const options = model().reasons(view.snapshot, {clientId: client.id, channel});
+    const rows = options.map(reason => row(reason.label, reason.example, reasonIcons[reason.id],
+      () => open('draft', {clientId: client.id, channel, reason: reason.id, workId: workId ?? null})));
+    panel.append(backButton(), title(channels[channel][0] + ' ' + first(client.name)),
+      recipient(client.name, address(client, channel)));
+    if (client.history[0]) panel.append(el('p', client.history[0].summary, 'cu-context'));
+    panel.append(el('h2', 'Why are you reaching out?'), surface('Message reasons', ...rows));
+  }
+
+  function conflict(view, buffer) {
+    const latest = buffer.conflict;
+    return group('cu-context', alert('This draft changed while you were editing. Check the latest version before reviewing.'),
+      actions(
+        button('Load latest draft', () => { replace(buffer, latest); rerender(view); }),
+        sameBinding(buffer.base, latest) && primary('Keep my edits', () => {
+          buffer.base = latest;
+          buffer.conflict = null;
+          buffer.error = '';
+          rerender(view);
+        })
+      ));
+  }
+  function draftScreen(view, editing = false) {
+    const {snapshot, params, panel} = view;
+    const buffer = getBuffer(snapshot, params);
+    if (!buffer) {
+      const previous = buffers.get(params.draftId);
+      panel.append(backButton(), title('Draft unavailable'),
+        alert('The draft no longer matches this work. Open the latest draft to continue.'));
+      if (previous && changed(previous)) {
+        panel.append(surface('Your retained edits', el('h2', 'Your retained edits'),
+          details([['Subject', previous.subject]]), el('p', previous.body, 'cu-message')));
+      }
+      return;
+    }
+    const draft = proposal(buffer), email = draft.channel === 'email';
+    const full = !editing && Boolean(draft.attachment);
+    const locked = buffer.pending || Boolean(buffer.conflict);
+    const showNotice = () => alert(buffer.saved ? 'Draft saved in this demo.' : '', true);
+    const nav = group('cu-top', backButton(), !editing && historyLink(draft.clientId));
+    panel.append(nav, title(editing ? 'Edit draft' : draftTitle(draft.channel), flag('Unsent')));
+    if (buffer.conflict) panel.append(conflict(view, buffer));
+    if (full) {
+      panel.append(message(draft, 'draft', draftParams(draft)));
+    } else {
+      const fields = [];
+      if (email) fields.push(field('Subject', draft.subject, value => { buffer.subject = value; buffer.saved = false; }, {max: 120}));
+      fields.push(field(email ? 'Email body' : 'Text message', draft.body,
+        value => { buffer.body = value; buffer.saved = false; }, {rows: email ? 8 : 4, max: 1600}));
+      for (const label of fields) label.lastElementChild.disabled = locked || Boolean(buffer.retry);
+      panel.append(recipient(draft.name, draft.to), surface('Message editor', ...fields));
+      if (draft.attachment) panel.append(file(draft, 'draft', draftParams(draft)));
+      else if (draft.reason !== 'other') panel.append(quiet('Coach suggestion · Edit any wording.'));
+    }
+    panel.append(alert(buffer.error), showNotice());
+    const save = button(buffer.retry ? 'Retry save' : 'Save draft', () => saveOrReview(view, buffer, false, editing));
+    const review = primary('Review & send', () => saveOrReview(view, buffer, true), '↗');
+    save.disabled = locked;
+    review.disabled = locked || Boolean(buffer.retry);
+    if (editing) {
+      save.className = 'cu-primary';
+      panel.append(actions(save, button('Back to draft', back)));
+    } else if (full) {
+      const edit = button('Edit draft', () => open('cu-edit', draftParams(draft)), '', '✎');
+      edit.disabled = locked || Boolean(buffer.retry);
+      panel.append(actions(edit, buffer.retry ? save : review));
+    } else {
+      panel.append(actions(save, review));
+    }
+  }
+
+  function ledger(record) {
+    const list = el('dl', '', 'cu-ledger');
+    for (const line of record.quote) {
+      const row = group('cu-cost', el('dt', line.name || 'Unnamed item'),
+        el('dd', amount(line.qty * line.cents)));
+      row.firstElementChild.append(el('small', line.qty + ' × ' + amount(line.cents), 'cu-muted'));
+      list.append(row);
+    }
+    list.append(group('cu-cost', el('dt', 'Total before tax'), el('dd', amount(record.total))));
+    return list;
+  }
+  function attachmentRecord(view) {
+    const {route, params} = view.params, snapshot = view.snapshot;
+    if (route === 'draft') {
+      const buffer = getBuffer(snapshot, params);
+      return buffer ? proposal(buffer) : null;
+    }
+    if (route === 'cu-review') return reviews.get(params.reviewId)?.review.payload;
+    return model().source(snapshot, params.sourceId);
+  }
+  function attachment(view, editing = false) {
+    const record = attachmentRecord(view), panel = view.panel;
+    panel.append(backButton(editing ? 'Back to estimate' : 'Return to email'), title(editing ? 'Edit estimate' : 'Estimate'));
+    if (!record?.quote) {
+      panel.append(alert('The attachment is unavailable.'));
+      return;
+    }
+    const description = group('', el('strong', 'Cedar Lane · Fence installation'), quiet(business + ' · CAD'));
+    if (editing) {
+      const buffer = getBuffer(view.snapshot, view.params.params);
+      const summary = alert('', true);
+      const update = () => {
+        const cents = total(parseLines(buffer.lines));
+        summary.textContent = cents ? 'Total before tax · ' + amount(cents) :
+          'Enter a description, whole quantity and positive rate for each item.';
+      };
+      const locked = buffer.pending || Boolean(buffer.retry || buffer.conflict);
+      const rows = buffer.lines.map((line, i) => {
+        const n = i + 1;
+        const change = key => value => { line[key] = value; buffer.saved = false; update(); };
+        const fields = [
+          field('Item ' + n, line.name, change('name'), {max: 80}),
+          field('Quantity ' + n, line.qty, change('qty'), {max: 3, mode: 'numeric'}),
+          field('Unit price ' + n + ' (CAD)', line.price, change('price'), {max: 9, mode: 'decimal'})
+        ];
+        for (const label of fields) label.lastElementChild.disabled = locked;
+        const remove = button('Remove item ' + n, () => { buffer.lines.splice(i, 1); rerender(view); });
+        remove.disabled = locked;
+        return group('cu-quote-line', ...fields, buffer.lines.length > 1 && remove);
+      });
+      const add = button('Add item', () => { buffer.lines.push({name: '', qty: '1', price: ''}); rerender(view); });
+      add.disabled = locked;
+      const save = primary(buffer.retry ? 'Retry save' : 'Save estimate', () => saveOrReview(view, buffer, false, true));
+      save.disabled = buffer.pending || Boolean(buffer.conflict);
+      update();
+      if (buffer.conflict) panel.append(conflict(view, buffer));
+      panel.append(surface('Estimate line items', description, ...rows, summary), alert(buffer.error),
+        actions(buffer.lines.length < 8 && add, save));
+    } else {
+      panel.append(surface('Cedar Lane estimate', description, ledger(record)));
+      if (view.params.route === 'draft') {
+        panel.append(actions(button('Edit estimate', () => open('cu-quote', view.params))));
+      }
+    }
+  }
+
+  function source(view, record) {
+    const {panel, params, data} = view;
+    const client = data.clients.find(item => item.id === record?.clientId);
+    const returnLabel = params.returnFocus ? 'Back to client history' : 'Back';
+    panel.append(backButton(returnLabel, params.returnFocus ? () => resumeFocus(params.returnFocus) : back));
+    if (!record || params.clientId && params.clientId !== record.clientId) {
+      panel.append(title('Source unavailable'), quiet('The original source is unavailable for this activity.'));
+      return;
+    }
+    if (record.kind === 'Call record') {
+      panel.append(title('Call record'), callCopy(record));
+      return;
+    }
+    panel.append(title(record.kind === 'Sent copy' ? 'Sent ' + record.channel
+      : record.kind === 'Original message' ? 'Original ' + record.channel : record.kind,
+    record.kind === 'Sent copy' ? flag('Sent', 'cu-success') : null));
+    panel.append(group('cu-meta', el('span', record.demo ? 'Demo' : record.direction === 'incoming' ? 'Incoming' : 'Outgoing'), stamp(record)));
+    if (record.kind === 'Sent copy') {
+      panel.append(message(record, 'cu-source', params));
+    } else {
+      const person = record.channel === 'email' && client?.email ? client.name + '\n' + client.email
+        : record.channel === 'text' && client?.mobile ? client.name + '\n' + client.mobile : client?.name;
+      const inbound = record.direction === 'incoming';
+      const summary = record.kind === 'Sample reply record';
+      panel.append(message(record, 'cu-source', params, [
+        ['From', inbound ? person : business], ['To', inbound ? business : person],
+        ['Platform', record.platform], ['Subject', record.subject]
+      ]));
+      if (summary && record.total) panel.append(quiet('Recorded amount · ' + amount(record.total)));
+    }
+  }
+
+  function sentList(view, sent) {
+    view.panel.append(backButton(), title('Sent'));
+    for (const record of sent) {
+      const label = record.name + ' · ' + channels[record.channel][0] + ' · ' + (record.subject || excerpt(record.body));
+      view.panel.append(row(label, record.simulation + ' · Demo', channels[record.channel][1],
+        () => open('cu-source', {clientId: record.clientId, sourceId: record.sourceId})));
+    }
+    if (!sent.length) view.panel.append(quiet('No demo messages sent yet.'));
+  }
+  function draftList(view, drafts) {
+    view.panel.append(backButton(), title('Drafts'));
+    for (const draft of drafts) {
+      const detail = draft.attachment ? amount(draft.total) + ' before tax' : draft.subject || excerpt(draft.body);
+      view.panel.append(row(draft.name + ' · ' + draftTitle(draft.channel), [detail, 'Unsent'].filter(Boolean).join(' · '),
+        channels[draft.channel][1], () => goDraft(draft)));
+    }
+    if (!drafts.length) view.panel.append(quiet('No unsent drafts.'));
+  }
+
+  function reviewScreen(view, entry) {
+    const panel = view.panel;
+    if (!entry) {
+      panel.append(backButton(), title('Review unavailable'), quiet('Open the draft to review it again.'));
+      return;
+    }
+    const {review} = entry, record = review.payload;
+    const latest = model().draftFor(view.snapshot, recordToSlot(review));
+    const stale = !latest || latest.id !== review.draftId || latest.version !== review.version ||
+      latest.workVersion !== review.workVersion;
+    panel.append(backButton(), title('Send to ' + first(record.name) + '?', flag('Unsent')),
+      message(record, 'cu-review', view.params),
+      quiet('Simulated send · This demo won’t send a real ' + record.channel + '.'),
+      alert(entry.error || (stale && !entry.uncertain ? 'This draft changed. Return to the draft and review it again.' : '')));
+    const send = primary(entry.uncertain ? 'Retry demo ' + record.channel : 'Send demo ' + record.channel,
+      () => confirmSend(view, entry), '↗');
+    send.disabled = entry.pending || entry.done || (stale && !entry.uncertain);
+    panel.append(actions(send, button('Edit draft', () => {
+      back();
+      if (record.attachment) open('cu-edit', {...recordToSlot(review), draftId: review.draftId, attachment: record.attachment});
+    }), button('Cancel', back)));
+  }
+  function recordToSlot(review) {
+    const {clientId, channel, workId} = review.payload;
+    return {clientId, channel, workId, reason: review.draftId.split('/').at(-1)};
+  }
+  // Pages for one draft slot. Today's estimate link omits workId, so a missing workId matches any.
+  const sameSlot = (a, b) => a.clientId === b.clientId && a.channel === b.channel && a.reason === b.reason &&
+    (a.workId == null || b.workId == null || a.workId === b.workId);
+  async function confirmSend(view, entry) {
+    if (entry.pending || entry.done) return;
+    entry.pending = true;
+    lock(view, true);
+    const result = await model().send(entry.review, {confirmed: true});
+    entry.pending = false;
+    entry.uncertain = !result.ok && !result.state;
+    entry.error = result.ok ? '' : result.error || 'The send was not confirmed. Try again.';
+    if (result.ok) {
+      entry.done = true;
+      const buffer = buffers.get(entry.review.draftId);
+      if (buffer && !changed(buffer)) buffers.delete(entry.review.draftId);
+    }
+    adopt(result.state);
+    if (!onScreen(view)) return;
+    if (result.ok) showReceipt(result.receipt.sourceId, params => sameSlot(params, recordToSlot(entry.review)));
+    else rerender(view, '.cu-error');
+  }
+  function banner(label, record, success = true) {
+    const node = group('cu-receipt', icon(success ? '✓' : '☎', 'cu-check' + (success ? '' : ' cu-waiting')),
+      el('h1', label), group('cu-meta', el('span', 'Demo'), stamp(record)));
+    node.setAttribute('role', 'status');
+    return node;
+  }
+  function callCopy(record) {
+    return surface('Call details', recipient(record.name, record.to), el('strong', record.status),
+      record.kind === 'Call record' && stamp(record),
+      record.notes && el('p', record.notes, 'cu-message'),
+      record.workId === 'fence' && quiet(record.outcome === 'reached' ? 'Callback completed.' : 'Callback still open.'));
+  }
+  function receipt(view, record) {
+    const panel = view.panel;
+    if (!record) {
+      panel.append(backButton(), title('Confirmation unavailable'), quiet('Check client history for the recorded activity.'));
+      return;
+    }
+    const call = record.channel === 'call';
+    panel.append(backButton(), banner(call ? record.status : channels[record.channel][0] + ' sent',
+      record, !call || record.outcome === 'reached'));
+    if (call) {
+      panel.append(callCopy(record));
+    } else {
+      const summary = record.channel === 'email' ? details([['Subject', record.subject]]) : el('p', excerpt(record.body), 'cu-message');
+      panel.append(surface('Send confirmation', recipient(record.name, record.to), summary,
+        record.attachment && file(record, 'cu-receipt', view.params)),
+      quiet('A copy is saved in Inbox under Sent and in client history.'));
+    }
+    const copy = () => open('cu-source', {clientId: record.clientId, sourceId: record.sourceId});
+    panel.append(actions(primary(call ? 'View call record' : 'View sent message', copy),
+      button('Back to Today', () => open('today'))), historyLink(record.clientId));
+  }
+
+  function callConfirm(view, client) {
+    const panel = view.panel, channel = client.channels.call;
+    panel.append(backButton(), title('Call ' + first(client.name)));
+    if (!channel.available) {
+      panel.append(quiet(channel.reason));
+      return;
+    }
+    const assigned = view.snapshot.items.find(item => item.id === 'fence' && item.status !== 'Resolved');
+    const workId = client.id === 'fence' && assigned ? 'fence' : null;
+    panel.append(surface('Call recipient', group('cu-caller', initials(client), el('strong', client.name),
+      el('p', channel.to, 'cu-number'), quiet(workId ? 'F-17 · ' + client.project : client.project))),
+    quiet('Simulated call · Choose an outcome to log in client history.'),
+    actions(primary('Start demo call', () => {
+      const token = requestKey();
+      calls.set(token, {snapshot: view.snapshot, clientId: client.id, workId, notes: view.params.notes || '',
+        pending: false, error: ''});
+      open('cu-outcome', {clientId: client.id, token});
+    }, '☎'), button('Cancel', back)));
+  }
+  function outcome(view, client, attempt) {
+    const panel = view.panel;
+    if (!attempt) {
+      panel.append(backButton(), title('Call unavailable'), quiet('Confirm the client and number to start a new call.'));
+      return;
+    }
+    const notes = field('Call notes (optional)', attempt.notes, value => { attempt.notes = value; }, {rows: 4, max: 700});
+    notes.lastElementChild.disabled = attempt.pending || Boolean(attempt.retry);
+    const reached = primary('Reached', () => logCall(view, attempt, 'reached'));
+    const missed = button('No answer', () => logCall(view, attempt, 'no-answer'));
+    reached.disabled = missed.disabled = attempt.pending || attempt.done;
+    const cancel = button('Cancel without logging', () => { calls.delete(view.params.token); back(); });
+    const retry = primary('Retry recording call', () => logCall(view, attempt, attempt.retry.outcome));
+    retry.disabled = attempt.pending;
+    panel.append(backButton(), title('Did you reach ' + first(client.name) + '?'),
+      recipient(client.name, address(client, 'call')), surface('Call notes', notes), alert(attempt.error),
+      attempt.retry ? actions(retry) : actions(reached, missed, cancel));
+    if (attempt.error && !attempt.retry) {
+      panel.append(link('Confirm call again', () => {
+        calls.delete(view.params.token);
+        open('cu-call', {clientId: client.id, notes: attempt.notes});
+      }));
+    }
+  }
+  async function logCall(view, attempt, outcome) {
+    if (attempt.pending || attempt.done) return;
+    const command = attempt.retry || {clientId: attempt.clientId, workId: attempt.workId,
+      notes: attempt.notes, outcome, key: requestKey(), confirmed: true};
+    attempt.pending = true;
+    lock(view, true);
+    const result = await model().recordCall(attempt.snapshot, command);
+    attempt.pending = false;
+    attempt.done = result.ok;
+    attempt.retry = !result.ok && !result.state ? command : null;
+    attempt.error = result.ok ? '' : result.error || 'The outcome was not confirmed. Try again.';
+    adopt(result.state);
+    if (!onScreen(view)) return;
+    if (result.ok) showReceipt(result.receipt.sourceId);
+    else rerender(view, '.cu-error');
+  }
+
+  function render(root, route, params = {}) {
+    const snapshot = current(), data = model().project(snapshot);
+    const panel = el('div', '', 'cu');
+    root.replaceChildren(panel);
+    const view = {root, route, params, snapshot, data, panel};
+    displayed = view;
+    const client = data.clients.find(item => item.id === params.clientId);
+    const read = () => model().source(snapshot, params.sourceId);
+    switch (route) {
+      case 'clients': directory(view, data); break;
+      case 'history':
+      case 'cu-reasons':
+      case 'cu-call':
+      case 'cu-outcome':
+        if (!client) {
+          panel.append(backButton(), title('Client unavailable'));
+        } else if (route === 'history') history(view, client, listing(snapshot, data.drafts));
+        else if (route === 'cu-reasons') reasons(view, client);
+        else if (route === 'cu-call') callConfirm(view, client);
+        else outcome(view, client, calls.get(params.token));
+        break;
+      case 'drafts': draftList(view, listing(snapshot, data.drafts)); break;
+      case 'sent': sentList(view, data.sent); break;
+      case 'draft': draftScreen(view); break;
+      case 'cu-edit': draftScreen(view, true); break;
+      case 'cu-attachment': attachment(view); break;
+      case 'cu-quote': attachment(view, true); break;
+      case 'cu-review': reviewScreen(view, reviews.get(params.reviewId)); break;
+      case 'cu-source': source(view, read()); break;
+      case 'cu-receipt': receipt(view, read()); break;
+      default: panel.append(backButton(), title('Client page unavailable'));
+    }
+  }
+
+  function estimateBuffer(snapshot) {
+    const draft = model().draftFor(snapshot, estimate);
+    return draft?.attachment ? getBuffer(snapshot, estimate) : null;
+  }
+  function clearEstimate() {
+    buffers.delete('draft/email/draft/follow');
+  }
+  return {render, estimateBuffer, clearEstimate};
+})();
+</script>
+<script>/* Navigation and Guided brief for the offline CLI export. */
+(() => {
+  'use strict';
+
+  const icons = {
+    today: '<path d="M3 18h18M5 15h14M8 15a4 4 0 0 1 8 0M12 3v3M4.2 8.2l2 2m13.6-2-2 2"/>',
+    inbox: '<path d="M4 4h16l2 10v6H2v-6L4 4Zm-2 10h6l2 3h4l2-3h6"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>',
+    money: '<path d="M20 8V5a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V6m18 7h-5v3h5"/>',
+    more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+    list: '<path d="m3 6 1.5 1.5L7 5m-4 7 1.5 1.5L7 11m-4 7 1.5 1.5L7 17m3-11h11m-11 6h11m-11 6h11"/>',
+    phone: '<path d="M6 3H3v2a16 16 0 0 0 16 16h2v-4l-5-2-2 2a13 13 0 0 1-7-7l2-2-3-5Z"/>',
+    file: '<path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 4h6m-6 4h6"/>',
+    history: '<path d="M3 12a9 9 0 1 1 2.5 6.2M3 6v6h6m3-5v5l3 2"/>',
+    arrow: '<path d="m9 6 6 6-6 6"/>',
+    back: '<path d="m14 6-6 6 6 6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    people: '<circle cx="10" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M17 5a3 3 0 0 1 0 6m2 3a4 4 0 0 1 2 4v2"/>',
+    send: '<path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+  };
+  const svg = name => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
+  const el = (tag, value = '', cls = '') => node(tag, value, cls);
+  function icon(name, cls = '') {
+    const mark = el('span', '', cls);
+    mark.setAttribute('aria-hidden', 'true');
+    mark.innerHTML = svg(name);
+    return mark;
+  }
+  function control(label, fn, {kind = '', symbol, key = label} = {}) {
+    const b = button(label, fn, 'gs-button ' + kind);
+    b.dataset.gsKey = key;
+    if (symbol) b.prepend(icon(symbol));
+    return b;
+  }
+  function tile(label, description, symbol, fn, {tone = '', key = label, right = ''} = {}) {
+    const b = control('', fn, {kind:'gs-tile', key});
+    const copy = el('span', '', 'gs-tile-copy');
+    copy.append(el('strong', label));
+    if (description) copy.append(el('small', description));
+    b.append(icon(symbol, 'gs-tile-icon ' + tone), copy);
+    if (right) b.append(el('span', right, 'gs-tile-meta'));
+    b.append(icon('arrow', 'gs-chevron'));
+    return b;
+  }
+
+  const tabs = {today:'Today', inbox:'Inbox', calendar:'Calendar', money:'Money', more:'More'};
+  const headers = {work:'All work', agenda:'Today'};
+  const core = ['fence', 'draft', 'calendar'];
+  const future = {
+    snow:{name:'Check the route for Sam', day:5, icon:'calendar'},
+    bill:{name:'Review the Evergreen Supply bill', day:9, icon:'money'},
+    lunch:{name:'Confirm lunch with Alex', day:38, icon:'calendar'},
+  };
+  const body = document.body;
+  const main = document.querySelector('main');
+  const oldNav = main.querySelector('.rail');
+  oldNav.classList.add('gs-old-nav');
+  const agenda = el('div', '', 'gs-legacy');
+  const inbox = $('inbox'), schedule = $('schedule'), accounts = $('accounts');
+  const legacyPanels = el('div', '', 'gs-hub');
+  for (const panel of [inbox, schedule, accounts]) legacyPanels.append(panel);
+  for (const child of [...main.children]) if (child !== oldNav) agenda.append(child);
+
+  const content = el('div', '', 'gs-content');
+  content.id = 'gs-content';
+  const clientRoot = el('div', '', 'gs-client');
+  function clientIcons() {
+    for (const mark of clientRoot.querySelectorAll('button [aria-hidden="true"]:not([data-gs-symbol])')) {
+      // Keep decorative glyphs out of button text, including after a client view refresh.
+      mark.dataset.gsSymbol = mark.textContent;
+      mark.textContent = '';
+    }
+  }
+  new MutationObserver(clientIcons).observe(clientRoot, {childList:true, subtree:true});
+  const practiceLabel = el('div', '', 'gs-practice-label');
+  practiceLabel.append(el('h2', 'Practice workspace'), el('p', 'Explore the morning brief, work tools and sample records.'));
+  const nav = el('nav', '', 'gs-nav');
+  nav.setAttribute('aria-label', 'Business sections');
+  const navButtons = {};
+  for (const [id, label] of Object.entries(tabs)) {
+    const b = control(label, () => selectTab(id), {symbol:id, key:'tab-' + id});
+    navButtons[id] = b;
+    nav.append(b);
+  }
+  main.append(content, clientRoot, practiceLabel, agenda, legacyPanels, nav);
+  body.classList.add('gs-public');
+  const brand = document.querySelector('header .brand');
+  const workButton = control('All work', () => open('work'), {symbol:'list'});
+  const headerActions = el('div', '', 'gs-header-actions');
+  headerActions.append(workButton);
+  const demoTag = el('span', 'Demo', 'gs-demo-tag');
+  brand.append(demoTag);
+  const brandLine = brand.parentElement;
+  brandLine.append(headerActions);
+  const reset = $('resetDemo');
+  headerActions.append($('launcher'), reset);
+
+  let layout = 'guided';
+  let focusedId = null;
+  const whyOpen = new Set();
+  let current = {route:'today', params:{}, tab:'today'};
+  const trail = [];
+  const positions = new Map();
+  let restoreFrame;
+  const matches = (a, b) => a.route === b.route && JSON.stringify(a.params) === JSON.stringify(b.params);
+  const scope = () => clientRoot.hidden ? main : clientRoot;
+  const focusable = 'button,a[href],summary,input,textarea,select,[tabindex]';
+  const enabled = target => target && target.getClientRects().length && !target.closest('[hidden],[inert]') && !target.disabled;
+  const label = target => (target.getAttribute('aria-label') || target.innerText || '').replace(/\s+/g, ' ').trim();
+
+  function remember() {
+    const target = document.activeElement;
+    const selector = target?.dataset.gsKey ? '[data-gs-key="' + CSS.escape(target.dataset.gsKey) + '"]'
+      : target?.id ? '#' + CSS.escape(target.id) : null;
+    return {scroll:window.scrollY, selector, label:target && target !== body ? label(target) : '',
+      tag:target?.tagName, threads:inbox.querySelector('#threads').scrollTop};
+  }
+  function recover(point, showHeading = true) {
+    cancelAnimationFrame(restoreFrame);
+    const restore = () => {
+      const host = scope();
+      const candidates = point?.selector ? [...document.querySelectorAll(point.selector)] : [];
+      let target = candidates.find(enabled);
+      if (!target && point?.label) target = [...host.querySelectorAll(focusable)].find(item =>
+        item.tagName === point.tag && label(item) === point.label && enabled(item));
+      if (!target && showHeading) target = [...host.querySelectorAll('h1,h2')].find(enabled);
+      if (target) {
+        if (!target.matches(focusable)) target.tabIndex = -1;
+        target.focus({preventScroll:true});
+      }
+      window.scrollTo(0, point?.scroll ?? 0);
+      if (point) $('threads').scrollTop = point.threads;
+    };
+    restore();
+    restoreFrame = requestAnimationFrame(restore);
+  }
+  function closePanel() {
+    if (!$('panel').hidden) closeCoach();
+  }
+  function stash() {
+    const point = remember();
+    if (Object.hasOwn(tabs, current.route) || current.route === 'agenda') positions.set(current.route, point);
+    return point;
+  }
+  function selectTab(tab) {
+    showTab(tab === 'today' && layout === 'agenda' ? 'agenda' : tab, tab);
+  }
+  function showTab(route, tab) {
+    const next = {route, tab, params:{}};
+    if (matches(current, next)) return;
+    stash();
+    if (trail.length) {
+      const base = trail[0];
+      if (Object.hasOwn(tabs, base.route) || base.route === 'agenda') positions.set(base.route, base.point);
+    }
+    closePanel();
+    trail.length = 0;
+    current = next;
+    paint(true);
+    recover(positions.get(route));
+  }
+  function open(route, params = {}) {
+    if (Object.hasOwn(tabs, route)) {
+      selectTab(route);
+      return;
+    }
+    const next = {route, params:{...params}, tab:current.tab};
+    if (matches(current, next)) return;
+    const point = stash();
+    closePanel();
+    const existing = trail.findLastIndex(page => matches(page, next));
+    if (existing >= 0) {
+      const page = trail[existing];
+      trail.length = existing;
+      current = page;
+      paint(true);
+      recover(page.point);
+      return;
+    }
+    trail.push({...current, point});
+    current = next;
+    paint(true);
+    recover();
+  }
+  function back() {
+    const prior = trail.pop();
+    if (!prior) {
+      selectTab('today');
+      return;
+    }
+    closePanel();
+    current = prior;
+    paint(true);
+    recover(prior.point);
+  }
+  // Swap a finished flow for its result, so Back returns to the page the flow started from. Earlier flow pages the caller marks stale are dropped too.
+  function replace(dropRoutes, route, params = {}, stale = null) {
+    while (trail.length && dropRoutes.includes(trail.at(-1).route)) trail.pop();
+    if (stale) for (let i = trail.length; i--;) if (dropRoutes.includes(trail[i].route) && stale(trail[i].params)) trail.splice(i, 1);
+    closePanel();
+    current = {route, params:{...params}, tab:current.tab};
+    paint(true);
+    recover();
+  }
+  function showLayout(mode) {
+    layout = mode;
+    if (mode === 'agenda') focusedId = null;
+    positions.delete(mode === 'agenda' ? 'agenda' : 'today');
+    selectTab('today');
+  }
+  // Legacy flows borrow the agenda workspace without changing the saved Today layout.
+  function visitAgenda() {
+    positions.delete('agenda');
+    showTab('agenda', 'today');
+  }
+  // An unfinished briefing disables its start button, so return to it instead.
+  function morningBriefing() {
+    if ($('guide').hidden) {
+      if ($('startBrief').disabled) visitAgenda(); else $('startBrief').click();
+      return;
+    }
+    visitAgenda();
+    cancelAnimationFrame(restoreFrame);
+    showStep();
+  }
+
+  // Keep the original controls addressable in the practice workspace and on deep links.
+  const startBrief = $('startBrief').onclick;
+  $('startBrief').onclick = event => {
+    if ($('startBrief').disabled) return;
+    visitAgenda();
+    cancelAnimationFrame(restoreFrame);
+    startBrief.call($('startBrief'), event);
+  };
+  const evening = $('evening').onclick;
+  $('evening').onclick = event => {
+    if (current.route !== 'agenda') visitAgenda();
+    cancelAnimationFrame(restoreFrame);
+    evening.call($('evening'), event);
+  };
+
+  function title(name, detail) {
+    const head = el('div', '', 'gs-page-heading');
+    const h = el('h1', name);
+    h.tabIndex = -1;
+    head.append(h);
+    if (detail) head.append(el('p', detail));
+    return head;
+  }
+  function groupTitle(name, cls = 'gs-section-title') {
+    return el('h2', name, cls);
+  }
+  function stack(...children) {
+    const group = el('div', '', 'gs-stack');
+    group.append(...children);
+    return group;
+  }
+  function actions(...children) {
+    const row = el('div', '', 'gs-actions');
+    row.append(...children);
+    return row;
+  }
+  function historyButton(clientId, label = 'Client history') {
+    return control(label, () => open('history', {clientId}), {symbol:'history'});
+  }
+  const draftParams = {clientId:'draft', channel:'email', reason:'follow'};
+  function showEstimate() { open('draft', draftParams); }
+  function reviewAction(item, op, label = decisions[op][0], kind = '') {
+    return control(label, () => review(record(item.id), op), {kind, key:item.id + '-' + op});
+  }
+  function formatDate(minute) {
+    return new Date(Date.UTC(2026, 11, 14) + minute * 60000)
+      .toLocaleDateString('en-CA', {weekday:'long', month:'long', day:'numeric', timeZone:'UTC'});
+  }
+  function timeLabel(item) {
+    if (item.id === 'calendar') return item.status === 'Resolved' ? 'Refreshed' : 'Before booking';
+    if (item.status === 'Resolved') return 'Completed';
+    return item.due.replace(/^Today by /, 'Due by ').replace(/ PT$/, '');
+  }
+  function workLabel(item) {
+    if (item.id === 'fence') return 'Call Samira Hart';
+    if (item.id === 'calendar') return item.status === 'Resolved' ? 'Calendar refreshed' : 'Refresh the calendar';
+    return future[item.id]?.name || item.title;
+  }
+  function lastCall() {
+    return state.history.find(event => event.workId === 'fence' && event.channel === 'call');
+  }
+  function estimateSent() {
+    return window.clientModel.project(state).sent.find(event => event.workId === 'draft' && event.total);
+  }
+  function openSentEstimate() {
+    const sent = estimateSent();
+    if (sent) open('cu-source', {clientId:'draft', sourceId:sent.sourceId});
+    else open('sent');
+  }
+  function statusText(item) {
+    const {id, status, owner} = item;
+    if (id === 'draft') {
+      if (status === 'Resolved') return 'Sent in demo · Waiting for a reply';
+      return item.reviewDue ? 'Review due · Unsent' : item.reviewAt ? 'Review set for 11:30 am · Unsent' : 'Unsent';
+    }
+    if (id === 'fence') {
+      if (status === 'Resolved') return 'Reached Samira · Callback completed';
+      if (status === 'Awaiting Jordan') return 'Waiting for Jordan · ' + owner;
+      if (lastCall()?.outcome === 'no-answer') return 'No answer · Try again';
+    }
+    return status === 'Resolved' ? 'Completed' : status === 'Draft' ? 'Unsent' : status;
+  }
+  const stampOf = minute => workFixtures.stamp(minute);
+  const dateOf = minute => stampOf(minute).split(' · ')[0];
+  const timeOf = minute => stampOf(minute).split(' · ')[1];
+  const withoutZone = text => text.replace(/ PT$/, '');
+  const rangeOf = hold => withoutZone(stampOf(hold.start)) + '–' + timeOf(hold.start + hold.duration);
+  const upcomingHold = event => event.op === 'hold' && event.start + event.duration > state.clock.now;
+  const linkedHold = id => state.history.find(event => event.workId === id && upcomingHold(event));
+  const findRequest = id => state.inbox.find(item => item.id === id);
+  function requestState(m) {
+    const is = (label, symbol = 'inbox', tone = '') => ({label, symbol, tone});
+    if (m.status === 'Resolved') {
+      const done = m.trail.find(event => event.op === 'resolve');
+      return {...is('Completed · ' + stampOf(done.minute), 'check', 'gs-success'), outcome:done.note};
+    }
+    if (m.status === 'Scheduled') return is('Scheduled · ' + rangeOf(m.hold), 'calendar');
+    const open = label => m.overdue ? is('Overdue · ' + label, 'inbox', 'gs-warning') : is(label);
+    if (m.status === 'Awaiting response') return open('Waiting for a reply');
+    if (m.status === 'Delegated') return open('Assigned to ' + m.owner + ' · acceptance not confirmed');
+    if (m.status === 'Informational') return is('No follow-up needed');
+    return m.overdue ? is('Overdue · target ' + stampOf(m.dueAt), 'inbox', 'gs-warning') : is('Open · target ' + stampOf(m.dueAt));
+  }
+  function workTile(item, fn, key = item.id) {
+    const {id, status} = item;
+    const done = status === 'Resolved';
+    const symbol = done ? 'check' : id === 'fence' ? 'phone' : id === 'calendar' ? 'calendar' : future[id]?.icon || 'file';
+    const text = item.overdue ? 'Overdue · ' + statusText(item) : statusText(item);
+    let descriptor = text;
+    if (id === 'draft' && !done && item.quoteCents) descriptor += ' · ' + workFixtures.dollars(item.quoteCents);
+    if (id === 'calendar' && !done) descriptor = 'Schedule needs a refresh';
+    const hold = done ? null : linkedHold(id);
+    if (hold) descriptor = (item.overdue ? 'Overdue · ' : '') + 'Scheduled · ' + rangeOf(hold);
+    return tile(workLabel(item), descriptor, symbol, fn, {
+      key:'work-' + key, tone:done ? 'gs-success' : item.overdue || status === 'Blocked' || status === 'Awaiting Jordan' ? 'gs-warning' : '',
+      right:timeLabel(item),
+    });
+  }
+  function evidence(item) {
+    const box = el('details', '', 'gs-evidence');
+    const summary = el('summary', 'Why?');
+    summary.prepend(icon('info'));
+    summary.dataset.gsKey = 'why-' + item.id;
+    box.open = whyOpen.has(item.id);
+    box.ontoggle = () => { if (box.isConnected) box.open ? whyOpen.add(item.id) : whyOpen.delete(item.id); };
+    const lines = el('ul');
+    if (item.id === 'draft') {
+      const original = window.clientModel.source(state, 'original:price');
+      if (original) lines.append(el('li', original.summary));
+    }
+    if (item.id === 'fence') {
+      const original = window.clientModel.source(state, 'original:gate');
+      if (original) lines.append(el('li', original.summary));
+    }
+    for (const fact of item.evidence) lines.append(el('li', fact));
+    box.append(summary, lines);
+    return box;
+  }
+  function priority(item) {
+    const card = el('article', '', 'gs-priority');
+    const {id, status, owner} = item;
+    const completed = status === 'Resolved';
+    const flag = el('div', '', 'gs-priority-meta');
+    flag.append(el('span', (item.overdue ? 'Overdue · ' : '') + timeLabel(item), 'gs-flag ' + (completed ? 'gs-success' : 'gs-warning')),
+      el('span', owner === 'Owner' ? 'Owner · You' : owner));
+    let question = item.title, description = item.detail;
+    const choices = [];
+    if (id === 'fence') {
+      const attempted = lastCall()?.outcome === 'no-answer';
+      question = completed ? 'Reached Samira Hart' : attempted ? 'Try Samira Hart again?' :
+        status === 'Awaiting Jordan' ? 'Waiting for Jordan to accept' :
+        owner === 'Unassigned' ? 'Who will call Samira Hart?' : 'Ready to call Samira Hart?';
+      if (completed || attempted) description = lastCall() ? lastCall().text : item.detail;
+      else if (owner === 'Unassigned' && !item.overdue && !item.windowAt && status !== 'Awaiting Jordan')
+        description = 'Samira’s side gate came off its hinges. The callback is still open.';
+      if (item.actions.includes('take') && !attempted) choices.push(reviewAction(item, 'take', 'Put it on me', 'gs-primary'));
+      else if (!completed) choices.push(control('Call Samira', () => open('cu-call', {clientId:'fence', workId:'fence'}), {kind:'gs-primary', symbol:'phone'}));
+      if (item.actions.includes('delegate')) choices.push(reviewAction(item, 'delegate'));
+      if (item.actions.includes('accept')) choices.push(reviewAction(item, 'accept'));
+    } else if (id === 'draft') {
+      const total = item.quoteCents ? workFixtures.dollars(item.quoteCents) : '';
+      question = completed ? 'Estimate sent to Morgan Lee' : 'Ready to review the Cedar Lane estimate?';
+      description = completed ? item.detail : 'Morgan asked for the installed price. ' +
+        (total ? 'The attached estimate is ' + total + ' before tax.' : 'Check the amount in the attached estimate.');
+      if (!completed) {
+        if (item.reviewAt || item.overdue) description += ' ' + item.detail;
+        choices.push(control('Read full draft', showEstimate, {kind:'gs-primary', symbol:'file'}));
+      } else choices.push(control('View sent estimate', openSentEstimate, {kind:'gs-primary', symbol:'send'}));
+      if (item.actions.includes('remind')) choices.push(reviewAction(item, 'remind'));
+    } else if (id === 'calendar') {
+      question = completed ? 'Your sample calendar is up to date' : 'Ready to check the calendar?';
+      if (!completed) description = 'Availability is unknown. Refresh the calendar before booking.';
+      choices.push(control(completed ? 'Open calendar' : 'Refresh calendar',
+        completed ? () => selectTab('calendar') : () => workDesk.open('calendar', 'calendar'), {kind:'gs-primary', symbol:'calendar'}));
+      if (!completed) choices.push(control('Open calendar', () => selectTab('calendar')));
+    } else {
+      choices.push(control('Open in Coach', () => openCoach(id), {kind:'gs-primary'}));
+    }
+    if (item.actions.includes('reschedule')) choices.push(reviewAction(item, 'reschedule'));
+    const schedulable = !completed && (id === 'fence' || id === 'draft');
+    const hold = schedulable ? linkedHold(id) : null;
+    if (schedulable && !hold) choices.push(control('Schedule time', () => open('schedule', {id}), {symbol:'calendar'}));
+    const stateLine = el('p', statusText(item), 'gs-current-status');
+    const heading = el('h2', question);
+    heading.tabIndex = -1;
+    heading.dataset.gsKey = 'priority-' + id;
+    card.append(flag, heading, stateLine, ...(hold ? [el('p', 'Scheduled · ' + rangeOf(hold), 'gs-current-status')] : []),
+      el('p', description, 'gs-priority-copy'), actions(...choices));
+    const detail = el('div', '', 'gs-priority-links');
+    detail.append(evidence(item));
+    if (item.clientId) detail.append(historyButton(item.clientId));
+    card.append(detail);
+    return card;
+  }
+  function chooseWork(id) {
+    focusedId = id;
+    paint();
+    content.querySelector('[data-gs-key="priority-' + CSS.escape(id) + '"]')?.focus({preventScroll:true});
+    content.querySelector('.gs-priority')?.scrollIntoView({block:'nearest'});
+  }
+  function clockPanel() {
+    const panel = el('aside', '', 'gs-clock-card');
+    const meta = el('div', 'Practice clock', 'gs-clock-title');
+    meta.prepend(icon('clock'));
+    const time = el('strong', state.clock.label.split(' · ').at(-1), 'gs-clock-time');
+    const operations = el('div', '', 'gs-clock-ops');
+    if (state.clock.advance !== state.clock.morning) {
+      operations.append(control('Next checkpoint · ' + state.clock.nextLabel.split(' · ').at(-1), () => $('advance').click(), {key:'clock-advance'}));
+    }
+    if (state.clock.now % 1440 < 1021) operations.append(control('End-of-day review', () => $('evening').click()));
+    operations.append(control('Next working morning', () => $('morning').click()));
+    panel.append(meta, time, el('p', 'Advance the fictional day to see what’s due.'), operations);
+    return panel;
+  }
+  function today() {
+    const ids = [...new Set([...core, ...state.brief.filter(id => !Object.hasOwn(future, id))])];
+    const items = ids.map(record).filter(Boolean);
+    const lead = record(focusedId) || state.brief.filter(id => ids.includes(id)).map(record)[0] || items[0];
+    const grid = el('div', '', 'gs-today-grid');
+    const flow = el('div', '', 'gs-flow');
+    if (lead) flow.append(priority(lead));
+    const rest = items.filter(x => x !== lead);
+    if (rest.length) flow.append(groupTitle('Also today'), stack(...rest.map(x => workTile(x, () => chooseWork(x.id), 'today-' + x.id))));
+    const tools = el('div', '', 'gs-today-tools');
+    tools.append(clockPanel(), control('Ask Coach', () => $('startAsk').click(), {symbol:'info'}));
+    if (state.recap) tools.append(control('Morning recap', () => revealAgenda('recap'), {symbol:'list'}));
+    grid.append(flow, tools);
+    content.append(title('Today', formatDate(state.clock.now)), grid);
+  }
+
+  function futureItem(id) {
+    return record(id) || coachFixtures.variants[id][''];
+  }
+  function beginScenario(id) {
+    return send({id, op:'receive', version:0, key:crypto.randomUUID(), confirmed:true});
+  }
+  function work() {
+    content.append(title('All work', 'Current commitments, upcoming plans and recorded outcomes.'));
+    const buckets = {
+      Open:{items:[], threads:[]},
+      Waiting:{items:[], threads:[]},
+      Upcoming:{items:[], threads:[]},
+      Completed:{items:[], threads:[]},
+    };
+    function workBucket(item) {
+      if (item.status === 'Resolved') return 'Completed';
+      if (item.status === 'Awaiting Jordan' || item.status === 'Waiting on client') return 'Waiting';
+      if ((future[item.id] && future[item.id].day > Math.floor(state.clock.now / 1440)) ||
+          (item.dueAt != null && Math.floor(item.dueAt / 1440) > Math.floor(state.clock.now / 1440))) return 'Upcoming';
+      return 'Open';
+    }
+    const all = [...new Set([...state.items.map(item => item.id), ...Object.keys(future)])].map(futureItem);
+    for (const item of all) buckets[workBucket(item)].items.push(item);
+    const sent = estimateSent();
+    for (const message of state.inbox) {
+      if (message.status === 'Informational') continue;
+      const bucket = message.status === 'Resolved' ? 'Completed' :
+        message.status === 'Awaiting response' ? 'Waiting' :
+        message.dueAt >= (Math.floor(state.clock.now / 1440) + 1) * 1440 ? 'Upcoming' : 'Open';
+      buckets[bucket].threads.push(message);
+    }
+    for (const [name, {items, threads}] of Object.entries(buckets)) {
+      const section = el('section', '', 'gs-work-group');
+      section.append(groupTitle(name));
+      if (items.length) section.append(stack(...items.map(item =>
+        workTile(item, () => open('work-detail', {id:item.id}), name + '-' + item.id))));
+      if (name === 'Waiting' && sent) {
+        section.append(stack(tile('Morgan Lee', 'Cedar Lane estimate sent in demo · Waiting for a reply',
+          'history', () => open('history', {clientId:'draft'}), {key:'waiting-morgan'})));
+      }
+      if (threads.length) {
+        const incoming = el('details', '', 'gs-incoming-work');
+        const summary = el('summary', 'Inbox commitments · ' + threads.length);
+        summary.dataset.gsKey = 'work-incoming-' + name;
+        incoming.open = whyOpen.has(summary.dataset.gsKey);
+        incoming.ontoggle = () => {
+          if (incoming.isConnected) incoming.open ? whyOpen.add(summary.dataset.gsKey) : whyOpen.delete(summary.dataset.gsKey);
+        };
+        incoming.append(summary, stack(...threads.map(m => tile(m.sender, m.subject + ' · ' + m.status, 'inbox',
+          () => open('work-detail', {id:m.id}), {key:'open-' + m.id}))));
+        section.append(incoming);
+      }
+      if (!items.length && !threads.length && !(name === 'Waiting' && sent)) section.append(el('p', 'Nothing here yet.'));
+      content.append(section);
+    }
+  }
+  function workDetail(id) {
+    if (id.startsWith('msg-')) {
+      const m = findRequest(id);
+      if (!m) return content.append(title('Work unavailable'));
+      const info = requestState(m);
+      const line = el('p', '', 'gs-state ' + info.tone);
+      line.append(icon(info.symbol), el('span', info.label));
+      const context = el('p', [m.kind, m.platform || m.type, 'received ' + stampOf(m.at)].join(' · '), 'gs-context');
+      content.append(title(m.sender, m.subject), context, line);
+      if (info.outcome) content.append(el('p', 'Outcome · ' + info.outcome, 'gs-outcome'));
+      // A reply or a reopen moves the status on, but an upcoming hold still stands.
+      const held = m.open && m.hold && upcomingHold(m.hold);
+      if (held && m.status !== 'Scheduled') content.append(el('p', 'Scheduled · ' + rangeOf(m.hold), 'gs-held'));
+      content.append(el('p', m.body));
+      if (m.open) content.append(el('p', m.next, 'gs-next'));
+      const choices = [];
+      if (m.open) choices.push(control('Mark complete', () => open('complete', {id}), {kind:'gs-primary', symbol:'check'}));
+      if (m.open && m.status !== 'Scheduled' && !held) choices.push(control('Schedule time', () => open('schedule', {id}), {symbol:'calendar'}));
+      if (m.status === 'Resolved') choices.push(control('Reopen', async () => {
+        if (!await send(triage.command(m, 'reopen', {}))) return;
+        if (current.route !== 'work-detail' || current.params.id !== id) return;
+        content.querySelector('[data-gs-key="Mark complete"]')?.focus({preventScroll:true});
+      }));
+      // One primary action per page: Mark complete takes it while the request is open.
+      content.append(actions(...choices,
+        control('Open work', () => triage.open(id), {kind:m.open ? '' : 'gs-primary'}), historyButton(id)));
+      return;
+    }
+    const item = futureItem(id);
+    if (!item) return content.append(title('Work unavailable'));
+    content.append(title(workLabel(item), future[id] ? formatDate(future[id].day * 1440) + ' · ' + item.due : item.due));
+    if (!future[id]) {
+      content.append(priority(item));
+      return;
+    }
+    const card = el('section', '', 'gs-priority');
+    card.append(el('p', statusText(item), 'gs-current-status'), el('p', item.detail, 'gs-priority-copy'), evidence(item));
+    const launch = control('Review in Coach', async () => {
+      if (!record(id)) {
+        launch.disabled = true;
+        await beginScenario(id);
+        launch.disabled = false;
+      }
+      if (record(id) && current.route === 'work-detail' && current.params.id === id) openCoach(id);
+    }, {kind:'gs-primary'});
+    card.append(actions(launch));
+    content.append(card);
+  }
+
+  // Form pages hold typed input, so paint() leaves them alone until the route changes or they ask to redraw.
+  const formRoutes = ['complete', 'schedule'];
+  // Unsaved form values, kept until a save succeeds or the form is cancelled.
+  const formValues = new Map();
+  function cancelControl(key) {
+    return control('Cancel', () => { formValues.delete(key); back(); });
+  }
+  function formField(name, input, key) {
+    const row = el('div', '', 'gs-field');
+    const caption = el('label', name);
+    input.id = 'gs-' + key;
+    input.dataset.gsKey = key;
+    caption.htmlFor = input.id;
+    row.append(caption, input);
+    return row;
+  }
+  function formMessage() {
+    const line = el('p', '', 'gs-form-message');
+    line.setAttribute('aria-live', 'polite');
+    return line;
+  }
+  function completePage(id) {
+    const m = findRequest(id);
+    if (!m) return content.append(title('Work unavailable'));
+    const page = el('div', '', 'gs-form');
+    const key = 'complete:' + id;
+    const note = el('textarea');
+    note.maxLength = 700;
+    note.rows = 4;
+    note.value = formValues.get(key) ?? '';
+    const hint = el('p', 'At least 5 characters. Recorded in this demo tab only.', 'gs-hint');
+    hint.id = 'gs-complete-hint';
+    note.setAttribute('aria-describedby', hint.id);
+    const message = formMessage();
+    let saving = false;
+    const save = control('Save outcome', async () => {
+      if (saving) return;
+      saving = true;
+      const saved = await send(triage.command(findRequest(id), 'resolve', {note:note.value.trim()}));
+      saving = false;
+      if (saved) formValues.delete(key);
+      if (!page.isConnected) return;
+      if (saved) back();
+      else message.textContent = 'Not saved. The request changed; review it and try again.';
+    }, {kind:'gs-primary'});
+    const check = () => { save.disabled = note.value.trim().length < 5; };
+    note.oninput = () => { formValues.set(key, note.value); message.textContent = ''; check(); };
+    check();
+    page.append(formField('What happened?', note, 'complete-note'), hint,
+      message, actions(save, cancelControl(key)));
+    content.append(title('Mark complete', m.sender + ' · ' + m.subject), page);
+  }
+  function schedulePage(id) {
+    const request = id.startsWith('msg-');
+    const source = () => request ? findRequest(id) : record(id);
+    const item = source();
+    if (!item) return content.append(title('Work unavailable'));
+    const page = el('div', '', 'gs-form');
+    content.append(title('Schedule time', request ? item.sender + ' · ' + item.subject : workLabel(item)), page);
+    const calendarCommand = (op, fields) => ({id:'calendar', op, version:record('calendar').version,
+      key:crypto.randomUUID(), confirmed:true, work:true, ...fields});
+    const key = 'schedule:' + id;
+    const cancel = cancelControl(key);
+    if (record('calendar').status !== 'Resolved') {
+      page.append(el('p', 'Availability is unknown until the sample calendar is refreshed.'),
+        actions(control('Refresh calendar', async () => {
+          if (!await send(calendarCommand('sync')) || !page.isConnected) return;
+          paint(true);
+          recover();
+        }, {kind:'gs-primary'}), cancel));
+      return;
+    }
+    const today = Math.floor(state.clock.now / 1440) * 1440;
+    const days = [today, state.clock.morning - 465];
+    // Starts every 15 minutes from 8 am, ending by 5 pm.
+    const slots = (day, length) => Array.from({length:(540 - length) / 15 + 1}, (_, i) => day + 480 + i * 15)
+      .filter(start => workFixtures.available(state, start, length));
+    const select = (options, value) => {
+      const input = el('select');
+      for (const [option, name] of options) input.add(new Option(name, option));
+      if (value !== undefined) input.value = value;
+      return input;
+    };
+    const kept = formValues.get(key);
+    const day = select(days.map(d => [d, dateOf(d)]),
+      days.find(d => d === Number(kept?.day)) ?? days.find(d => slots(d, 30).length) ?? today);
+    const length = select([15, 30, 45, 60].map(n => [n, n + ' min']), kept?.length ?? 30);
+    const start = select([]);
+    const name = el('input');
+    name.maxLength = 90;
+    name.autocomplete = 'off';
+    name.value = kept?.title ?? (request ? ('Follow up · ' + item.sender + ' · ' + item.subject).slice(0, 90) :
+      id === 'fence' ? 'Call Samira Hart' : 'Review the Cedar Lane estimate');
+    const keep = () => formValues.set(key, {day:day.value, length:length.value, start:start.value, title:name.value});
+    const none = formMessage(), message = formMessage();
+    let saving = false;
+    const save = control('Add to calendar', async () => {
+      if (saving) return;
+      saving = true;
+      const linked = source();
+      const saved = await send(calendarCommand('hold', {title:name.value.trim(), start:Number(start.value), duration:Number(length.value),
+        ...(request ? {mid:linked.id, sourceVersion:linked.version} : {workId:id, workVersion:linked.version})}));
+      saving = false;
+      if (saved) formValues.delete(key);
+      if (!page.isConnected) return;
+      if (saved) back();
+      else {
+        fill();
+        check();
+        keep();
+        message.textContent = 'That time is no longer available. Choose another.';
+      }
+    }, {kind:'gs-primary'});
+    const check = () => { save.disabled = !start.value || !name.value.trim(); };
+    // Rebuild the start options, keeping the same time of day when it is still offered.
+    const fill = (previous = start.value) => {
+      const free = slots(Number(day.value), Number(length.value));
+      start.replaceChildren(...free.map(t => new Option(withoutZone(timeOf(t)), t)));
+      const same = previous ? free.find(t => t % 1440 === Number(previous) % 1440) : undefined;
+      if (same !== undefined) start.value = same;
+      start.disabled = !free.length;
+      none.textContent = free.length ? '' : 'No free time on this day';
+    };
+    day.onchange = length.onchange = () => { message.textContent = ''; fill(); check(); keep(); };
+    start.onchange = () => { message.textContent = ''; keep(); };
+    name.oninput = () => { message.textContent = ''; check(); keep(); };
+    fill(kept?.start);
+    check();
+    page.append(formField('Day', day, 'schedule-day'), formField('Length', length, 'schedule-length'),
+      formField('Start time', start, 'schedule-start'), none, formField('Title', name, 'schedule-title'),
+      el('p', 'Times are Pacific. Private hold in this demo. No invitation is sent and nothing is booked.', 'gs-hint'),
+      message, actions(save, cancel));
+  }
+
+  function revealAgenda(id) {
+    visitAgenda();
+    cancelAnimationFrame(restoreFrame);
+    const target = $(id);
+    if (!target) return;
+    if (target.tagName === 'DETAILS') target.open = true;
+    target.scrollIntoView({block:'start'});
+    if (!target.matches(focusable)) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+  function more() {
+    content.append(title('More'), groupTitle('Today layout'), actions(
+      control('Guided brief', () => showLayout('guided'), {kind:layout === 'guided' ? 'gs-selected' : '', symbol:'today'}),
+      control('Agenda', () => showLayout('agenda'), {kind:layout === 'agenda' ? 'gs-selected' : '', symbol:'list'})),
+      groupTitle('Workspace'), stack(
+        tile('Clients', 'Contact details and conversation history', 'people', () => open('clients')),
+        tile('Morning briefing', 'Review priorities and save a recap', 'today', morningBriefing),
+        tile('Accountability dashboard', 'Deadlines, outcomes and carryover', 'list', () => revealAgenda('score')),
+        tile('Work tools', 'Assignments, dispatch and sample actions', 'more', () => revealAgenda('workTools')),
+        tile('Practice scenarios', 'Sample emails and older estimates', 'inbox', () => {
+          selectTab('inbox');
+          cancelAnimationFrame(restoreFrame);
+          $('scenarios').scrollIntoView({block:'start'});
+        }),
+        tile('Ask Coach', 'Ask a question about the sample records', 'info', () => $('startAsk').click())
+      ));
+    for (const [mode, name] of [['guided','Guided brief'], ['agenda','Agenda']]) {
+      content.querySelector('[data-gs-key="' + name + '"]').setAttribute('aria-pressed', String(layout === mode));
+    }
+  }
+  function inboxHome() {
+    content.append(title('Inbox'), actions(
+      control('Clients', () => open('clients'), {symbol:'people'}),
+      control('Sent', () => open('sent'), {symbol:'send'}),
+      control('Drafts', () => open('drafts'), {symbol:'file'})));
+    const clients = window.clientModel.project(state).clients.filter(client => core.includes(client.id));
+    content.append(groupTitle('Client conversations'), stack(...clients.map(client => {
+      const item = record(client.id);
+      return tile(client.name, client.project + ' · ' + (client.relationship || statusText(item)),
+        'history', () => open('history', {clientId:client.id}), {key:'inbox-client-' + client.id});
+    })));
+    requests();
+  }
+  let requestGroup = 'Open';
+  let allRequests = false;
+  function requests() {
+    // History is newest first, so a lower position is a later completion.
+    const completion = m => state.history.findIndex(event => event.mid === m.id && event.op === 'resolve');
+    const groups = {
+      Open:state.inbox.filter(m => m.open && m.status !== 'Scheduled'),
+      Scheduled:state.inbox.filter(m => m.status === 'Scheduled'),
+      Completed:state.inbox.filter(m => m.status === 'Resolved').sort((a, b) => completion(a) - completion(b)),
+    };
+    const toggles = el('div', '', 'gs-toggles');
+    for (const [name, list] of Object.entries(groups)) {
+      const key = 'requests-' + name;
+      const b = control(name + ' · ' + list.length, () => {
+        if (requestGroup !== name) allRequests = false;
+        requestGroup = name;
+        paint();
+        content.querySelector('[data-gs-key="' + key + '"]').focus({preventScroll:true});
+      }, {kind:requestGroup === name ? 'gs-selected' : '', key});
+      b.setAttribute('aria-pressed', String(requestGroup === name));
+      toggles.append(b);
+    }
+    const selected = groups[requestGroup];
+    const rows = (allRequests ? selected : selected.slice(0, 8)).map(m => {
+      const info = requestState(m);
+      return tile(m.sender, m.subject + ' · ' + info.label, info.symbol,
+        () => open('work-detail', {id:m.id}), {tone:info.tone, key:'request-' + m.id});
+    });
+    content.append(groupTitle('Requests'), toggles, rows.length ? stack(...rows) : el('p', 'Nothing here.'));
+    if (rows.length < selected.length) content.append(actions(control('Show all ' + selected.length, () => {
+      allRequests = true;
+      paint();
+      // The button is gone, so continue from the first newly shown request.
+      content.querySelector('[data-gs-key="request-' + CSS.escape(selected[8].id) + '"]')?.focus({preventScroll:true});
+    }, {key:'requests-all'})));
+  }
+  function estimates() {
+    const item = record('draft');
+    if (!item) return;
+    const sent = estimateSent();
+    const amount = sent?.total || item.quoteCents;
+    const container = el('section', '', 'gs-estimates');
+    container.append(groupTitle('Estimates'), stack(tile('Cedar Lane estimate',
+      [amount ? workFixtures.dollars(amount) + ' before tax' : '', statusText(item)].filter(Boolean).join(' · '),
+      sent ? 'check' : 'file', sent ? openSentEstimate : showEstimate,
+      {tone:sent ? 'gs-success' : 'gs-warning'})), actions(historyButton('draft')));
+    return container;
+  }
+  const moneyExtras = el('div', '', 'gs-money-extras');
+  accounts.append(moneyExtras);
+  function moneyHome() {
+    content.append(title('Money'));
+    const summary = estimates();
+    moneyExtras.replaceChildren(...(summary ? [summary] : []));
+  }
+  const calendarExtras = el('div', '', 'gs-calendar-extras');
+  schedule.append(calendarExtras);
+  function calendarHome() {
+    content.append(title('Calendar'));
+    const plans = Object.keys(future).filter(id => future[id].day >= Math.floor(state.clock.now / 1440));
+    calendarExtras.replaceChildren();
+    const holds = state.history.filter(event => upcomingHold(event) && (event.mid || event.workId))
+      .sort((a, b) => a.start - b.start);
+    if (holds.length) {
+      calendarExtras.append(groupTitle('Scheduled work'), stack(...holds.map(hold => {
+        const id = hold.mid || hold.workId;
+        const done = (hold.mid ? findRequest(id) : record(id))?.status === 'Resolved';
+        // A completed item keeps its tile: the hold still blocks the time.
+        return tile(hold.title, (done ? 'Completed · ' : '') + rangeOf(hold) + ' · Private hold', done ? 'check' : 'calendar',
+          () => open('work-detail', {id}), {tone:done ? 'gs-success' : '', key:'hold-' + id + '-' + hold.start});
+      })));
+    }
+    if (plans.length) {
+      calendarExtras.append(groupTitle('Upcoming plans'), stack(...plans.map(id =>
+        workTile(futureItem(id), () => open('work-detail', {id}), 'calendar-' + id))));
+    }
+    const completed = core.map(record).filter(item =>
+      Number.isFinite(item?.closedAt) && Math.floor(item.closedAt / 1440) === Math.floor(state.clock.now / 1440));
+    if (completed.length) {
+      calendarExtras.append(groupTitle('Recorded today'), stack(...completed.map(item =>
+        workTile(item, () => open('work-detail', {id:item.id}), 'calendar-completed-' + item.id))));
+    }
+  }
+  function linkInbox() {
+    // communications.js creates these rows synchronously, before the first snapshot.
+    for (const thread of $('threads').querySelectorAll('[data-mid]')) {
+      const id = thread.dataset.mid;
+      const b = historyButton(id);
+      b.dataset.gsKey = 'thread-history-' + id;
+      b.classList.add('gs-thread-history');
+      thread.querySelector('.letter').append(b);
+    }
+    for (const [i, link] of [...inbox.querySelectorAll('.line a[href]')].entries()) {
+      const page = ['calendar','money'][i];
+      link.textContent = tabs[page];
+      link.addEventListener('click', event => { event.preventDefault(); selectTab(page); });
+    }
+  }
+  linkInbox();
+  function visibility() {
+    const {route, tab} = current;
+    const compatibility = route === 'today' || route === 'agenda';
+    body.dataset.gsRoute = route;
+    agenda.hidden = !compatibility;
+    practiceLabel.hidden = route !== 'today';
+    legacyPanels.hidden = !compatibility && !['inbox','calendar','money'].includes(route);
+    inbox.hidden = !compatibility && route !== 'inbox';
+    schedule.hidden = !compatibility && route !== 'calendar';
+    // Filled only by the Calendar page, so elsewhere its content would be stale.
+    calendarExtras.hidden = route !== 'calendar';
+    accounts.hidden = !compatibility && route !== 'money';
+    for (const [id, b] of Object.entries(navButtons)) {
+      if (id === tab) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    }
+  }
+  function paint(routeChanged = false, refreshClient = false) {
+    visibility();
+    if (!state) return;
+    const {route, params} = current;
+    if (!routeChanged && formRoutes.includes(route)) return;
+    const shellRoutes = {today, inbox:inboxHome, calendar:calendarHome, money:moneyHome,
+      more, work, 'work-detail':() => workDetail(params.id), agenda:() => {},
+      complete:() => completePage(params.id), schedule:() => schedulePage(params.id)};
+    const owns = Object.hasOwn(shellRoutes, route);
+    content.hidden = !owns || route === 'agenda';
+    clientRoot.hidden = owns;
+    if (!owns) {
+      if (routeChanged || refreshClient || !clientRoot.childElementCount) {
+        content.replaceChildren();
+        clientRoot.replaceChildren();
+        window.clientUI.render(clientRoot, route, params);
+        clientIcons();
+        document.title = (clientRoot.querySelector('h1')?.textContent || 'Clients') + ' · AiVic Accountability Coach';
+      }
+      return;
+    }
+    clientRoot.replaceChildren();
+    content.replaceChildren();
+    if (!Object.hasOwn(tabs, route) && route !== 'agenda') {
+      content.append(control('Back', back, {symbol:'back', kind:'gs-back'}));
+    }
+    shellRoutes[route]();
+    document.title = (tabs[route] || headers[route] || content.querySelector('h1')?.textContent || 'AiVic') +
+      ' · AiVic Accountability Coach';
+  }
+
+  const legacyPanel = renderPanel;
+  renderPanel = function renderPublicCoach() {
+    legacyPanel();
+    const clientId = record(selected)?.clientId;
+    if (clientId) $('selected').append(actions(historyButton(clientId)));
+  };
+
+  // Coach and the old desk still expose the in-progress quote builder used by
+  // the practice exercises. Show the saved client quote when that editor is clean.
+  const legacyQuote = workDesk.quoteCents;
+  workDesk.quoteCents = id => {
+    const legacy = legacyQuote(id);
+    return id === 'draft' && legacy === sampleQuotes.draft * 100 ? record(id)?.quoteCents ?? legacy : legacy;
+  };
+  const legacyInsights = insights;
+  insights = snapshot => {
+    const summary = legacyInsights(snapshot);
+    const estimate = snapshot.items.find(item => item.id === 'draft');
+    if (summary?.drafts.includes('draft') && Number.isFinite(estimate?.quoteCents)) {
+      summary.potential += estimate.quoteCents / 100 - sampleQuotes.draft;
+    }
+    return summary;
+  };
+
+  // Check the section itself: the whole workspace is hidden while a client screen is open.
+  function appendClientActivity() {
+    for (const [section, summary, activity] of [
+      [$('dayReview'), $('dayReview'), state.clientActivity],
+      [$('recap'), $('recap').querySelector('details'), state.recap?.communications],
+    ]) {
+      if (!summary || section.hidden || !activity?.length) continue;
+      const recent = el('ul');
+      for (const event of activity) recent.append(el('li', event.simulation + ' · ' + event.text));
+      summary.append(el('h3', 'Client activity in this demo'), recent);
+    }
+  }
+  const legacyRenderDay = renderDay;
+  renderDay = function renderPublicDay() {
+    legacyRenderDay();
+    appendClientActivity();
+  };
+
+  const legacyRender = render;
+  render = function renderPublic() {
+    const refreshClient = ['clients','history','drafts','sent','cu-source'].includes(current.route);
+    // Form pages are not repainted here, so their focus and scroll must not be restored either.
+    const hadFocus = !formRoutes.includes(current.route) &&
+      (content.contains(document.activeElement) || refreshClient && clientRoot.contains(document.activeElement));
+    const point = hadFocus ? remember() : null;
+    legacyRender();
+    for (const row of $('list').children) {
+      // Distinguish an Agenda action from the Guided priority selector.
+      row.firstElementChild.prepend(document.createTextNode('Open in Coach · '));
+    }
+    const drafts = insights(state)?.drafts;
+    if (drafts?.includes('draft') && !$('score').hidden) {
+      const amount = record('draft').quoteCents;
+      const breakdown = $('numbers').querySelectorAll(':scope > p')[1];
+      if (breakdown && Number.isFinite(amount)) breakdown.textContent =
+        drafts.map(id => record(id).title + ' · ' + (id === 'draft' ? workFixtures.dollars(amount) : money(sampleQuotes[id]))).join(' / ');
+    }
+    paint(false, refreshClient);
+    if (point && !document.querySelector('dialog:modal')) recover(point, false);
+  };
+  window.guided = {
+    open,
+    back,
+    replace,
+    update(nextState) {
+      if (!nextState) return;
+      ++generation;
+      state = nextState;
+      render();
+    },
+  };
+
+  const hashRoutes = {'#inbox':'inbox', '#schedule':'calendar', '#accounts':'money', '#work':'work', '#highlights':'agenda', '#today':'today'};
+  function followHash() {
+    const route = hashRoutes[location.hash];
+    if (!route) return;
+    if (route === 'agenda') revealAgenda('highlights');
+    else if (Object.hasOwn(tabs, route)) selectTab(route);
+    else open(route);
+  }
+  addEventListener('hashchange', followHash);
+  visibility();
+  followHash();
+})();
+</script>
+<script>
+$('resetDemo').onclick=()=>{$('resetConfirm').showModal();$('keepDemo').focus()};
+$('keepDemo').onclick=()=>$('resetConfirm').close();
+$('confirmReset').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+boot().then(async()=>{
+  const route=location.hash.slice(1);
+  if(route==='briefing')$('startBrief').click();
+  if(route==='evening')$('evening').click();
+  if(['snow','bill','lunch'].includes(route)){
+    await send({id:route,op:'receive',version:0,key:crypto.randomUUID(),confirmed:true});
+    openCoach(route);
+  }
+});
+</script></body></html>
