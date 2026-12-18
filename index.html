@@ -547,6 +547,27 @@
 .pkg-spot li strong{display:block;font-size:1.5rem;line-height:1.2;letter-spacing:-.035em}
 @media(max-width:760px){.pkg-spot-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="home-hero-fit">
+/* Homepage hero: tighter vertical rhythm and stacked, full-width actions on phones.
+   Selectors are page-specific so they still win over the generated aivic-chrome block that follows. */
+@media(max-width:600px){
+  section.hero:has(h1.phone-title){min-height:0}
+  section.hero:has(h1.phone-title)>.hero-content.wrap{padding-top:26px}
+  section.hero:has(h1.phone-title) .hero-badge{font-size:.78rem;padding:.4rem .8rem;margin-bottom:.85rem}
+  section.hero:has(h1.phone-title) h1.phone-title{font-size:clamp(2rem,10.5vw,2.75rem);line-height:1.02}
+  section.hero:has(h1.phone-title) .lead{font-size:1rem;line-height:1.5;margin:.85rem 0 1rem}
+  section.hero:has(h1.phone-title) .hero-actions{flex-direction:column;align-items:stretch;gap:.6rem;max-width:340px}
+  section.hero:has(h1.phone-title) .hero-actions .btn{width:100%;min-height:46px;padding:.8rem 1.2rem;font-size:.98rem}
+}
+@media(max-width:320px){
+  section.hero:has(h1.phone-title) h1.phone-title{font-size:2rem}
+  section.hero:has(h1.phone-title) .lead{font-size:.96rem}
+  section.hero:has(h1.phone-title) .hero-actions{max-width:none}
+}
+@media(max-width:360px){
+  #offer .guarantee{padding-left:.875rem;padding-right:.875rem}
+}
+</style>
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
@@ -855,10 +876,11 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       Island owned &amp; operated · Victoria, BC
     </div>
     <h1 class="phone-title">You’re busy.<br><span>AI picks up.</span></h1>
-    <p class="lead">AiVic sets up an AI receptionist to answer calls, take messages and handle appointment requests for your business.</p>
+    <p class="lead">Our AI receptionist answers calls, takes messages and handles appointment requests. The Email &amp; Admin Assistant drafts replies for your review.</p>
     <div class="hero-actions">
       <a href="tel:+17784035597" class="btn btn-primary call-link">Give us a call <span class="arrow">→</span></a>
       <a href="/ai-receptionist-demos/" class="btn btn-ghost">Try a receptionist demo</a>
+      <a href="#email-admin" class="btn btn-ghost hero-anchor-email">Email &amp; Admin Assistant <span aria-hidden="true">↓</span></a>
     </div>
     <details class="mission"><summary>Our mission</summary><p class="lead">The mission at Ai Vic is simple: Develop fast, easy and cost effective Ai solutions designed for the local small business owner that are worth 10x more than what they pay.</p>
     <p class="lead hero-proof">...and make them generate proof in results tomorrow.</p>
@@ -867,84 +889,6 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <span><span class="tick">✦</span> Discovery call + written assessment + follow-up review</span>
       <span><span class="tick">✦</span> Practical recommendation guarantee — see details below</span>
     </div></details>
-  </div>
-</section>
-
-<!-- ===================== WEBSITE REFRESH ===================== -->
-<section class="wr-spot" id="website-refresh" aria-labelledby="wr-spot-title">
-  <div class="wrap wr-spot-grid">
-    <div>
-      <p class="wr-spot-kicker">Website Refresh · Victoria &amp; Vancouver Island</p>
-      <h2 id="wr-spot-title">Can customers find what they need on your website?</h2>
-      <p>If your services are buried or your phone number takes hunting, we can refresh the site you have or build a new five-page one.</p>
-      <a class="wr-spot-link" href="/website-refresh/">See the difference and price yours →</a>
-    </div>
-    <ul>
-      <li>Website refresh<strong>$599 one-time</strong>CAD + GST, plus required $30/month hosting and minor updates</li>
-      <li>New five-page website<strong>$999 one-time</strong>CAD + GST, plus required $30/month hosting and minor updates</li>
-      <li>Additional pages are $99 CAD + GST each, one-time.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="platforms" aria-labelledby="platform-title">
-  <div class="wrap">
-    <h2 id="platform-title">Built on the platforms you already use</h2>
-    <div class="platform-window"><div class="platform-track">
-      <div><span>QuickBooks</span><span>Slack</span><span>Zapier</span><span>Google Workspace</span><span>Microsoft 365</span><span>ChatGPT</span><span>Canva</span><span>Claude</span><span>Gmail</span></div>
-      <div aria-hidden="true"><span>QuickBooks</span><span>Slack</span><span>Zapier</span><span>Google Workspace</span><span>Microsoft 365</span><span>ChatGPT</span><span>Canva</span><span>Claude</span><span>Gmail</span></div>
-    </div></div>
-    <button type="button" aria-label="Pause platform scrolling">Ⅱ</button>
-  </div>
-</section>
-
-<!-- ===================== AUTOMATED MARKETING CAMPAIGNS ===================== -->
-<section class="amc-spot" id="automated-campaigns" aria-labelledby="amc-spot-title">
-  <div class="wrap">
-    <p class="amc-spot-kicker">Automated Marketing Campaigns · Victoria &amp; Vancouver Island</p>
-    <h2 id="amc-spot-title">Follow up with people who asked about your business and agreed to hear from you.</h2>
-    <p class="amc-spot-copy">A short sequence of plain emails, sent only to people who asked to hear from you. You approve the wording, timing and recipients before anything goes out.</p>
-    <a class="amc-spot-link" href="/automated-marketing-campaigns/">Try the follow-up demo →</a>
-  </div>
-</section>
-<script>
-  const rail = document.querySelector('.platforms');
-  rail.querySelector('button').addEventListener('click', function () {
-    const paused = rail.toggleAttribute('data-paused');
-    this.textContent = paused ? '▶' : 'Ⅱ';
-    this.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' platform scrolling');
-  });
-</script>
-
-<!-- ===================== SERVICE PACKAGES ===================== -->
-<section class="pkg-spot" id="service-packages" aria-labelledby="pkg-spot-title">
-  <div class="wrap pkg-spot-grid">
-    <div>
-      <p class="pkg-spot-kicker">Proposed packages · Victoria &amp; Vancouver Island</p>
-      <h2 id="pkg-spot-title">Three proposed packages, enquiry only</h2>
-      <p>Each package is a monthly service with a one-time setup fee. They are proposals to discuss by enquiry, not products you can buy online.</p>
-      <a class="pkg-spot-link" href="/packages/">See the three packages →</a>
-      <p class="pkg-spot-also">Also: <a href="/missed-call-text-back/">Missed Call Text Back</a> · <a href="/ai-website-chat/">AI Website Chat</a> · <a href="/google-review-automation/">Google Review Automation</a></p>
-    </div>
-    <ul>
-      <li>Starter<strong>$149/mo + $199 setup</strong>CAD + GST</li>
-      <li>Front Desk<strong>$399/mo + $299 setup</strong>CAD + GST</li>
-      <li>Business Assistant<strong>$599/mo + $499 setup</strong>CAD + GST</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===================== NORTH POLE HOTLINE ===================== -->
-<section class="np-promo" id="north-pole-hotline" aria-labelledby="np-promo-title">
-  <div class="np-promo-inner">
-    <img class="np-promo-art" src="/santa-hotline/santa-calling.webp" width="1774" height="887" loading="lazy" alt="Santa laughs into a brass telephone, list in hand by the fire. Through the window, elves tend the reindeer beside his sleigh.">
-    <div>
-      <span class="np-promo-kicker">Santa’s North Pole Hotline</span>
-      <h2 id="np-promo-title">What if your children could call Santa himself?</h2>
-      <p>This Christmas, we're bringing a little North Pole magic to Victoria and beyond. Our gift to the community, from our family to yours.</p>
-      <a class="np-promo-phone" href="/santa-hotline/"><span>Experience the Christmas Magic <span aria-hidden="true">→</span></span><strong class="santa-number">778-402-4045</strong></a>
-      <small>No purchase necessary. Just Christmas magic.</small>
-    </div>
   </div>
 </section>
 
@@ -1069,16 +1013,6 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <!-- wave -->
 <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 40 C240 8 480 8 720 34 C960 60 1200 60 1440 30 L1440 70 L0 70 Z" fill="#0b2f2c"/></svg>
 
-<!-- ===================== PROBLEM ===================== -->
-<section id="coach-intro" aria-labelledby="coach-heading" style="background:#fff1dc;color:#093c32;padding:clamp(36px,5vw,72px) 0">
-  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
-    <div style="max-width:680px"><p class="eyebrow">Accountability Coach</p>
-      <h2 id="coach-heading" style="font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;margin:12px 0">Who’s calling the customer back?</h2>
-      <p>Try a morning brief, assign the callback and see what happens if it slips. Interactive demo with fictional work.</p>
-    </div>
-    <a href="/accountability-coach/" style="display:inline-flex;background:#073c32;color:white;padding:16px 22px;border-radius:14px;font-weight:800;text-decoration:none">Meet the Coach →</a>
-  </div>
-</section>
 <section class="mail-spot" id="email-admin" aria-labelledby="mail-title">
   <div class="wrap mail-layout">
     <div>
@@ -1093,6 +1027,94 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <p><strong>Draft for your review</strong>“Could you send the service address and let us know if you’d like the front walkway cleared too?”</p>
       <a href="/email-admin-assistant/demo/">Open the sample inbox →</a>
     </div>
+  </div>
+</section>
+<!-- ===================== NORTH POLE HOTLINE ===================== -->
+<section class="np-promo" id="north-pole-hotline" aria-labelledby="np-promo-title">
+  <div class="np-promo-inner">
+    <img class="np-promo-art" src="/santa-hotline/santa-calling.webp" width="1774" height="887" loading="lazy" alt="Santa laughs into a brass telephone, list in hand by the fire. Through the window, elves tend the reindeer beside his sleigh.">
+    <div>
+      <span class="np-promo-kicker">Santa’s North Pole Hotline</span>
+      <h2 id="np-promo-title">What if your children could call Santa himself?</h2>
+      <p>This Christmas, we're bringing a little North Pole magic to Victoria and beyond. Our gift to the community, from our family to yours.</p>
+      <a class="np-promo-phone" href="/santa-hotline/"><span>Experience the Christmas Magic <span aria-hidden="true">→</span></span><strong class="santa-number">778-402-4045</strong></a>
+      <small>No purchase necessary. Just Christmas magic.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WEBSITE REFRESH ===================== -->
+<section class="wr-spot" id="website-refresh" aria-labelledby="wr-spot-title">
+  <div class="wrap wr-spot-grid">
+    <div>
+      <p class="wr-spot-kicker">Website Refresh · Victoria &amp; Vancouver Island</p>
+      <h2 id="wr-spot-title">Can customers find what they need on your website?</h2>
+      <p>If your services are buried or your phone number takes hunting, we can refresh the site you have or build a new five-page one.</p>
+      <a class="wr-spot-link" href="/website-refresh/">See the difference and price yours →</a>
+    </div>
+    <ul>
+      <li>Website refresh<strong>$599 one-time</strong>CAD + GST, plus required $30/month hosting and minor updates</li>
+      <li>New five-page website<strong>$999 one-time</strong>CAD + GST, plus required $30/month hosting and minor updates</li>
+      <li>Additional pages are $99 CAD + GST each, one-time.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="platforms" aria-labelledby="platform-title">
+  <div class="wrap">
+    <h2 id="platform-title">Built on the platforms you already use</h2>
+    <div class="platform-window"><div class="platform-track">
+      <div><span>QuickBooks</span><span>Slack</span><span>Zapier</span><span>Google Workspace</span><span>Microsoft 365</span><span>ChatGPT</span><span>Canva</span><span>Claude</span><span>Gmail</span></div>
+      <div aria-hidden="true"><span>QuickBooks</span><span>Slack</span><span>Zapier</span><span>Google Workspace</span><span>Microsoft 365</span><span>ChatGPT</span><span>Canva</span><span>Claude</span><span>Gmail</span></div>
+    </div></div>
+    <button type="button" aria-label="Pause platform scrolling">Ⅱ</button>
+  </div>
+</section>
+
+<!-- ===================== AUTOMATED MARKETING CAMPAIGNS ===================== -->
+<section class="amc-spot" id="automated-campaigns" aria-labelledby="amc-spot-title">
+  <div class="wrap">
+    <p class="amc-spot-kicker">Automated Marketing Campaigns · Victoria &amp; Vancouver Island</p>
+    <h2 id="amc-spot-title">Follow up with people who asked about your business and agreed to hear from you.</h2>
+    <p class="amc-spot-copy">A short sequence of plain emails, sent only to people who asked to hear from you. You approve the wording, timing and recipients before anything goes out.</p>
+    <a class="amc-spot-link" href="/automated-marketing-campaigns/">Try the follow-up demo →</a>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector('.platforms');
+  rail.querySelector('button').addEventListener('click', function () {
+    const paused = rail.toggleAttribute('data-paused');
+    this.textContent = paused ? '▶' : 'Ⅱ';
+    this.setAttribute('aria-label', (paused ? 'Resume' : 'Pause') + ' platform scrolling');
+  });
+</script>
+
+<!-- ===================== SERVICE PACKAGES ===================== -->
+<section class="pkg-spot" id="service-packages" aria-labelledby="pkg-spot-title">
+  <div class="wrap pkg-spot-grid">
+    <div>
+      <p class="pkg-spot-kicker">Proposed packages · Victoria &amp; Vancouver Island</p>
+      <h2 id="pkg-spot-title">Three proposed packages, enquiry only</h2>
+      <p>Each package is a monthly service with a one-time setup fee. They are proposals to discuss by enquiry, not products you can buy online.</p>
+      <a class="pkg-spot-link" href="/packages/">See the three packages →</a>
+      <p class="pkg-spot-also">Also: <a href="/missed-call-text-back/">Missed Call Text Back</a> · <a href="/ai-website-chat/">AI Website Chat</a> · <a href="/google-review-automation/">Google Review Automation</a></p>
+    </div>
+    <ul>
+      <li>Starter<strong>$149/mo + $199 setup</strong>CAD + GST</li>
+      <li>Front Desk<strong>$399/mo + $299 setup</strong>CAD + GST</li>
+      <li>Business Assistant<strong>$599/mo + $499 setup</strong>CAD + GST</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== PROBLEM ===================== -->
+<section id="coach-intro" aria-labelledby="coach-heading" style="background:#fff1dc;color:#093c32;padding:clamp(36px,5vw,72px) 0">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <div style="max-width:680px"><p class="eyebrow">Accountability Coach</p>
+      <h2 id="coach-heading" style="font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;margin:12px 0">Who’s calling the customer back?</h2>
+      <p>Try a morning brief, assign the callback and see what happens if it slips. Interactive demo with fictional work.</p>
+    </div>
+    <a href="/accountability-coach/" style="display:inline-flex;background:#073c32;color:white;padding:16px 22px;border-radius:14px;font-weight:800;text-decoration:none">Meet the Coach →</a>
   </div>
 </section>
 <section class="band problem">

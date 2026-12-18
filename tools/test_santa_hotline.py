@@ -65,16 +65,18 @@ class SantaHotlinePage(unittest.TestCase):
         self.assertIn('for="pause-snow"', page)
 
 
-    def test_homepage_features_hotline_immediately_above_receptionist(self):
+    def test_homepage_features_hotline_immediately_after_email_admin(self):
         import re
         home = (ROOT / 'index.html').read_text()
         promo = re.search(r'<section\b[^>]*id="north-pole-hotline"[^>]*>.*?</section>', home, re.S)
         if promo is None:
             self.fail('Homepage needs the dedicated North Pole feature section')
             return
-        self.assertTrue(bool(re.match(r'\s*(?:<!--.*?-->\s*)*<section\b[^>]*id="receptionist"',
-                                      home[promo.end():], re.S)),
-                        'Place the new section immediately before the existing receptionist section')
+        self.assertEqual(len(re.findall(r'id="north-pole-hotline"', home)), 1)
+        before = home[:promo.start()]
+        self.assertTrue(bool(re.search(r'<section\b[^>]*id="email-admin"(?:(?!<section).)*?</section>'
+                                       r'(?:\s|<!--.*?-->|<svg class="wave".*?</svg>)*$', before, re.S)),
+                        'Place the Santa section immediately after the Email & Admin core section')
         self.assertTrue('href="/santa-hotline/"' in promo.group(0))
         self.assertTrue('What if your children could call Santa himself?' in promo.group(0))
         self.assertFalse('<script' in promo.group(0) or 'data-demo-open' in promo.group(0),

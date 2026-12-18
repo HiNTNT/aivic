@@ -48,8 +48,8 @@
   .pk-base { color: var(--muted); }
   .pk-add { font-weight: 800; }
   .pk-add span { float: right; font: 700 .65rem/2 'Space Mono', monospace; text-transform: uppercase; color: var(--rust); }
-  .pk-button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .7rem 1.3rem; border-radius: 8px; border: 2px solid var(--deep); background: var(--deep); color: #fff; font-weight: 800; text-align: center; text-decoration: none; }
-  .pk-button:hover { background: #17463f; }
+  .pk-button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .7rem 1.3rem; border-radius: 8px; border: 2px solid var(--amber); background: var(--amber); color: var(--ink); font-weight: 800; text-align: center; text-decoration: none; }
+  .pk-button:hover { background: #ffc27f; }
   .pk-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 34px; }
   .pk-board fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
   .pk-board legend { font-weight: 800; margin-bottom: 10px; }
@@ -84,6 +84,39 @@
     .pk-board { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; }
   }
   @media (prefers-reduced-motion: reduce) { .pk-layer { transition: none; } }
+  .pk-top .pk-label { display: flex; align-items: center; gap: 8px; }
+  .pk-icon { width: 16px; height: 16px; flex: none; }
+  .pk-top :focus-visible { outline-color: var(--amber); }
+  .pk-hero-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 24px; padding: .7rem 1.3rem; border-radius: 8px; background: var(--amber); color: var(--night); font-weight: 800; text-decoration: none; }
+  .pk-hero-cta:hover { background: #ffc27f; }
+  .pk-top { background: radial-gradient(ellipse at 82% 18%, rgba(22,163,148,.3), transparent 56%), var(--night); }
+  .pk-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .pk-hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); line-height: 1.0; max-width: 12ch; letter-spacing: -.05em; }
+  .pk-hero h1 span { display: block; color: #ffb58f; }
+  .pk-hero .pk-intro { line-height: 1.55; }
+  .pk-hero .pk-hero-cta { margin-top: 26px; }
+  .pk-hero-art { position: relative; overflow: hidden; border-radius: 22px; padding: clamp(20px, 2.8vw, 30px); padding-bottom: clamp(44px, 6vw, 62px); background: radial-gradient(ellipse at 20% 0%, rgba(242,166,90,.3), transparent 55%), linear-gradient(160deg, #f8f1e2, #d9e3d2); color: var(--ink); box-shadow: 0 24px 50px -28px rgba(0,0,0,.6); }
+  .pk-forest { position: absolute; left: 0; bottom: 0; width: 100%; height: 72px; pointer-events: none; }
+  .pk-tiers { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pk-tiers li { display: grid; grid-template-columns: 38px 28px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 16px; background: var(--paper); border: 1.5px solid #b9c9b2; border-radius: 14px; }
+  .pk-tiers li:nth-child(2) { margin-left: 16px; }
+  .pk-tiers li:nth-child(3) { margin-left: 32px; }
+  .pk-num { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--deep); color: #fff8ec; font: 700 1rem/1 'Space Mono', monospace; }
+  .pk-tiers li:nth-child(2) .pk-num { background: #1f6056; }
+  .pk-tiers li:nth-child(3) .pk-num { background: #f2a65a; color: var(--ink); }
+  .pk-tier-ic { width: 26px; height: 26px; color: #1f6056; }
+  .pk-tier-text strong { display: block; font-size: 1.08rem; line-height: 1.25; color: var(--deep); }
+  .pk-tier-text span { display: block; font-size: .95rem; line-height: 1.45; color: var(--muted); }
+  #compare-title { scroll-margin-top: 96px; }
+  @media (max-width: 860px) { .pk-hero { grid-template-columns: minmax(0, 1fr); } .pk-hero h1 { max-width: none; } }
+  @media (max-width: 480px) { .pk-hero-art { padding-inline: 16px; } .pk-tiers li { grid-template-columns: 34px 24px minmax(0, 1fr); gap: 10px; padding: 12px; } .pk-num { width: 34px; height: 34px; } .pk-tiers li:nth-child(n+2) { margin-left: 0; } }
+  .pk-price::before, .pk-setup::before { display: block; font: 700 .68rem/1.5 'Space Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+  .pk-price::before { content: "Monthly"; }
+  .pk-setup { margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--line); }
+  .pk-setup::before { content: "Setup"; }
+  .pk-card li { font-size: .98rem; }
+  .pk-card li.pk-base::before { content: "\2713  "; color: var(--deep); font-weight: 800; }
+  .pk-card li.pk-add::before { content: "+  "; color: var(--rust); font-weight: 800; }
 </style>
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
@@ -389,11 +422,25 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <!-- AIVIC-CHROME:END -->
 <main id="main" tabindex="-1">
   <div class="pk-top">
-    <div class="wrap pk-section">
-      <p class="pk-label">Victoria &amp; Vancouver Island</p>
-      <h1>What would you like help with?</h1>
-      <p class="pk-intro">Help with calls, messages and follow-up for Victoria and Vancouver Island small businesses. Compare three starting points and ask about the one that fits.</p>
-      <p class="pk-flag">Proposed packages · CAD + GST · Enquiries only</p>
+    <div class="wrap pk-section pk-hero">
+      <div>
+        <p class="pk-label"><svg class="pk-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.8l6 3-6 3-6-3zM2 8.2l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Victoria &amp; Vancouver Island</p>
+        <h1>What would you like <span>help with?</span></h1>
+        <p class="pk-intro">Help with calls, messages and follow-up for Victoria and Vancouver Island small businesses. Compare three starting points and ask about the one that fits.</p>
+        <p class="pk-flag">Proposed packages · CAD + GST · Enquiries only</p>
+        <a class="pk-hero-cta" href="#compare-title">Compare the packages</a>
+      </div>
+      <div class="pk-hero-art">
+        <svg class="pk-forest" viewBox="0 0 420 72" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+          <path d="M0 72 L24 20 L48 72Z M30 72 L62 6 L94 72Z M88 72 L112 30 L136 72Z M300 72 L326 14 L352 72Z M336 72 L362 36 L388 72Z M380 72 L402 26 L420 72Z" fill="#0b2f2c" opacity=".2"/>
+          <path d="M10 72 L30 44 L50 72Z M320 72 L340 50 L360 72Z M120 72 L140 46 L160 72Z" fill="#5f8a74" opacity=".35"/>
+        </svg>
+        <ol class="pk-tiers" aria-label="How the packages build on each other">
+          <li><span class="pk-num">1</span><svg class="pk-tier-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="pk-tier-text"><strong>Starter</strong><span>Missed call text back · Website chat</span></span></li>
+          <li><span class="pk-num">2</span><svg class="pk-tier-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="pk-tier-text"><strong>Front Desk</strong><span>Everything in Starter, plus the AI receptionist</span></span></li>
+          <li><span class="pk-num">3</span><svg class="pk-tier-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="pk-tier-text"><strong>Business Assistant</strong><span>Everything in Front Desk, plus the email assistant, quote follow-up and daily summary</span></span></li>
+        </ol>
+      </div>
     </div>
   </div>
   <section class="wrap pk-section" aria-labelledby="compare-title">
@@ -405,21 +452,21 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
         <h3 id="card-starter">Starter</h3>
         <p class="pk-muted">The starting package</p>
         <p class="pk-price"><strong>$149</strong> / month</p>
-        <p class="pk-muted">Plus $199 one-time setup<br>CAD + GST · proposed</p>
+        <p class="pk-muted pk-setup">Plus $199 one-time setup<br>CAD + GST · proposed</p>
         <ul><li class="pk-add">Missed call text back</li><li class="pk-add">Website chat</li></ul>
         <a class="pk-button" id="ask-starter" href="mailto:sean@aivic.ca?subject=Proposed%20AiVic%20package%20enquiry%20%E2%80%94%20Starter&amp;body=Hi%20Sean%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20proposed%20Starter%20package.%0D%0ANeeds%3A%20To%20discuss%0D%0AMonthly%3A%20%24149%20CAD%20%2B%20GST%0D%0AOne-time%20setup%3A%20%24199%20CAD%20%2B%20GST%0D%0A%0D%0ABusiness%20name%3A%0D%0AQuestions%3A">Ask about Starter</a>
       </article><article class="pk-card" data-package="front" aria-labelledby="card-front">
         <h3 id="card-front">Front Desk</h3>
         <p class="pk-muted">Everything in Starter, plus more</p>
         <p class="pk-price"><strong>$399</strong> / month</p>
-        <p class="pk-muted">Plus $299 one-time setup<br>CAD + GST · proposed</p>
+        <p class="pk-muted pk-setup">Plus $299 one-time setup<br>CAD + GST · proposed</p>
         <ul><li class="pk-base">Missed call text back</li><li class="pk-base">Website chat</li><li class="pk-add">AI receptionist <span>Added</span></li></ul>
         <a class="pk-button" id="ask-front" href="mailto:sean@aivic.ca?subject=Proposed%20AiVic%20package%20enquiry%20%E2%80%94%20Front%20Desk&amp;body=Hi%20Sean%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20proposed%20Front%20Desk%20package.%0D%0ANeeds%3A%20To%20discuss%0D%0AMonthly%3A%20%24399%20CAD%20%2B%20GST%0D%0AOne-time%20setup%3A%20%24299%20CAD%20%2B%20GST%0D%0A%0D%0ABusiness%20name%3A%0D%0AQuestions%3A">Ask about Front Desk</a>
       </article><article class="pk-card" data-package="business" aria-labelledby="card-business">
         <h3 id="card-business">Business Assistant</h3>
         <p class="pk-muted">Everything in Front Desk, plus more</p>
         <p class="pk-price"><strong>$599</strong> / month</p>
-        <p class="pk-muted">Plus $499 one-time setup<br>CAD + GST · proposed</p>
+        <p class="pk-muted pk-setup">Plus $499 one-time setup<br>CAD + GST · proposed</p>
         <ul><li class="pk-base">Missed call text back</li><li class="pk-base">Website chat</li><li class="pk-base">AI receptionist</li><li class="pk-add">Email assistant <span>Added</span></li><li class="pk-add">Quote follow-up <span>Added</span></li><li class="pk-add">Daily summary <span>Added</span></li></ul>
         <a class="pk-button" id="ask-business" href="mailto:sean@aivic.ca?subject=Proposed%20AiVic%20package%20enquiry%20%E2%80%94%20Business%20Assistant&amp;body=Hi%20Sean%2C%0D%0A%0D%0AI%E2%80%99m%20interested%20in%20the%20proposed%20Business%20Assistant%20package.%0D%0ANeeds%3A%20To%20discuss%0D%0AMonthly%3A%20%24599%20CAD%20%2B%20GST%0D%0AOne-time%20setup%3A%20%24499%20CAD%20%2B%20GST%0D%0A%0D%0ABusiness%20name%3A%0D%0AQuestions%3A">Ask about Business Assistant</a>
       </article>

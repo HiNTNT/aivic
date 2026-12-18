@@ -173,12 +173,23 @@ class WebsiteRefresh(unittest.TestCase):
         self.assertEqual(page.count('· fictional example</div>'), 2)
         self.assertIn('fictional Island trade business', words(page))
 
-    def test_homepage_and_contact_placement(self):
+    def test_homepage_dom_sequence(self):
+        """Parsed homepage order: hero, core pair, Santa, then the secondary features and existing sections."""
         home = read('index.html')
-        self.assertIsNotNone(re.search(
-            r'<section class="hero">(?:(?!<section).)*?</section>\s*(?:<!--.*?-->\s*)*'
-            r'<section class="wr-spot"(?:(?!<section).)*?</section>\s*<section class="platforms"', home, re.S))
-        self.assertIn(f'href="{ROUTE}"', home.split('class="wr-spot"', 1)[1].split('</section>', 1)[0])
+        body = home.split('<!-- AIVIC-CHROME:END -->', 1)[1].split('<footer>', 1)[0]
+        nodes = Elements(body).nodes
+        sections = [attrs for tag, attrs in nodes if tag == 'section']
+        names = [attrs['class'].split()[0] if 'class' in attrs else attrs['id'] for attrs in sections[:9]]
+        self.assertEqual(names, ['hero', 'rx', 'mail-spot', 'np-promo', 'wr-spot', 'platforms',
+                                 'amc-spot', 'pkg-spot', 'coach-intro'])
+        self.assertEqual(len(set(names)), 9, 'each mapped homepage section must appear once')
+        ids = [attrs['id'] for _, attrs in nodes if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)), 'Homepage element ids must be unique')
+        hero_email = [attrs for tag, attrs in nodes if tag == 'a' and 'hero-anchor-email' in attrs.get('class', '').split()]
+        self.assertEqual([attrs['href'] for attrs in hero_email], ['#email-admin'])
+        self.assertIn('email-admin', ids)
+        home_wr = re.search(r'<section class="wr-spot".*?</section>', home, re.S).group(0)
+        self.assertIn(f'href="{ROUTE}"', home_wr)
         body = read('contact/index.html').split('<!-- AIVIC-CHROME:END -->', 1)[1].split('<footer>', 1)[0]
         links = [a for tag, a in Elements(body).nodes if tag == 'a' and a.get('href') == ROUTE]
         self.assertEqual(len(links), 1)

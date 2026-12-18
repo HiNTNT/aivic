@@ -81,6 +81,12 @@ class PackagesIntegration(unittest.TestCase):
         self.assertIn('Three proposed packages, enquiry only', section)
         self.assertEqual(section.count(HREF), 1)
 
+    def test_homepage_section_also_links_each_related_page_once(self):
+        section = home_section()
+        for href in ('/missed-call-text-back/', '/ai-website-chat/', '/google-review-automation/'):
+            with self.subTest(href=href):
+                self.assertEqual(section.count(f'href="{href}"'), 1)
+
     def test_homepage_section_has_no_external_requests(self):
         section = home_section()
         self.assertNotRegex(section, r'https?://|//[a-z0-9.-]+\.[a-z]{2,}')

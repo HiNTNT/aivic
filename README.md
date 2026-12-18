@@ -47,7 +47,7 @@ This repo contains only deployable static files, not the full SeanOS folder.
 
 ## Website Refresh page
 
-- Route: `/website-refresh/`, featured on the homepage after the hero and linked from Contact, Explore and the Services hub.
+- Route: `/website-refresh/`, featured on the homepage after the Santa section (homepage order: hero → `#receptionist` → `#email-admin` → Santa → `#website-refresh` → platforms → `#automated-campaigns` → `#service-packages` → `#coach-intro` → remaining sections), and linked from Contact, Explore and the Services hub.
 - Pricing (CAD + GST): refresh $599 one-time or new five-page website $999 one-time; additional pages $99 each one-time; required $30/month hosting and minor updates. Prices appear in the page, its `website-refresh-estimator` script, the page description and the homepage feature, so update all of them together with the tests.
 - The estimator runs in the browser and only prepares a `mailto:` draft. Without JavaScript the page shows the prices and a generic enquiry link.
 - The before/after phone screens show a fictional business, not a client or a measured result.

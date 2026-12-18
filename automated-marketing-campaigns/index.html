@@ -56,7 +56,7 @@
   .amc-flag { display: inline-block; margin-top: 20px; padding: 8px 14px; border: 2px dashed var(--rust); border-radius: 8px; background: var(--paper); font: 700 .8rem/1.5 'Space Mono', monospace; }
   .amc-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .amc-quiet { background: var(--paper); color: var(--deep); }
-  .amc-status { margin-top: 16px; padding: 16px 18px; background: var(--paper); border-left: 6px solid var(--deep); border-radius: 8px; font-weight: 800; }
+  .amc-status { margin-top: 16px; padding: 16px 18px; background: var(--paper); border-left: 6px solid var(--amber); border-radius: 8px; font-weight: 800; }
   .amc-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 30px; align-items: start; }
   .amc-timeline { list-style: none; margin: 0; padding: 0; }
   .amc-step { position: relative; padding: 0 0 28px 54px; }
@@ -64,7 +64,7 @@
   .amc-number { position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--deep); color: #fff; font: 700 .9rem 'Space Mono', monospace; }
   .amc-step h3 { font-size: 1.08rem; }
   .amc-time { font: 700 .78rem/1.5 'Space Mono', monospace; color: var(--rust); }
-  .amc-badge { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 2px solid var(--deep); border-radius: 999px; font: 700 .78rem/1.6 'Space Mono', monospace; }
+  .amc-badge { display: inline-block; margin-top: 6px; padding: 2px 10px; border: 2px solid var(--deep); border-radius: 4px; font: 700 .78rem/1.6 'Space Mono', monospace; }
   .amc-step[data-state="sent"] .amc-badge { background: var(--deep); color: #fff; }
   .amc-step[data-state="skipped-stopped"] .amc-badge { border-style: dashed; border-color: var(--rust); border-radius: 4px; color: var(--rust); }
   .amc-step[data-state="skipped-stopped"] .amc-number { background: var(--clay); color: var(--rust); border: 2px dashed var(--rust); border-radius: 4px; }
@@ -91,6 +91,15 @@
   @media (min-width: 760px) { .amc-board { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; } }
   @media (min-width: 960px) { .amc-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: end; } }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+  .amc-icon { width: 16px; height: 16px; flex: none; }
+  .amc-top .amc-label { display: flex; align-items: center; gap: 8px; }
+  .amc-audience { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--amber); border-radius: 4px 20px 4px 20px; }
+  .amc-audience strong { display: block; font: 700 .7rem/1.5 'Space Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+  .amc-audience p { font-size: .98rem; }
+  .amc-avatar { flex: none; width: 46px; height: 46px; }
+  .amc-avatar svg { display: block; width: 100%; height: 100%; }
+  .amc-mail { position: relative; overflow: hidden; }
+  .amc-mail::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--amber); }
 </style>
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
@@ -394,14 +403,26 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
   </div>
 </nav>
 <!-- AIVIC-CHROME:END -->
+<style id="amc-art">
+  .amc-top { background: radial-gradient(ellipse at 18% 0%, rgba(22,163,148,.26), transparent 55%), var(--night, #071f1d); }
+  .amc-art { display: block; width: 100%; max-width: 340px; height: auto; max-height: 92px; margin: 0 0 18px; }
+  @media (max-width: 800px) { .amc-art { display: none; } }
+</style>
 <main id="main" tabindex="-1">
   <div class="amc-top">
     <div class="wrap amc-section amc-hero">
       <div>
-        <p class="amc-label">Automated Marketing Campaigns · Victoria &amp; Vancouver Island</p>
+        <p class="amc-label"><svg class="amc-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 4.5l6 4.5 6-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Automated Marketing Campaigns · Victoria &amp; Vancouver Island</p>
         <h1>Someone asked about your work. <span>Who’s following up?</span></h1>
       </div>
       <div>
+        <svg class="amc-art" viewBox="0 0 340 92" aria-hidden="true" focusable="false">
+          <g fill="#fffdf8" stroke="#0b2f2c" stroke-width="2"><rect x="6" y="26" width="56" height="40" rx="6"/><rect x="92" y="26" width="56" height="40" rx="6"/><rect x="178" y="26" width="56" height="40" rx="6"/></g>
+          <g fill="none" stroke="#0b2f2c" stroke-width="2" stroke-linejoin="round"><path d="M6 28l28 22 28-22"/><path d="M92 28l28 22 28-22"/><path d="M178 28l28 22 28-22"/></g>
+          <g stroke="#f2a65a" stroke-width="2.5" stroke-dasharray="4 4"><path d="M64 46h24"/><path d="M150 46h24"/><path d="M236 46h22"/></g>
+          <path d="M262 26a6 6 0 0 1 6-6h58a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6h-30l-10 9v-9h-22a6 6 0 0 1-6-6z" fill="#ffb58f"/>
+          <path d="M280 42l6 6 12-12" fill="none" stroke="#0b2f2c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <p class="amc-lede">AiVic sets up thoughtful email follow-ups for people who have asked about your business and agreed to hear from you. When they respond, the messages stop and you take it from there.</p>
         <div class="amc-actions">
           <a class="amc-button" href="#demo">Try the demo</a>
@@ -422,6 +443,10 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <p class="amc-label">Signature demo</p>
       <h2 id="demo-title">See exactly when the messages stop.</h2>
       <p class="amc-intro">Harbour Fern Landscaping is a made-up Island business. Robin Sample asked about a garden cleanup, opted in and has just received the acknowledgement.</p>
+      <div class="amc-audience">
+        <span class="amc-avatar" aria-hidden="true"><svg viewBox="0 0 46 46" focusable="false"><circle cx="23" cy="23" r="23" fill="#f2a65a"/><circle cx="23" cy="18" r="7" fill="#071f1d"/><path d="M10 39c2-8 7-11 13-11s11 3 13 11z" fill="#071f1d"/></svg></span>
+        <p><strong>Illustrative audience</strong>Robin Sample · opted in · garden cleanup enquiry</p>
+      </div>
       <p class="amc-flag">FICTIONAL · Nothing is sent</p>
       <div class="amc-controls" id="amc-controls" hidden>
         <button type="button" class="amc-button amc-stop" id="amc-reply" aria-pressed="false">Customer replies</button>
