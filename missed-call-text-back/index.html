@@ -96,6 +96,7 @@
   .mc-preview-tag { display: block; margin-bottom: 4px; font: 700 .62rem/1.2 'Space Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
   .mc-top .mc-phone :focus-visible { outline-color: var(--deep); }
 </style>
+<link rel="stylesheet" href="/service-art.css">
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
@@ -451,7 +452,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 <!-- AIVIC-CHROME:END -->
 <main id="main" tabindex="-1">
   <div class="mc-top">
-  <section class="wrap mc-hero">
+  <section class="wrap mc-hero service-stage">
     <div class="mc-copy">
       <p class="eyebrow"><svg class="mc-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h3l1 3-2 1.5c.8 1.7 2 2.9 3.7 3.7L10 8.5l3 1v3c0 .6-.5 1-1 1C6 13.5 2.5 10 2.5 3c0-.5.4-1 .5-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Victoria, BC · Small business tools</p>
       <h1>Missed Call <span>Text Back</span></h1>
@@ -461,6 +462,17 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
         <a class="mc-btn mc-btn-secondary" href="#pricing">See pricing</a>
       </div>
     </div>
+    <a class="service-preview" href="#demo" aria-label="Try the missed call demo"><img src="/missed-call-text-back/service-preview.webp" width="1402" height="1122" alt="" decoding="async"></a>
+  </section>
+  </div>
+
+  <section class="mc-how" aria-label="How it works">
+    <div class="wrap service-example">
+      <ol class="mc-steps">
+        <li><h3>Missed call</h3><p>A call goes unanswered.</p></li>
+        <li><h3>Text back</h3><p>A short message asks what the caller needs.</p></li>
+        <li><h3>Callback note</h3><p>The replies are grouped into a note for your team.</p></li>
+      </ol>
     <div id="demo" class="mc-phone">
       <h2 class="mc-phone-title">Sample conversation</h2>
       <p class="mc-log"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2h3l1 3-2 1.5c.8 1.7 2 2.9 3.7 3.7L10 8.5l3 1v3c0 .6-.5 1-1 1C6 13.5 2.5 10 2.5 3c0-.5.4-1 .5-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Missed call · sample</span><time datetime="14:14">2:14 pm</time></p>
@@ -487,16 +499,6 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       </div>
       <p class="mc-disclaimer">Scripted demo. Nothing is sent or saved.</p>
     </div>
-  </section>
-  </div>
-
-  <section class="mc-how" aria-label="How it works">
-    <div class="wrap">
-      <ol class="mc-steps">
-        <li><h3>Missed call</h3><p>A call goes unanswered.</p></li>
-        <li><h3>Text back</h3><p>A short message asks what the caller needs.</p></li>
-        <li><h3>Callback note</h3><p>The replies are grouped into a note for your team.</p></li>
-      </ol>
     </div>
   </section>
 

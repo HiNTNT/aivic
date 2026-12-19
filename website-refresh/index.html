@@ -49,6 +49,12 @@
   .wr-top .wr-button { background: var(--amber); border-color: var(--amber); color: var(--night); }
   .wr-top .wr-button.wr-quiet { background: transparent; color: var(--sand); border-color: #7fa095; }
 
+  #demos h2 { font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;letter-spacing:-.045em }
+  .wr-sites { margin-top:20px }
+  .wr-sites a { display:flex;align-items:center;justify-content:space-between;border-top:1px solid #cfc3ac;text-decoration:none;padding:10px 0;line-height:1.35 }
+  .wr-sites small { display:block;color:var(--muted);margin-top:2px }
+  .wr-sites a:hover b { text-decoration:underline }
+  .wr-sites a>span:last-child { font-size:1.4rem;color:var(--rust) }
   .wr-signs { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
   .wr-signs li { border-top: 1px solid var(--line); padding: 20px 0; }
   .wr-signs h3 { font-size: 1.15rem; margin-bottom: 6px; }
@@ -143,6 +149,7 @@
   .wr-price { border-top: 6px solid var(--deep); }
   .wr-option { border-top-width: 6px; }
 </style>
+<link rel="stylesheet" href="/website-refresh/collage.css">
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
@@ -525,6 +532,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
           <p class="wr-lede">Website refreshes and new five-page websites for Victoria and Vancouver Island small businesses, so people can find what you do, where you work and how to reach you.</p>
           <div class="wr-actions">
             <a class="wr-button" href="#estimate">Work out your price</a>
+            <a class="wr-button wr-quiet" href="#demos">Explore five demo sites</a>
             <a class="wr-button wr-quiet" href="#compare">See the difference</a>
           </div>
         </div>
@@ -546,6 +554,31 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <p class="wr-extra">Additional pages are $99 CAD + GST each, one-time.</p>
     </div>
   </div>
+
+  <section id="demos" aria-labelledby="demos-title">
+    <div class="wrap">
+      <div class="island-copy">
+        <p class="wr-label">Five-page website demos</p>
+        <h2 id="demos-title">Take a look around.</h2>
+        <p class="wr-intro">Pick a fictional Island business to explore all five pages. Try planning a paddle or choosing a bouquet. Nothing gets booked or sent.</p>
+        <div class="wr-sites">
+        <a href="/website-refresh/demos/westshore-timber/"><span><b>Westshore Timber</b><small>Custom homes · Westshore</small></span> <span aria-hidden="true">→</span></a>
+        <a href="/website-refresh/demos/marigold-studio/"><span><b>Marigold Studio</b><small>Florist · Victoria</small></span> <span aria-hidden="true">→</span></a>
+        <a href="/website-refresh/demos/wildwake/"><span><b>Wildwake</b><small>Sea kayaking · Sooke</small></span> <span aria-hidden="true">→</span></a>
+        <a href="/website-refresh/demos/hearth-and-grain/"><span><b>Hearth &amp; Grain</b><small>Bakery · Duncan</small></span> <span aria-hidden="true">→</span></a>
+        <a href="/website-refresh/demos/ridgeline-cycles/"><span><b>Ridgeline Cycles</b><small>Bike shop · Langford</small></span> <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="island-art" aria-label="Explore five fictional websites">
+      <img src="/website-refresh/island-websites.webp" alt="" width="1402" height="1122" loading="lazy" decoding="async">
+      <a class="timber" href="/website-refresh/demos/westshore-timber/" aria-label="Westshore Timber demo, Custom homes in Westshore"><span>Westshore Timber</span></a>
+      <a class="flowers" href="/website-refresh/demos/marigold-studio/" aria-label="Marigold Studio demo, Florist in Victoria"><span>Marigold Studio</span></a>
+      <a class="kayak" href="/website-refresh/demos/wildwake/" aria-label="Wildwake demo, Sea kayaking in Sooke"><span>Wildwake</span></a>
+      <a class="bakery" href="/website-refresh/demos/hearth-and-grain/" aria-label="Hearth &amp; Grain demo, Bakery in Duncan"><span>Hearth &amp; Grain</span></a>
+      <a class="cycles" href="/website-refresh/demos/ridgeline-cycles/" aria-label="Ridgeline Cycles demo, Bike shop in Langford"><span>Ridgeline Cycles</span></a>
+    </nav>
+  </section>
 
   <section class="wrap wr-section" aria-labelledby="signs-title">
     <p class="wr-label">Sound familiar?</p>

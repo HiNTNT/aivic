@@ -1,0 +1,47 @@
+/* Leave the whole preview visible. Its link leads to the real controls below. */
+main .wrap.service-stage {
+  display:grid;
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  max-width:1500px;
+  width:100%;
+  margin-inline:auto;
+  padding:0;
+  gap:0;
+  align-items:center;
+}
+main .service-stage > div:first-child {
+  padding:clamp(38px,4vw,70px) 16px;
+  padding-left:clamp(24px,calc(50vw - 536px),214px);
+}
+.service-preview {display:block;min-width:0}
+.service-preview img {
+  display:block;width:100%;height:auto;
+  mask-image:linear-gradient(90deg,transparent,#000 15%),linear-gradient(transparent,#000 6% 94%,transparent);
+  mask-composite:intersect;
+}
+.service-preview:focus-visible {outline:3px solid #ffb54f;outline-offset:-5px}
+.service-preview:hover img {filter:brightness(1.07)}
+.service-stage .amc-lede {margin-top:20px}
+.service-stage .pk-overview {margin-top:22px}
+.pk-overview summary {cursor:pointer;font-weight:700;padding:8px 0}
+.pk-overview .pk-tiers {margin-top:12px}
+main .service-example {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  align-items:center;
+  gap:clamp(32px,5vw,80px);
+}
+.service-example .mc-steps,.service-example .grid3 {grid-template-columns:1fr;gap:18px}
+.service-example .site-frame {box-shadow:0 16px 44px #092f2726}
+.service-example .chat-head h2 {font-size:1.05rem}
+.service-example .journey {grid-template-columns:1fr 1fr;margin:0}
+.service-example :is(#gra-demo,#demo) {scroll-margin-top:96px}
+@media(min-width:1501px){
+  .service-preview img {mask-image:linear-gradient(90deg,transparent,#000 15% 92%,transparent),linear-gradient(transparent,#000 6% 94%,transparent)}
+}
+@media(max-width:900px){
+  main .wrap.service-stage,main .service-example {grid-template-columns:minmax(0,1fr)}
+  main .service-stage > div:first-child {padding:38px 22px 12px}
+  .service-preview img {mask-image:linear-gradient(transparent,#000 12%)}
+  .service-example .journey {grid-template-columns:1fr}
+}

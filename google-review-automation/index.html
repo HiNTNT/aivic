@@ -175,6 +175,7 @@
   }
   .receipt{display:block;width:96px;height:auto;margin:0 0 12px}
 </style>
+<link rel="stylesheet" href="/service-art.css">
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
@@ -529,7 +530,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 </nav>
 <!-- AIVIC-CHROME:END -->
 <main id="main" tabindex="-1">
-  <div class="mail-cover"><section class="mail-hero wrap" aria-labelledby="hero-title">
+  <div class="mail-cover"><section class="mail-hero wrap service-stage" aria-labelledby="hero-title">
     <div>
       <p class="eyebrow"><svg class="eyebrow-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.8l1.9 4 4.3.5-3.2 2.9.9 4.3L8 11.4l-3.9 2.1.9-4.3L1.8 6.3l4.3-.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Victoria, BC · Service businesses</p>
       <h1 id="hero-title">Google Review <em>Automation</em></h1>
@@ -540,6 +541,23 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       </div>
       <p class="local">Every eligible customer gets the same invitation, whatever their experience.</p>
     </div>
+    <a class="service-preview" href="#gra-demo" aria-label="Try the review request demo"><img src="/google-review-automation/service-preview.webp" width="1402" height="1122" alt="" decoding="async"></a>
+  </section>
+  </div>
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="section wrap service-example">
+      <div>
+      <div class="section-head">
+        <h2 id="how-title">A fair way to ask.</h2>
+        <p>Every eligible customer receives the same request. There’s no satisfaction screening and no reward for leaving a review.</p>
+      </div>
+      <ol class="journey" aria-label="How a review request runs">
+        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M14 23l6 6 10-12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Job completed</strong><span>The review request follows finished work.</span></li>
+        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect x="12" y="14" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 16l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><strong>Same invitation</strong><span>Every eligible customer receives the same request.</span></li>
+        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M12 22h9l8-7M21 22l8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="31" cy="15" r="2.6" fill="currentColor"/><circle cx="31" cy="29" r="2.6" fill="currentColor"/></svg><strong>Customer chooses</strong><span>They decide whether to review and what to say.</span></li>
+        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 22h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><strong>One reminder</strong><span>One reminder completes the sequence. An opt-out stops further messages.</span></li>
+      </ol>
+      </div>
     <section class="demo" id="gra-demo" aria-labelledby="gra-title" tabindex="-1" data-state="complete">
       <div class="demo-top">
         <h2 id="gra-title">Try a completed job</h2>
@@ -573,20 +591,6 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       </div>
       <p class="demo-status" id="gra-status" role="status" aria-live="polite" aria-atomic="true" hidden>Job complete. Preview the invitation.</p>
     </section>
-  </section>
-  </div>
-  <section class="band" id="how" aria-labelledby="how-title">
-    <div class="section wrap">
-      <div class="section-head">
-        <h2 id="how-title">A fair way to ask.</h2>
-        <p>Every eligible customer receives the same request. There’s no satisfaction screening and no reward for leaving a review.</p>
-      </div>
-      <ol class="journey" aria-label="How a review request runs">
-        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M14 23l6 6 10-12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Job completed</strong><span>The review request follows finished work.</span></li>
-        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect x="12" y="14" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 16l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><strong>Same invitation</strong><span>Every eligible customer receives the same request.</span></li>
-        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M12 22h9l8-7M21 22l8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="31" cy="15" r="2.6" fill="currentColor"/><circle cx="31" cy="29" r="2.6" fill="currentColor"/></svg><strong>Customer chooses</strong><span>They decide whether to review and what to say.</span></li>
-        <li><svg class="j-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 22h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><strong>One reminder</strong><span>One reminder completes the sequence. An opt-out stops further messages.</span></li>
-      </ol>
     </div>
   </section>
   <section class="mail-next" id="quote" aria-labelledby="quote-title">

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About the studio | Marigold Studio · Fictional demo</title>
+<link rel="icon" href="data:,">
+<style>:root{--bg:#fff6f0;--ink:#3b1b20;--dark:#5c1020;--alt:#f8e0d5;--accent:#6b0f22;--onaccent:#fff;--line:#b3452f;--top:#fbe3d9;--topink:#4d0d1b;--heroink:#fff4ee;--shade:linear-gradient(90deg,#fbe1d6 0,rgba(251,225,214,.94) 36%,rgba(251,225,214,0) 62%);--head:'Hoefler Text',Baskerville,'Book Antiqua',Georgia,serif;--body:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;--radius:2px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);overflow-wrap:break-word}
+img{display:block;max-width:100%;width:100%;object-fit:cover;object-position:center;background:var(--alt)}
+a{color:inherit;text-underline-offset:4px}h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,3rem)}h3{font-size:1.3rem}p{margin:0 0 1em}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #111}
+.skip{position:absolute;left:-999em}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;color:#111;padding:10px}
+.demo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;background:#111;color:#fff;padding:5px 12px;font:600 13px/1.6 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:16px clamp(18px,4vw,56px);background:var(--top);color:var(--topink)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.35rem/1.05 var(--head)}.logo svg{width:52px;height:44px;flex:none}
+.logo small{display:block;font:600 .68rem/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:8px 0;font-size:.88rem;font-weight:700;text-decoration:none}
+nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px}
+nav li:last-child a,.btn,button{background:var(--accent);color:var(--onaccent);border:0;border-radius:var(--radius);padding:12px 18px;font-weight:700}
+.btn{display:inline-block;text-decoration:none}button{font:700 1rem var(--body);cursor:pointer}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(520px,44vw,680px);background:var(--dark);color:var(--heroink)}
+.hero>img{position:absolute;inset:0;height:100%;object-position:70% center}
+.hero::after{content:"";position:absolute;inset:0;background:var(--shade)}
+.hero-copy{position:relative;z-index:1;padding:48px clamp(20px,5vw,72px);max-width:680px}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.8rem);line-height:.98}
+.kicker{max-width:25ch;text-transform:uppercase;letter-spacing:.17em;font-weight:600;font-size:.92rem;margin-bottom:26px}
+.kicker::before{content:"";display:block;width:64px;height:4px;background:var(--line);margin-bottom:18px}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--dark);color:var(--heroink)}
+.phead>div{align-self:center;padding:56px clamp(20px,5vw,72px)}.phead h1{font-size:clamp(2.3rem,4.8vw,4.3rem)}
+.phead>img{height:100%;min-height:360px;max-height:520px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:700}.lead{font-size:1.12rem;max-width:48ch}
+.sec{padding:clamp(48px,7vw,96px) 20px}.alt{background:var(--alt)}.wrap{max-width:1140px;margin:auto}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-block:32px}
+.split>img{aspect-ratio:4/3}.flip>img{order:2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:32px;margin-block:28px}
+.cols>div{border-top:3px solid var(--line);padding-top:18px}
+.ledger{list-style:none;padding:0;margin:28px 0}.ledger li{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:20px 0;border-bottom:1px solid currentColor}
+.ledger h3,.ledger p{margin:0}.ledger p{grid-column:1/-1;max-width:70ch}
+.steps{list-style:none;padding:0;margin:28px 0}.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:1px solid currentColor;padding:24px 0}
+.steps span{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+table{width:100%;border-collapse:collapse;margin:28px 0;table-layout:fixed}caption{text-align:left;font:700 1.35rem var(--head);margin-bottom:12px}
+th,td{text-align:left;vertical-align:top;padding:14px 10px;border-bottom:1px solid currentColor}thead th{border-bottom-width:3px}
+details{border-top:1px solid currentColor;padding:16px 0}summary{font-weight:700;cursor:pointer}details p{margin:12px 0 0;max-width:70ch}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}dt{font-weight:800}dd{margin:0}
+.band{background:var(--dark);color:var(--heroink);padding:56px 20px}.band .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}.band p{margin:0;max-width:60ch}
+.band .btn{background:var(--onaccent);color:var(--accent)}
+.picker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+fieldset{border:0;border-top:3px solid var(--line);padding:14px 0;margin:0 0 16px;min-width:0}legend{font-weight:800;padding:0 10px 0 0}
+.opt{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}input{accent-color:var(--dark);width:18px;height:18px;flex:none}
+.field{margin-bottom:18px}.field label{display:block;font-weight:800;margin-bottom:5px}
+select{width:100%;font:inherit;padding:10px;border:2px solid #555;border-radius:var(--radius);background:#fff;color:#171717}
+.count{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:14px}.count label{margin:0}
+.summary{background:var(--dark);color:var(--heroink);padding:28px;border-radius:var(--radius)}.summary ul{padding-left:18px}
+.warn:not(:empty){background:#fff1b8;color:#2b2100;padding:12px 12px 12px 30px}.total{font:800 1.5rem/1.25 var(--head)}
+footer{background:#161616;color:#f4f1ea;padding:48px clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
+footer nav a{font-weight:500}footer nav li:last-child a{background:none;color:inherit;padding:8px 0}
+@media(max-width:760px){nav ul{gap:2px 16px}
+.demo{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:5px 10px;white-space:nowrap}.demo .long{display:none}
+header{position:relative;display:block;padding:8px 10px 2px}
+header .logo{min-height:52px;margin-right:102px;gap:6px;font-size:1.05rem}header .logo svg{width:32px;height:32px}
+header .logo small{font-size:.6rem;line-height:1.35;letter-spacing:.02em;margin-top:2px}.logo .sep{display:block;font-size:0}
+header nav ul{justify-content:space-between;gap:0 8px}header nav a{padding:10px 2px;font-size:.8rem;white-space:nowrap}
+header nav li:last-child{position:absolute;top:8px;right:10px;height:52px;display:flex;align-items:center}
+header nav li:last-child a{padding:10px;font-size:.76rem;line-height:1.4}
+.hero{display:block;min-height:0}.hero>img{position:static;height:clamp(178px,55vw,320px);object-position:78% center}.hero::after{display:none}.hero-copy{padding:24px 20px 32px}.kicker{margin-bottom:20px}.kicker::before{margin-bottom:12px}
+.phead,.split,.picker{grid-template-columns:minmax(0,1fr)}.phead>img{order:-1;height:auto;min-height:0;aspect-ratio:3/2;object-position:72% center}.flip>img{order:0}
+.steps li{grid-template-columns:minmax(0,1fr);gap:8px}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table,tbody,tr,th,td,caption{display:block;width:100%}tr{border-top:3px solid;padding:8px 0}th,td{border:0;padding:5px 0}td::before{content:attr(data-h) ": ";font-weight:800}}
+@media print{.demo,nav{display:none}}
+.hero,.phead{background:var(--alt);color:#560d1d}.logo{font-weight:400;font-size:1.55rem}h1,h2{font-weight:700}.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center}.mosaic img{aspect-ratio:3/4}.mosaic>div{padding:20px}@media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic>div{grid-column:1/-1;padding:0}}</style>
+<noscript><style>[data-reset],[data-summary]{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="/website-refresh/demos/marigold-studio/about/#main">Skip to content</a>
+<div class="demo"><span>Fictional demo<span class="long"> · not a real business</span></span><a href="/website-refresh/#demos">← Back to all demos</a></div>
+<header><a class="logo" href="/website-refresh/demos/marigold-studio/"><svg viewBox="0 0 60 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.4" d="M30 8c6-8 17-2 13 6 12-1 14 13 3 15 5 10-8 17-16 10-8 7-21 0-16-10C3 27 5 13 17 14c-4-8 7-14 13-6zM30 17c-9-2-13 11-4 15 9 5 19-6 11-12-5-4-12 2-8 6 2 2 6 0 5-2M17 14c1 6 4 9 8 10M43 14c-1 6-3 8-7 9M14 29c6-1 8 0 11 3M46 29c-5 0-7 2-10 4"/></svg><span>Marigold<br>Studio<small>Victoria</small></span></a><nav aria-label="Main"><ul><li><a href="/website-refresh/demos/marigold-studio/">Home</a></li><li><a href="/website-refresh/demos/marigold-studio/collection/">Collection</a></li><li><a href="/website-refresh/demos/marigold-studio/weddings/">Weddings</a></li><li><a href="/website-refresh/demos/marigold-studio/about/" aria-current="page">About</a></li><li><a href="/website-refresh/demos/marigold-studio/order/">Order flowers</a></li></ul></nav></header>
+<main id="main" tabindex="-1"><section class="phead"><div><p class="eyebrow">About the studio</p><h1>Small studio, loose stems</h1><p class="lead">A fictional Victoria workroom where no two bunches are expected to match.</p></div><img class="ph2" src="/website-refresh/demos/images/marigold-studio-2.webp" alt="Flowers and candles on an outdoor supper table" fetchpriority="high"></section><section class="sec "><div class="wrap"><div class="split"><img class="ph1" src="/website-refresh/demos/images/marigold-studio-1.webp" alt="Paper-wrapped bouquet on pink linen" loading="lazy"><div><h2>How we choose</h2><p>We favour island growers when the season allows, and say so when a stem has travelled. Foam-free mechanics, reusable frogs and paper wrap are our default.</p><p>Imperfect curves are welcome. A tulip that leans toward the window is doing its job.</p></div></div></div></section><section class="sec alt"><div class="wrap"><h2>Make them last</h2><ol class="steps"><li><span>Day one</span><div><h3>Trim and settle</h3><p>Cut 2 cm on an angle and place in a clean vase of cool water, away from the stove.</p></div></li><li><span>Every other day</span><div><h3>Refresh</h3><p>Change the water, rinse the vase and remove leaves below the waterline.</p></div></li><li><span>Later in the week</span><div><h3>Edit down</h3><p>Lift out tired stems and regroup the rest in something shorter.</p></div></li><li><span>Pet homes</span><div><h3>Check first</h3><p>Lilies and several other flowers are harmful to animals. Verify every stem before bringing it home.</p></div></li></ol></div></section><section class="band"><div class="wrap"><div><h2>Celebrating something larger?</h2><p>See how a wedding comes together.</p></div><a class="btn" href="/website-refresh/demos/marigold-studio/weddings/">Explore weddings <span aria-hidden="true">→</span></a></div></section></main>
+<footer><div><a class="logo" href="/website-refresh/demos/marigold-studio/"><svg viewBox="0 0 60 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.4" d="M30 8c6-8 17-2 13 6 12-1 14 13 3 15 5 10-8 17-16 10-8 7-21 0-16-10C3 27 5 13 17 14c-4-8 7-14 13-6zM30 17c-9-2-13 11-4 15 9 5 19-6 11-12-5-4-12 2-8 6 2 2 6 0 5-2M17 14c1 6 4 9 8 10M43 14c-1 6-3 8-7 9M14 29c6-1 8 0 11 3M46 29c-5 0-7 2-10 4"/></svg><span>Marigold<br>Studio<small>Victoria</small></span></a><p>Seasonal flowers, arranged by hand.</p></div><div><nav aria-label="Footer"><ul><li><a href="/website-refresh/demos/marigold-studio/">Home</a></li><li><a href="/website-refresh/demos/marigold-studio/collection/">Collection</a></li><li><a href="/website-refresh/demos/marigold-studio/weddings/">Weddings</a></li><li><a href="/website-refresh/demos/marigold-studio/about/" aria-current="page">About</a></li><li><a href="/website-refresh/demos/marigold-studio/order/">Order flowers</a></li></ul></nav><p>A design concept. The business, prices, hours and projects are invented.</p><p><a href="/website-refresh/#demos">Return to the demo collection</a></p></div></footer>
+
+</body>
+</html>

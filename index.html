@@ -511,19 +511,23 @@
 @media(max-width:820px){.mail-layout{grid-template-columns:1fr;gap:36px}.mail-spot h2{font-size:clamp(2rem,8vw,3rem)}}
 
 /* Website Refresh homepage feature */
-.wr-spot{background:#ede4d2;color:#12211d;border-bottom:6px solid #f2a65a;padding:clamp(40px,6vw,80px) 0}
-.wr-spot-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
-.wr-spot-kicker{font:700 .72rem/1.5 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9c3c1f;margin-bottom:12px}
+.wr-spot-hint{font-size:.9rem;margin-top:16px;font-weight:700;color:var(--deep)}
+.wr-spot-kicker{font:700 .72rem/1.5 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9c3c1f;margin-bottom:12px;text-wrap:balance}
 .wr-spot h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;letter-spacing:-.045em}
-.wr-spot h2+p{margin-top:16px}
+.wr-spot h2+p{margin-top:16px;text-wrap:pretty}
 .wr-spot-link{display:inline-flex;align-items:center;min-height:50px;margin-top:22px;padding:.7rem 1.3rem;border-radius:8px;background:#0b2f2c;color:#fff;font-weight:800}
 .wr-spot-link:hover{background:#17463f}
 .wr-spot-link:focus-visible{outline:3px solid #9c3c1f;outline-offset:4px}
-.wr-spot ul{list-style:none;background:#fffdf8;border-radius:4px 22px 4px 22px;padding:8px 24px}
-.wr-spot li{padding:18px 0;border-bottom:2px dashed #d9ceb8}
-.wr-spot li:last-child{border-bottom:0}
-.wr-spot li strong{display:block;font-size:1.7rem;line-height:1.2;letter-spacing:-.035em}
-@media(max-width:760px){.wr-spot-grid{grid-template-columns:minmax(0,1fr)}}
+.wr-spot ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:22px;padding-top:16px;border-top:1px solid #cfc3ac;font-size:.84rem;line-height:1.45;color:var(--ink-soft)}
+.wr-spot li b,.wr-spot li strong{color:var(--ink)}
+.wr-spot li strong{display:block;margin:3px 0 6px;font-size:1.35rem;line-height:1.2;letter-spacing:-.035em}
+.wr-spot li:last-child{grid-column:1/-1}
+@media(max-width:460px){
+  .wr-spot ul{grid-template-columns:1fr}
+  .wr-spot li strong{display:inline;margin-left:6px;font-size:1rem;white-space:nowrap}
+  .wr-spot li span{display:block}
+  .wr-spot-link{width:100%;justify-content:center;text-align:center;text-wrap:balance;padding-inline:10px;font-size:.93rem}
+}
 .amc-spot{background:#fffdf8;color:#12211d;border-bottom:6px solid #0b2f2c;padding:clamp(40px,6vw,80px) 0}
 .amc-spot-kicker{font:700 .72rem/1.5 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9c3c1f;margin-bottom:12px}
 .amc-spot h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;letter-spacing:-.045em;max-width:22ch}
@@ -568,6 +572,7 @@
   #offer .guarantee{padding-left:.875rem;padding-right:.875rem}
 }
 </style>
+<link rel="stylesheet" href="/website-refresh/collage.css">
 <link rel="icon" href="/favicon.ico?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4fe2050ea4a6">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4fe2050ea4a6">
@@ -928,6 +933,7 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
       <a href="tel:+17784035597" class="btn btn-primary call-link">Give us a call <span class="arrow">→</span></a>
       <a href="/ai-receptionist-demos/" class="btn btn-ghost">Try a receptionist demo</a>
       <a href="#email-admin" class="btn btn-ghost hero-anchor-email">Email &amp; Admin Assistant <span aria-hidden="true">↓</span></a>
+      <a href="#website-refresh" class="btn btn-ghost">Website demos <span aria-hidden="true">↓</span></a>
     </div>
     <details class="mission"><summary>Our mission</summary><p class="lead">The mission at Ai Vic is simple: Make the worlds best Ai support solutions truly affordable for small local businesses owner.</p>
     <p class="lead hero-proof">It has to provide 10x more value than what our clients pay.</p>
@@ -1092,19 +1098,28 @@ section.hero:has(.call-link),section.contact-hero,section.hero:has(.consult-titl
 
 <!-- ===================== WEBSITE REFRESH ===================== -->
 <section class="wr-spot" id="website-refresh" aria-labelledby="wr-spot-title">
-  <div class="wrap wr-spot-grid">
-    <div>
+  <div class="wrap">
+    <div class="island-copy">
       <p class="wr-spot-kicker">Website Refresh · Victoria &amp; Vancouver Island</p>
-      <h2 id="wr-spot-title">Can customers find what they need on your website?</h2>
+      <h2 id="wr-spot-title">Your website is your first impression.</h2>
       <p>If your services are buried or your phone number takes hunting, we can refresh the site you have or build a new five-page one.</p>
+      <ul>
+        <li><b>Website refresh</b> <strong>$599 one-time</strong> <span>CAD + GST, plus required $30/month hosting and minor updates</span></li>
+        <li><b>New five-page website</b> <strong>$999 one-time</strong> <span>CAD + GST, plus required $30/month hosting and minor updates</span></li>
+        <li>Additional pages are $99 CAD + GST each, one-time.</li>
+      </ul>
       <a class="wr-spot-link" href="/website-refresh/">See the difference and price yours →</a>
+      <p class="wr-spot-hint">Choose any preview to try a five-page demo.</p>
     </div>
-    <ul>
-      <li>Website refresh<strong>$599 one-time</strong>CAD + GST, plus required $30/month hosting and minor updates</li>
-      <li>New five-page website<strong>$999 one-time</strong>CAD + GST, plus required $30/month hosting and minor updates</li>
-      <li>Additional pages are $99 CAD + GST each, one-time.</li>
-    </ul>
   </div>
+    <nav class="island-art" aria-label="Explore five fictional websites">
+      <img src="/website-refresh/island-websites.webp" alt="" width="1402" height="1122" loading="lazy" decoding="async">
+      <a class="timber" href="/website-refresh/demos/westshore-timber/" aria-label="Westshore Timber demo, Custom homes in Westshore"><span>Westshore Timber</span></a>
+      <a class="flowers" href="/website-refresh/demos/marigold-studio/" aria-label="Marigold Studio demo, Florist in Victoria"><span>Marigold Studio</span></a>
+      <a class="kayak" href="/website-refresh/demos/wildwake/" aria-label="Wildwake demo, Sea kayaking in Sooke"><span>Wildwake</span></a>
+      <a class="bakery" href="/website-refresh/demos/hearth-and-grain/" aria-label="Hearth &amp; Grain demo, Bakery in Duncan"><span>Hearth &amp; Grain</span></a>
+      <a class="cycles" href="/website-refresh/demos/ridgeline-cycles/" aria-label="Ridgeline Cycles demo, Bike shop in Langford"><span>Ridgeline Cycles</span></a>
+    </nav>
 </section>
 
 <section class="platforms" aria-labelledby="platform-title">

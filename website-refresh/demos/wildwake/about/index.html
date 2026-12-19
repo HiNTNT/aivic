@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About our guides | Wildwake · Fictional demo</title>
+<link rel="icon" href="data:,">
+<style>:root{--bg:#fbfcfb;--ink:#0c2832;--dark:#07303d;--alt:#e6f0ef;--accent:#b84600;--onaccent:#fff;--line:#e96412;--top:#07303d;--topink:#fff;--heroink:#fff;--shade:linear-gradient(90deg,rgba(3,28,39,.9),rgba(3,28,39,.62) 38%,transparent 68%);--head:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;--body:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;--radius:3px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);overflow-wrap:break-word}
+img{display:block;max-width:100%;width:100%;object-fit:cover;object-position:center;background:var(--alt)}
+a{color:inherit;text-underline-offset:4px}h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,3rem)}h3{font-size:1.3rem}p{margin:0 0 1em}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #111}
+.skip{position:absolute;left:-999em}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;color:#111;padding:10px}
+.demo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;background:#111;color:#fff;padding:5px 12px;font:600 13px/1.6 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:16px clamp(18px,4vw,56px);background:var(--top);color:var(--topink)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.35rem/1.05 var(--head)}.logo svg{width:52px;height:44px;flex:none}
+.logo small{display:block;font:600 .68rem/1.4 var(--body);letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
+nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:8px 0;font-size:.88rem;font-weight:700;text-decoration:none}
+nav a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px}
+nav li:last-child a,.btn,button{background:var(--accent);color:var(--onaccent);border:0;border-radius:var(--radius);padding:12px 18px;font-weight:700}
+.btn{display:inline-block;text-decoration:none}button{font:700 1rem var(--body);cursor:pointer}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(520px,44vw,680px);background:var(--dark);color:var(--heroink)}
+.hero>img{position:absolute;inset:0;height:100%;object-position:70% center}
+.hero::after{content:"";position:absolute;inset:0;background:var(--shade)}
+.hero-copy{position:relative;z-index:1;padding:48px clamp(20px,5vw,72px);max-width:680px}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.8rem);line-height:.98}
+.kicker{max-width:25ch;text-transform:uppercase;letter-spacing:.17em;font-weight:600;font-size:.92rem;margin-bottom:26px}
+.kicker::before{content:"";display:block;width:64px;height:4px;background:var(--line);margin-bottom:18px}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--dark);color:var(--heroink)}
+.phead>div{align-self:center;padding:56px clamp(20px,5vw,72px)}.phead h1{font-size:clamp(2.3rem,4.8vw,4.3rem)}
+.phead>img{height:100%;min-height:360px;max-height:520px}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:700}.lead{font-size:1.12rem;max-width:48ch}
+.sec{padding:clamp(48px,7vw,96px) 20px}.alt{background:var(--alt)}.wrap{max-width:1140px;margin:auto}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-block:32px}
+.split>img{aspect-ratio:4/3}.flip>img{order:2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:32px;margin-block:28px}
+.cols>div{border-top:3px solid var(--line);padding-top:18px}
+.ledger{list-style:none;padding:0;margin:28px 0}.ledger li{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:20px 0;border-bottom:1px solid currentColor}
+.ledger h3,.ledger p{margin:0}.ledger p{grid-column:1/-1;max-width:70ch}
+.steps{list-style:none;padding:0;margin:28px 0}.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:1px solid currentColor;padding:24px 0}
+.steps span{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+table{width:100%;border-collapse:collapse;margin:28px 0;table-layout:fixed}caption{text-align:left;font:700 1.35rem var(--head);margin-bottom:12px}
+th,td{text-align:left;vertical-align:top;padding:14px 10px;border-bottom:1px solid currentColor}thead th{border-bottom-width:3px}
+details{border-top:1px solid currentColor;padding:16px 0}summary{font-weight:700;cursor:pointer}details p{margin:12px 0 0;max-width:70ch}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}dt{font-weight:800}dd{margin:0}
+.band{background:var(--dark);color:var(--heroink);padding:56px 20px}.band .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}.band p{margin:0;max-width:60ch}
+.band .btn{background:var(--onaccent);color:var(--accent)}
+.picker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+fieldset{border:0;border-top:3px solid var(--line);padding:14px 0;margin:0 0 16px;min-width:0}legend{font-weight:800;padding:0 10px 0 0}
+.opt{display:flex;gap:10px;align-items:baseline;padding:7px 0;cursor:pointer}input{accent-color:var(--dark);width:18px;height:18px;flex:none}
+.field{margin-bottom:18px}.field label{display:block;font-weight:800;margin-bottom:5px}
+select{width:100%;font:inherit;padding:10px;border:2px solid #555;border-radius:var(--radius);background:#fff;color:#171717}
+.count{display:grid;grid-template-columns:minmax(0,1fr) 90px;align-items:center;gap:14px}.count label{margin:0}
+.summary{background:var(--dark);color:var(--heroink);padding:28px;border-radius:var(--radius)}.summary ul{padding-left:18px}
+.warn:not(:empty){background:#fff1b8;color:#2b2100;padding:12px 12px 12px 30px}.total{font:800 1.5rem/1.25 var(--head)}
+footer{background:#161616;color:#f4f1ea;padding:48px clamp(20px,5vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
+footer nav a{font-weight:500}footer nav li:last-child a{background:none;color:inherit;padding:8px 0}
+@media(max-width:760px){nav ul{gap:2px 16px}
+.demo{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:5px 10px;white-space:nowrap}.demo .long{display:none}
+header{position:relative;display:block;padding:8px 10px 2px}
+header .logo{min-height:52px;margin-right:102px;gap:6px;font-size:1.05rem}header .logo svg{width:32px;height:32px}
+header .logo small{font-size:.6rem;line-height:1.35;letter-spacing:.02em;margin-top:2px}.logo .sep{display:block;font-size:0}
+header nav ul{justify-content:space-between;gap:0 8px}header nav a{padding:10px 2px;font-size:.8rem;white-space:nowrap}
+header nav li:last-child{position:absolute;top:8px;right:10px;height:52px;display:flex;align-items:center}
+header nav li:last-child a{padding:10px;font-size:.76rem;line-height:1.4}
+.hero{display:block;min-height:0}.hero>img{position:static;height:clamp(178px,55vw,320px);object-position:78% center}.hero::after{display:none}.hero-copy{padding:24px 20px 32px}.kicker{margin-bottom:20px}.kicker::before{margin-bottom:12px}
+.phead,.split,.picker{grid-template-columns:minmax(0,1fr)}.phead>img{order:-1;height:auto;min-height:0;aspect-ratio:3/2;object-position:72% center}.flip>img{order:0}
+.steps li{grid-template-columns:minmax(0,1fr);gap:8px}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}table,tbody,tr,th,td,caption{display:block;width:100%}tr{border-top:3px solid;padding:8px 0}th,td{border:0;padding:5px 0}td::before{content:attr(data-h) ": ";font-weight:800}}
+@media print{.demo,nav{display:none}}
+h1,h2{font-weight:800;letter-spacing:-.025em}.logo{font-size:1.7rem}.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:22px 20px;background:#fff}.strip li{display:flex;align-items:center;gap:14px;padding:6px 18px;border-left:1px solid #9bb}.strip li:first-child{border:0}.strip svg{width:48px;flex:none}.strip strong,.strip span{display:block;font-size:.85rem;line-height:1.5}.strip strong{text-transform:uppercase}@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li{border:0;padding:10px 4px;gap:8px}.strip svg{width:36px}}@media(max-width:420px){.strip li{flex-direction:column;align-items:flex-start}}</style>
+<noscript><style>[data-reset],[data-summary]{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="/website-refresh/demos/wildwake/about/#main">Skip to content</a>
+<div class="demo"><span>Fictional demo<span class="long"> · not a real business</span></span><a href="/website-refresh/#demos">← Back to all demos</a></div>
+<header><a class="logo" href="/website-refresh/demos/wildwake/"><svg viewBox="0 0 60 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="4" d="M3 33c12-3 17-21 31-21-7 5-5 13 2 12M15 39c11-2 15-16 28-16-5 4-3 10 5 8M31 41c8-1 12-9 26-6"/></svg><span>Wildwake<small>Sooke, BC</small></span></a><nav aria-label="Main"><ul><li><a href="/website-refresh/demos/wildwake/">Home</a></li><li><a href="/website-refresh/demos/wildwake/tours/">Kayak tours</a></li><li><a href="/website-refresh/demos/wildwake/planning/">Planning</a></li><li><a href="/website-refresh/demos/wildwake/about/" aria-current="page">About</a></li><li><a href="/website-refresh/demos/wildwake/booking/">Book a tour</a></li></ul></nav></header>
+<main id="main" tabindex="-1"><section class="phead"><div><p class="eyebrow">About Wildwake</p><h1>Guides who look twice</h1><p class="lead">An imagined Sooke outfit built around patient paddling and honest forecasts.</p></div><img class="ph2" src="/website-refresh/demos/images/wildwake-2.webp" alt="Harbour seal resting on a rock" fetchpriority="high"></section><section class="sec "><div class="wrap"><div class="split"><img class="ph1" src="/website-refresh/demos/images/wildwake-1.webp" alt="Two kayaks on a pebble beach" loading="lazy"><div><h2>Our turnaround rule</h2><p>A guide sets a time and a wind limit before launching. Reaching either means heading back, even if the next cove looks tempting. Nobody has to argue for caution.</p><p>Groups stay at six guests per guide.</p></div></div></div></section><section class="sec alt"><div class="wrap"><h2>Leave the coast as you found it</h2><div class="cols"><div><h3>Give room</h3><p>Stay well beyond legal wildlife approach distances; never chase, circle or block an animal.</p></div><div><h3>Land lightly</h3><p>Step on rock or sand, not living intertidal beds. Pack out every crumb.</p></div><div><h3>Listen first</h3><p>These are First Nations territories and living waters. Some places are not ours to visit.</p></div></div></div></section><section class="band"><div class="wrap"><div><h2>Questions about cold water?</h2><p>Start with layers, conditions and safety.</p></div><a class="btn" href="/website-refresh/demos/wildwake/planning/">Plan your paddle <span aria-hidden="true">→</span></a></div></section></main>
+<footer><div><a class="logo" href="/website-refresh/demos/wildwake/"><svg viewBox="0 0 60 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="4" d="M3 33c12-3 17-21 31-21-7 5-5 13 2 12M15 39c11-2 15-16 28-16-5 4-3 10 5 8M31 41c8-1 12-9 26-6"/></svg><span>Wildwake<small>Sooke, BC</small></span></a><p>Guided sea kayaking on the edge of the Pacific.</p></div><div><nav aria-label="Footer"><ul><li><a href="/website-refresh/demos/wildwake/">Home</a></li><li><a href="/website-refresh/demos/wildwake/tours/">Kayak tours</a></li><li><a href="/website-refresh/demos/wildwake/planning/">Planning</a></li><li><a href="/website-refresh/demos/wildwake/about/" aria-current="page">About</a></li><li><a href="/website-refresh/demos/wildwake/booking/">Book a tour</a></li></ul></nav><p>A design concept. The business, prices, hours and projects are invented.</p><p><a href="/website-refresh/#demos">Return to the demo collection</a></p></div></footer>
+
+</body>
+</html>
